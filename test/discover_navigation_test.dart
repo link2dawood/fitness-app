@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:convert';
 import 'package:fitness_pro/core/theme/app_theme.dart';
 import 'package:fitness_pro/core/routes/app_routes.dart';
+import 'package:fitness_pro/data/models/challenge_poster.dart';
 import 'package:fitness_pro/data/models/discover_catalog.dart';
 import 'package:fitness_pro/data/models/exercise.dart';
 import 'package:fitness_pro/data/repositories/training_history_repository.dart';
@@ -78,8 +79,15 @@ void main() {
           id,
           reason: '$key placement $occurrence',
         );
-        expect(find.text(expected.summary), findsOneWidget);
-        expect(find.text('Start workout'), findsOneWidget);
+        final challenge = challengePosterIds.contains(id);
+        expect(
+          find.text(challenge ? 'DAY 1' : expected.summary),
+          findsOneWidget,
+        );
+        expect(
+          find.text(challenge ? 'Start' : 'Start workout'),
+          findsOneWidget,
+        );
         await tester.pageBack();
         await tester.pumpAndSettle();
         expect(find.byType(DiscoverPage), findsOneWidget);

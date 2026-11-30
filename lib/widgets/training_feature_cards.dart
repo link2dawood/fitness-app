@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/models/challenge_poster.dart';
 import 'challenge_poster_card.dart';
+import 'cover_asset_photo.dart';
 import '../data/models/user_profile.dart';
 import '../data/models/training_workout.dart';
 import '../views/workouts/training_workout_page.dart';
@@ -168,7 +169,7 @@ class TrainingPhotoCard extends StatelessWidget {
                                     'assets/images/workouts/massive_body.jpg',
                                   ])
                             Expanded(
-                              child: Image.asset(path, fit: BoxFit.cover),
+                              child: CoverAssetPhoto(path),
                             ),
                         ],
                       )

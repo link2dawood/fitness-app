@@ -44,19 +44,19 @@ const femaleChallengePosterAssets = <String, String>{
   'female_intense_belly_fat_blast':
       'assets/images/workouts/poster_intense_belly_fat_blast_cutout_female.png',
   'intense_belly_fat_burn':
-      'assets/images/workouts/poster_sculpted_body_challenge_female.png',
+      'assets/images/workouts/poster_sculpted_body_challenge_female.jpg',
   'calisthenics_plan':
-      'assets/images/workouts/poster_height_increase_challenge_female.png',
+      'assets/images/workouts/poster_height_increase_challenge_female.jpg',
   'lose_weight_for_women':
       'assets/images/workouts/poster_lose_weight_for_women_female.png',
   'full_body_challenge':
       'assets/images/workouts/poster_full_body_challenge_female.png',
   'lower_body_challenge':
-      'assets/images/workouts/poster_kegel_pelvic_firming_female.png',
+      'assets/images/workouts/poster_kegel_pelvic_firming_female.jpg',
   'get_ripped_with_dumbbell':
       'assets/images/workouts/poster_get_ripped_with_dumbbell_female.png',
   'full_body_shred':
-      'assets/images/workouts/poster_get_fit_with_dumbbell_female.png',
+      'assets/images/workouts/poster_get_fit_with_dumbbell_female.jpg',
   'beginner_abs_shred':
       'assets/images/workouts/poster_beginner_abs_shred_female.png',
 };

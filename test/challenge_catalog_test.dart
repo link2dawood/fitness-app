@@ -180,7 +180,7 @@ void main() {
       expect(File(image).existsSync(), isTrue, reason: image);
       images.add(image);
       if (maleChallengeArtworkIds.contains(item.workoutId)) {
-        expect(image, endsWith('_male.png'));
+        expect(image, endsWith('_male.jpg'));
         expect(image, isNot(item.workout.image));
       }
       expect(challengeArtwork(item.workout, Gender.female), item.workout.image);

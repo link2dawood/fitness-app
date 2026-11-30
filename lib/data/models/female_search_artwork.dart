@@ -2,10 +2,20 @@ import 'exercise.dart';
 import 'female_body_focus_artwork.dart';
 import 'training_workout.dart';
 
+String femaleRecommendationArtwork(TrainingWorkout workout) =>
+    femaleSearchArtwork(
+      workout,
+      fullBodyArtwork: 'assets/images/workouts/popular_keep_fit_female_2.jpg',
+    );
+
 /// Female imagery for workout cards reached from Search.
 /// Exact Body Focus routines keep their individual photos; other routines use
 /// a photo for their focus area and difficulty.
-String femaleSearchArtwork(TrainingWorkout workout, {String? focusLabel}) {
+String femaleSearchArtwork(
+  TrainingWorkout workout, {
+  String? focusLabel,
+  String fullBodyArtwork = 'assets/images/body/fullbody_female.png',
+}) {
   final exact = femaleBodyFocusArtwork[workout.id];
   if (exact != null) return exact;
 
@@ -42,7 +52,7 @@ String femaleSearchArtwork(TrainingWorkout workout, {String? focusLabel}) {
             }
           : null,
   };
-  if (area == null) return 'assets/images/body/fullbody_female.png';
+  if (area == null) return fullBodyArtwork;
 
   final level = switch (workout.difficulty) {
     ExerciseDifficulty.easy => 'beginner',

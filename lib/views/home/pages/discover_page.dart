@@ -8,6 +8,7 @@ import '../../../viewmodels/home_viewmodel.dart';
 
 import '../../../core/routes/app_routes.dart';
 import '../../../data/models/discover_catalog.dart';
+import '../../../widgets/cover_asset_photo.dart';
 import '../../workouts/training_workout_page.dart';
 import '../../workouts/training_history_sheet.dart';
 import 'training_collection_page.dart';
@@ -305,11 +306,7 @@ class _DiscoverPhotoAction extends StatelessWidget {
     child: Stack(
       children: [
         Positioned.fill(
-          child: Image.asset(
-            image,
-            fit: BoxFit.cover,
-            excludeFromSemantics: true,
-          ),
+          child: CoverAssetPhoto(image),
         ),
         const Positioned.fill(
           child: DecoratedBox(
@@ -420,12 +417,10 @@ class _WorkoutListCard extends StatelessWidget {
     final workout = card.workout;
     final image = ClipRRect(
       borderRadius: BorderRadius.circular(12),
-      child: Image.asset(
-        card.image,
+      child: SizedBox(
         width: 80,
         height: 64,
-        fit: BoxFit.cover,
-        excludeFromSemantics: true,
+        child: CoverAssetPhoto(card.image),
       ),
     );
     final text = Column(
@@ -775,12 +770,10 @@ class _StretchCard extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
-            child: Image.asset(
-              card.image,
+            child: SizedBox(
               width: double.infinity,
               height: 105,
-              fit: BoxFit.cover,
-              excludeFromSemantics: true,
+              child: CoverAssetPhoto(card.image),
             ),
           ),
           Padding(

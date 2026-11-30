@@ -23,5 +23,5 @@ const maleChallengeArtworkIds = {
 
 String challengeArtwork(TrainingWorkout workout, Gender? gender) =>
     gender == Gender.male && maleChallengeArtworkIds.contains(workout.id)
-    ? 'assets/images/workouts/challenge_${workout.id}_male.png'
+    ? 'assets/images/workouts/challenge_${workout.id}_male.jpg'
     : workout.image;

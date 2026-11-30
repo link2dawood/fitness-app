@@ -114,6 +114,7 @@ class _TrainingPageState extends State<TrainingPage> {
   Widget _routines(
     Iterable<TrainingWorkout> workouts, {
     bool femaleBodyFocus = false,
+    bool useRecommendationArtwork = false,
     Gender? gender,
   }) => Column(
     children: [
@@ -124,9 +125,11 @@ class _TrainingPageState extends State<TrainingPage> {
           largeThumbnail: femaleBodyFocus,
           imagePath: femaleBodyFocus
               ? femaleBodyFocusArtwork[workout.id]
-              : gender == Gender.female
-              ? femaleSearchArtwork(workout)
-              : null,
+              : gender != Gender.female
+              ? null
+              : useRecommendationArtwork
+              ? femaleRecommendationArtwork(workout)
+              : femaleSearchArtwork(workout),
           onOpen: femaleBodyFocus
               ? () => openTrainingWorkout(
                   context,
@@ -520,6 +523,7 @@ class _TrainingPageState extends State<TrainingPage> {
               _section('Just For You', route: AppRoutes.justForYou),
               _routines(
                 recommended.skip(1).take(2),
+                useRecommendationArtwork: true,
                 gender: vm.profile?.gender,
               ),
               _section('Stretch & Warm Up', route: AppRoutes.stretchWarmUp),

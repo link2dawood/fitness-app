@@ -1,3 +1,4 @@
+import 'package:fitness_pro/core/settings/built_in_music.dart';
 import 'package:fitness_pro/data/repositories/onboarding_repository.dart';
 import 'package:fitness_pro/viewmodels/home_viewmodel.dart';
 import 'package:fitness_pro/views/home/pages/settings_page.dart';
@@ -21,8 +22,12 @@ void main() {
 
   testWidgets('Built-in music assets are bundled at playback paths', (tester) async {
     for (final name in ['Dancing_All_Night', 'Cant_Stop', 'Holiday_Wishes']) {
-      final bytes = await rootBundle.load('assets/audio/$name.wav');
+      final path = 'audio/$name.m4a';
+      expect(resolveSavedMusicPath('audio/$name.wav'), path);
+      expect(resolveSavedMusicPath(path), path);
+      final bytes = await rootBundle.load('assets/$path');
       expect(bytes.lengthInBytes, greaterThan(0));
     }
+    expect(resolveSavedMusicPath('/music/Cant_Stop.wav'), '/music/Cant_Stop.wav');
   });
 }

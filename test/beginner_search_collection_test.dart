@@ -178,7 +178,10 @@ void main() {
             .id,
         workout.id,
       );
-      expect(find.text('Start workout'), findsOneWidget);
+      final startLabel = workout.id == 'beginner_abs_shred'
+          ? 'Start'
+          : 'Start workout';
+      expect(find.text(startLabel), findsOneWidget);
       await tester.pageBack();
       await tester.pumpAndSettle();
     }

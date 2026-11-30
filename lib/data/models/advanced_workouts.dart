@@ -21,7 +21,7 @@ const advancedWorkoutIds = [
 
 Map<String, String> get advancedArtwork => {
   for (final id in advancedWorkoutIds)
-    id: 'assets/images/workouts/advanced_$id.png',
+    id: 'assets/images/workouts/advanced_$id.jpg',
 };
 
 List<TrainingWorkout> get advancedWorkouts => [
@@ -35,7 +35,7 @@ TrainingWorkout _advancedPresentation(TrainingWorkout workout) =>
       title: workout.title,
       difficulty: workout.difficulty,
       type: workout.type,
-      image: 'assets/images/workouts/advanced_${workout.id}.png',
+      image: 'assets/images/workouts/advanced_${workout.id}.jpg',
       exerciseIds: workout.exerciseIds,
       targets: workout.targets,
       restSeconds: workout.restSeconds,

@@ -15,12 +15,14 @@ class TrainingCollectionPage extends StatelessWidget {
     this.gender,
     this.useReferenceChallengeDay = false,
     this.artwork = const {},
+    this.useRecommendationArtwork = false,
   });
   final String title;
   final List<TrainingWorkout> workouts;
   final Gender? gender;
   final bool useReferenceChallengeDay;
   final Map<String, String> artwork;
+  final bool useRecommendationArtwork;
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: Text(title)),
@@ -30,9 +32,11 @@ class TrainingCollectionPage extends StatelessWidget {
       itemBuilder: (context, i) => TrainingWorkoutTile(
         workout: workouts[i],
         gender: gender,
-        imagePath: gender == Gender.female
-            ? femaleSearchArtwork(workouts[i])
-            : artwork[workouts[i].id],
+        imagePath: gender != Gender.female
+            ? artwork[workouts[i].id]
+            : useRecommendationArtwork
+            ? femaleRecommendationArtwork(workouts[i])
+            : femaleSearchArtwork(workouts[i]),
         onOpen:
             useReferenceChallengeDay &&
                 gender != Gender.female &&

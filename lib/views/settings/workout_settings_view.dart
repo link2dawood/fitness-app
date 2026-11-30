@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 
 import '../../../core/settings/settings_record.dart';
+import '../../../core/settings/built_in_music.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -73,7 +74,7 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
       if (!mounted) return;
       setState(() {
         _musicQueue.insertAll(0, savedTracks);
-        final savedPath = prefs.getString('settings_current_track');
+        final savedPath = resolveSavedMusicPath(prefs.getString('settings_current_track'));
         final index = _musicQueue.indexWhere(
           (track) => track['path'] == savedPath,
         );
@@ -162,23 +163,11 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
 
   // Built-in Music Queue
   final List<Map<String, String>> _musicQueue = [
-    {
-      'title': 'Dancing All Night',
+    for (final track in builtInMusic) {
+      'title': track.title,
       'subtitle': 'Home Workout Music',
-      'image': 'assets/images/workouts/dancing_all_night_cover.png',
-      'path': 'audio/Dancing_All_Night.wav',
-    },
-    {
-      'title': "Can't Stop",
-      'subtitle': 'Home Workout Music',
-      'image': 'assets/images/workouts/cant_stop_cover.png',
-      'path': 'audio/Cant_Stop.wav',
-    },
-    {
-      'title': 'Holiday Wishes',
-      'subtitle': 'Home Workout Music',
-      'image': 'assets/images/workouts/holiday_wishes_cover.png',
-      'path': 'audio/Holiday_Wishes.wav',
+      'image': track.artwork,
+      'path': track.path,
     },
   ];
 

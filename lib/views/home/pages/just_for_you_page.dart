@@ -27,6 +27,7 @@ class JustForYouPage extends StatelessWidget {
       }
       return TrainingCollectionPage(
         title: 'Just For You',
+        useRecommendationArtwork: true,
         workouts: workouts.take(12).toList(),
         gender: current?.gender,
       );

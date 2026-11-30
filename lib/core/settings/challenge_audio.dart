@@ -4,23 +4,18 @@ import 'dart:io';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'settings_record.dart';
+import 'built_in_music.dart';
 
 class ChallengeAudio extends ChangeNotifier {
   final player = AudioPlayer();
   StreamSubscription<PlayerState>? subscription;
   StreamSubscription<void>? completedSubscription;
   String? loadedPath;
-  String get cover => index < 3
-      ? [
-          'assets/images/workouts/dancing_all_night_cover.png',
-          'assets/images/workouts/cant_stop_cover.png',
-          'assets/images/workouts/holiday_wishes_cover.png',
-        ][index]
+  String get cover => index < builtInMusic.length
+      ? builtInMusic[index].artwork
       : 'assets/images/workouts/hiit_fat_burning.jpg';
   final tracks = <(String, String)>[
-    ('Dancing All Night', 'audio/Dancing_All_Night.wav'),
-    ("Can't Stop", 'audio/Cant_Stop.wav'),
-    ('Holiday Wishes', 'audio/Holiday_Wishes.wav'),
+    for (final track in builtInMusic) (track.title, track.path),
   ];
   int index = 0;
   bool enabled = true, playing = false, repeat = true, disposed = false;
@@ -46,7 +41,7 @@ class ChallengeAudio extends ChangeNotifier {
       }
     }
     if (disposed) return;
-    final saved = prefs.getString('settings_current_track');
+    final saved = resolveSavedMusicPath(prefs.getString('settings_current_track'));
     final found = tracks.indexWhere((t) => t.$2 == saved);
     if (found >= 0) index = found;
     subscription ??= player.onPlayerStateChanged.listen((state) {
