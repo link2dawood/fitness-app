@@ -17,7 +17,7 @@ void main() {
       final mapping = challengeAvatarFrames[id]!;
       expect(
         File(
-          'assets/images/challenge_avatars/atlas_${mapping.$1}.png',
+          'assets/images/challenge_avatars/atlas_${mapping.$1}.webp',
         ).existsSync(),
         isTrue,
       );
@@ -50,7 +50,7 @@ void main() {
       for (var atlas = 6; atlas <= 13; atlas++) {
         final codec = await ui.instantiateImageCodec(
           await File(
-            'assets/images/challenge_avatars/atlas_$atlas.png',
+            'assets/images/challenge_avatars/atlas_$atlas.webp',
           ).readAsBytes(),
         );
         final frame = await codec.getNextFrame();
@@ -85,7 +85,7 @@ void main() {
     await tester.pumpWidget(app());
     await tester.runAsync(
       () => precacheImage(
-        const AssetImage('assets/images/challenge_avatars/atlas_6.png'),
+        const AssetImage('assets/images/challenge_avatars/atlas_6.webp'),
         tester.element(find.byType(ChallengeAvatar)),
       ),
     );

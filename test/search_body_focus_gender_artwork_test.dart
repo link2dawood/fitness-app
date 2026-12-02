@@ -58,7 +58,7 @@ void main() {
         );
         final path =
             'assets/images/body/${entry.value}'
-            '${gender == Gender.female ? '_female' : ''}.png';
+            '${gender == Gender.female ? '_female' : ''}.webp';
         final provider = image.image as ResizeImage;
         expect((provider.imageProvider as AssetImage).assetName, path);
         expect(File(path).existsSync(), isTrue);

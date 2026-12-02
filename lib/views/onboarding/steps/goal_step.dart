@@ -54,38 +54,38 @@ class _GoalCard extends StatelessWidget {
     if (gender == Gender.female) {
       switch (goal) {
         case FitnessGoal.loseWeight:
-          return 'assets/images/ui/goal_female_lose_weight.jpg';
+          return 'assets/images/ui/goal_female_lose_weight.webp';
         case FitnessGoal.buildMuscle:
-          return 'assets/images/ui/goal_female_build_muscle.jpg';
+          return 'assets/images/ui/goal_female_build_muscle.webp';
         case FitnessGoal.keepFit:
-          return 'assets/images/ui/goal_female_keep_fit.jpg';
+          return 'assets/images/ui/goal_female_keep_fit.webp';
         case FitnessGoal.endurance:
-          return 'assets/images/ui/goal_female_endurance.jpg';
+          return 'assets/images/ui/goal_female_endurance.webp';
       }
     }
 
     switch (goal) {
       case FitnessGoal.loseWeight:
-        return 'assets/images/workouts/popular_burn_fat_male_1.jpg';
+        return 'assets/images/workouts/popular_burn_fat_male_1.webp';
       case FitnessGoal.buildMuscle:
-        return 'assets/images/workouts/popular_build_muscle_male_3.jpg';
+        return 'assets/images/workouts/popular_build_muscle_male_3.webp';
       case FitnessGoal.keepFit:
-        return 'assets/images/workouts/popular_keep_fit_male_1.jpg';
+        return 'assets/images/workouts/popular_keep_fit_male_1.webp';
       case FitnessGoal.endurance:
-        return 'assets/images/workouts/popular_burn_fat_male_3.jpg';
+        return 'assets/images/workouts/popular_burn_fat_male_3.webp';
     }
   }
 
   String _getFallbackAsset(FitnessGoal goal) {
     switch (goal) {
       case FitnessGoal.loseWeight:
-        return 'assets/images/ui/pro_before_after.jpg';
+        return 'assets/images/ui/pro_before_after.webp';
       case FitnessGoal.buildMuscle:
-        return 'assets/images/workouts/abs.jpg';
+        return 'assets/images/workouts/abs.webp';
       case FitnessGoal.keepFit:
-        return 'assets/images/ui/plan_athlete.jpg';
+        return 'assets/images/ui/plan_athlete.webp';
       case FitnessGoal.endurance:
-        return 'assets/images/workouts/stretch_warmup.jpg';
+        return 'assets/images/workouts/stretch_warmup.webp';
     }
   }
 

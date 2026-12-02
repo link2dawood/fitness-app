@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
@@ -320,6 +321,16 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
 
           const SizedBox(height: 24),
+
+          if (kDebugMode) ...[
+            ElevatedButton(
+              onPressed: () {
+                throw StateError('This is test exception');
+              },
+              child: const Text('Verify Sentry Setup'),
+            ),
+            const SizedBox(height: 24),
+          ],
         ],
       ),
     );

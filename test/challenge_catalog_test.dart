@@ -180,7 +180,7 @@ void main() {
       expect(File(image).existsSync(), isTrue, reason: image);
       images.add(image);
       if (maleChallengeArtworkIds.contains(item.workoutId)) {
-        expect(image, endsWith('_male.jpg'));
+        expect(image, endsWith('_male.webp'));
         expect(image, isNot(item.workout.image));
       }
       expect(challengeArtwork(item.workout, Gender.female), item.workout.image);
@@ -216,7 +216,7 @@ void main() {
       images.add(image);
       expect(item.workout.exerciseIds, isNotEmpty);
       expect(hasFemaleChallengePoster(item.workoutId), isTrue);
-      expect(image, contains('_female.png'));
+      expect(image, contains('_female.webp'));
       expect(File(image).existsSync(), isTrue, reason: image);
     }
     expect(images, hasLength(female.length));
@@ -237,7 +237,7 @@ void main() {
       expect(hasFemaleChallengePoster(card.workout.id), isTrue);
       expect(
         challengePosterArtwork(card.workout, Gender.female),
-        contains('_female.png'),
+        contains('_female.webp'),
       );
     }
     expect(find.text('LOSE WEIGHT\nFOR MEN'), findsNothing);

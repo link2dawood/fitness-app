@@ -72,7 +72,7 @@ class PlanReadyView extends StatelessWidget {
                     ),
                     child: ClipOval(
                       child: Image.asset(
-                        'assets/images/ui/plan_coach.jpg',
+                        'assets/images/ui/plan_coach.webp',
                         fit: BoxFit.cover,
                         alignment: const Alignment(0, -0.6),
                       ),
@@ -184,8 +184,8 @@ class PlanReadyView extends StatelessWidget {
                               borderRadius: BorderRadius.circular(18),
                               child: Image.asset(
                                 profile?.gender == Gender.female
-                                    ? 'assets/images/ui/plan_athlete_female.jpg'
-                                    : 'assets/images/ui/plan_athlete.jpg',
+                                    ? 'assets/images/ui/plan_athlete_female.webp'
+                                    : 'assets/images/ui/plan_athlete.webp',
                                 width: MediaQuery.sizeOf(context).width < 380
                                     ? 72
                                     : 135,

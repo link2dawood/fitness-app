@@ -164,9 +164,9 @@ class TrainingPhotoCard extends StatelessWidget {
                           for (final path
                               in collageImages ??
                                   [
-                                    'assets/images/workouts/hiit_fat_burning.jpg',
-                                    'assets/images/workouts/dumbbell_abs_shaper.jpg',
-                                    'assets/images/workouts/massive_body.jpg',
+                                    'assets/images/workouts/hiit_fat_burning.webp',
+                                    'assets/images/workouts/dumbbell_abs_shaper.webp',
+                                    'assets/images/workouts/massive_body.webp',
                                   ])
                             Expanded(
                               child: CoverAssetPhoto(path),

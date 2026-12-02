@@ -61,30 +61,30 @@ Map<String, String> get mediumDurationArtwork {
     ...beginnerArtwork,
     ...intermediateArtwork,
     ...advancedArtwork,
-    'butt_beginner': 'assets/images/workouts/beginner_10_min_butt_workout.jpg',
+    'butt_beginner': 'assets/images/workouts/beginner_10_min_butt_workout.webp',
     'butt_intermediate':
-        'assets/images/workouts/advanced_booty_shaping_butt_lifting.jpg',
-    'forearm_beginner': 'assets/images/workouts/dumbbell_abs_shaper.jpg',
+        'assets/images/workouts/advanced_booty_shaping_butt_lifting.webp',
+    'forearm_beginner': 'assets/images/workouts/dumbbell_abs_shaper.webp',
     'forearm_intermediate':
-        'assets/images/workouts/challenge_get_ripped_with_dumbbell_male.jpg',
-    'forearm_foundation': 'assets/images/workouts/advanced_arm_advanced.jpg',
-    'shred_your_quads': 'assets/images/workouts/advanced_leg_advanced.jpg',
+        'assets/images/workouts/challenge_get_ripped_with_dumbbell_male.webp',
+    'forearm_foundation': 'assets/images/workouts/advanced_arm_advanced.webp',
+    'shred_your_quads': 'assets/images/workouts/advanced_leg_advanced.webp',
     'build_wider_shoulders_intermediate':
-        'assets/images/workouts/advanced_build_wider_shoulders_advanced.jpg',
+        'assets/images/workouts/advanced_build_wider_shoulders_advanced.webp',
     'shoulder_back_intermediate':
-        'assets/images/workouts/advanced_shoulder_back_advanced.jpg',
+        'assets/images/workouts/advanced_shoulder_back_advanced.webp',
     'lose_fat_no_jumping':
-        'assets/images/workouts/advanced_belly_fat_burner_hiit_advanced.jpg',
+        'assets/images/workouts/advanced_belly_fat_burner_hiit_advanced.webp',
     'man_boobs_hiit_intermediate':
-        'assets/images/workouts/advanced_man_boobs_hiit_advanced.jpg',
+        'assets/images/workouts/advanced_man_boobs_hiit_advanced.webp',
     'stay_in_shape_at_home':
-        'assets/images/workouts/intermediate_athletes_choice_at_home.jpg',
+        'assets/images/workouts/intermediate_athletes_choice_at_home.webp',
     'grow_taller_foundation':
-        'assets/images/workouts/duration_grow_taller_foundation.jpg',
-    'height_starter': 'assets/images/workouts/duration_height_starter.jpg',
+        'assets/images/workouts/duration_grow_taller_foundation.webp',
+    'height_starter': 'assets/images/workouts/duration_height_starter.webp',
     'explosive_height_gains':
-        'assets/images/workouts/duration_explosive_height_gains.jpg',
-    '360_height_boost': 'assets/images/workouts/duration_360_height_boost.jpg',
+        'assets/images/workouts/duration_explosive_height_gains.webp',
+    '360_height_boost': 'assets/images/workouts/duration_360_height_boost.webp',
   };
   return {for (final id in mediumDurationWorkoutIds) id: images[id]!};
 }

@@ -78,205 +78,205 @@ class DiscoverCatalog {
     [
       DiscoverWorkoutCard(
         'beginner_chest_workout',
-        'assets/images/workouts/hiit_fat_burning.jpg',
+        'assets/images/workouts/hiit_fat_burning.webp',
       ),
-      DiscoverWorkoutCard('abs_beginner', 'assets/images/workouts/abs.jpg'),
+      DiscoverWorkoutCard('abs_beginner', 'assets/images/workouts/abs.webp'),
     ],
     [
       DiscoverWorkoutCard(
         'build_wider_shoulders',
-        'assets/images/workouts/shoulder_tension_relief.jpg',
+        'assets/images/workouts/shoulder_tension_relief.webp',
       ),
       DiscoverWorkoutCard(
         'belly_fat_burner_hiit_intermediate',
-        'assets/images/workouts/squat.jpg',
+        'assets/images/workouts/squat.webp',
       ),
     ],
     [
       DiscoverWorkoutCard(
         'full_body_muscle_growth',
-        'assets/images/workouts/full_body_muscle_growth.jpg',
+        'assets/images/workouts/full_body_muscle_growth.webp',
       ),
       DiscoverWorkoutCard(
         'abs_intermediate',
-        'assets/images/workouts/dumbbell_abs_shaper.jpg',
+        'assets/images/workouts/dumbbell_abs_shaper.webp',
       ),
     ],
     [
       DiscoverWorkoutCard(
         'fat_burning_hiit',
-        'assets/images/workouts/belly_fat_burn.jpg',
+        'assets/images/workouts/belly_fat_burn.webp',
       ),
     ],
   ];
   static const List<DiscoverWorkoutCard> beginners = [
     DiscoverWorkoutCard(
       'beginner_arm_routine',
-      'assets/images/workouts/discover_arm_workout.jpg',
+      'assets/images/workouts/discover_arm_workout.webp',
     ),
     DiscoverWorkoutCard(
       'beginner_abs_shred',
-      'assets/images/workouts/discover_abs_outdoor.jpg',
+      'assets/images/workouts/discover_abs_outdoor.webp',
     ),
     DiscoverWorkoutCard(
       'build_wider_shoulders',
-      'assets/images/workouts/shoulder_tension_relief.jpg',
+      'assets/images/workouts/shoulder_tension_relief.webp',
     ),
     DiscoverWorkoutCard(
       'lose_fat_no_jumping',
-      'assets/images/workouts/lower_body.jpg',
+      'assets/images/workouts/lower_body.webp',
     ),
     DiscoverWorkoutCard(
       'beginner_back_builder',
-      'assets/images/workouts/beginner_back_builder.jpg',
+      'assets/images/workouts/beginner_back_builder.webp',
     ),
     DiscoverWorkoutCard(
       'beginner_chest_workout',
-      'assets/images/workouts/beginner_chest_workout.jpg',
+      'assets/images/workouts/beginner_chest_workout.webp',
     ),
     DiscoverWorkoutCard(
       'beginner_chest_sculpt',
-      'assets/images/workouts/shredded_arms.jpg',
+      'assets/images/workouts/shredded_arms.webp',
     ),
     DiscoverWorkoutCard(
       'abs_beginner',
-      'assets/images/workouts/discover_12min_classic.jpg',
+      'assets/images/workouts/discover_12min_classic.webp',
     ),
   ];
   static const List<List<DiscoverWorkoutCard>> fast = [
     [
       DiscoverWorkoutCard(
         'before_workout_warm_up',
-        'assets/images/workouts/discover_warmup_lunge.jpg',
+        'assets/images/workouts/discover_warmup_lunge.webp',
       ),
       DiscoverWorkoutCard(
         'full_body_shred',
-        'assets/images/workouts/discover_12min_classic.jpg',
+        'assets/images/workouts/discover_12min_classic.webp',
       ),
     ],
     [
-      DiscoverWorkoutCard('6_min_tabata', 'assets/images/workouts/squat.jpg'),
+      DiscoverWorkoutCard('6_min_tabata', 'assets/images/workouts/squat.webp'),
       DiscoverWorkoutCard(
         '3_exercises_lose_belly_fat',
-        'assets/images/workouts/belly_fat_burn.jpg',
+        'assets/images/workouts/belly_fat_burn.webp',
       ),
     ],
     [
       DiscoverWorkoutCard(
         '7_min_hiit_fat_burning',
-        'assets/images/workouts/hiit_fat_burning.jpg',
+        'assets/images/workouts/hiit_fat_burning.webp',
       ),
-      DiscoverWorkoutCard('abs_intermediate', 'assets/images/workouts/abs.jpg'),
+      DiscoverWorkoutCard('abs_intermediate', 'assets/images/workouts/abs.webp'),
     ],
     [
       DiscoverWorkoutCard(
         '7_min_hiit_fat_burning',
-        'assets/images/workouts/hiit_fat_burning.jpg',
+        'assets/images/workouts/hiit_fat_burning.webp',
       ),
-      DiscoverWorkoutCard('abs_beginner', 'assets/images/workouts/abs.jpg'),
+      DiscoverWorkoutCard('abs_beginner', 'assets/images/workouts/abs.webp'),
     ],
     [
       DiscoverWorkoutCard(
         'full_body_muscle_growth',
-        'assets/images/workouts/full_body_muscle_growth.jpg',
+        'assets/images/workouts/full_body_muscle_growth.webp',
       ),
     ],
   ];
   static const List<DiscoverWorkoutCard> challenges = [
     DiscoverWorkoutCard(
       'abs_advanced',
-      'assets/images/workouts/discover_killer_core.jpg',
+      'assets/images/workouts/discover_killer_core.webp',
     ),
     DiscoverWorkoutCard(
       'full_body_challenge',
-      'assets/images/workouts/discover_brutal_hiit.jpg',
+      'assets/images/workouts/discover_brutal_hiit.webp',
     ),
     DiscoverWorkoutCard(
       'build_wider_shoulders',
-      'assets/images/workouts/shoulder_tension_relief.jpg',
+      'assets/images/workouts/shoulder_tension_relief.webp',
     ),
-    DiscoverWorkoutCard('six_pack_challenge', 'assets/images/workouts/abs.jpg'),
+    DiscoverWorkoutCard('six_pack_challenge', 'assets/images/workouts/abs.webp'),
     DiscoverWorkoutCard(
       'killer_chest_routine',
-      'assets/images/workouts/beginner_chest_workout.jpg',
+      'assets/images/workouts/beginner_chest_workout.webp',
     ),
     DiscoverWorkoutCard(
       'massive_body_challenge',
-      'assets/images/workouts/massive_body.jpg',
+      'assets/images/workouts/massive_body.webp',
     ),
     DiscoverWorkoutCard(
       '10_min_shredded_arms',
-      'assets/images/workouts/discover_arm_workout.jpg',
+      'assets/images/workouts/discover_arm_workout.webp',
     ),
     DiscoverWorkoutCard(
       'belly_fat_burner_hiit_advanced',
-      'assets/images/workouts/belly_fat_burn.jpg',
+      'assets/images/workouts/belly_fat_burn.webp',
     ),
     DiscoverWorkoutCard(
       'full_body_shred',
-      'assets/images/workouts/full_body_muscle_growth.jpg',
+      'assets/images/workouts/full_body_muscle_growth.webp',
     ),
     DiscoverWorkoutCard(
       'fat_burning_hiit',
-      'assets/images/workouts/discover_brutal_hiit.jpg',
+      'assets/images/workouts/discover_brutal_hiit.webp',
     ),
   ];
   static const List<List<DiscoverWorkoutCard>> stretch = [
     [
       DiscoverWorkoutCard(
         'neck_shoulder_tension_relief',
-        'assets/images/workouts/neck_shoulder_tension_relief.jpg',
+        'assets/images/workouts/neck_shoulder_tension_relief.webp',
       ),
       DiscoverWorkoutCard(
         'lower_body_stretching',
-        'assets/images/workouts/knee_pain_relief.jpg',
+        'assets/images/workouts/knee_pain_relief.webp',
       ),
     ],
     [
       DiscoverWorkoutCard(
         'upper_body_stretching',
-        'assets/images/workouts/upper_body_stretching.jpg',
+        'assets/images/workouts/upper_body_stretching.webp',
       ),
       DiscoverWorkoutCard(
         'back_stretching',
-        'assets/images/workouts/stretch_sleepy.jpg',
+        'assets/images/workouts/stretch_sleepy.webp',
       ),
     ],
     [
       DiscoverWorkoutCard(
         'lower_body_stretching',
-        'assets/images/workouts/lower_body.jpg',
+        'assets/images/workouts/lower_body.webp',
       ),
       DiscoverWorkoutCard(
         'back_stretching',
-        'assets/images/workouts/back_builder.jpg',
+        'assets/images/workouts/back_builder.webp',
       ),
     ],
     [
       DiscoverWorkoutCard(
         'full_body_stretching',
-        'assets/images/workouts/stretch_shoulder.jpg',
+        'assets/images/workouts/stretch_shoulder.webp',
       ),
       DiscoverWorkoutCard(
         'shoulder_tension_relief',
-        'assets/images/workouts/shoulder_tension_relief.jpg',
+        'assets/images/workouts/shoulder_tension_relief.webp',
       ),
     ],
     [
       DiscoverWorkoutCard(
         'morning_warm_up',
-        'assets/images/workouts/stretch_warmup.jpg',
+        'assets/images/workouts/stretch_warmup.webp',
       ),
       DiscoverWorkoutCard(
         'sleepy_time_stretching',
-        'assets/images/workouts/back_sb.jpg',
+        'assets/images/workouts/back_sb.webp',
       ),
     ],
   ];
   static List<DiscoverWorkoutCard> get workoutCards => [
     const DiscoverWorkoutCard(
       heroWorkoutId,
-      'assets/images/workouts/hiit_fat_burning.jpg',
+      'assets/images/workouts/hiit_fat_burning.webp',
     ),
     ...picks.expand((g) => g),
     ...beginners,

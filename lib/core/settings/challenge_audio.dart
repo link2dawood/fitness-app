@@ -13,7 +13,7 @@ class ChallengeAudio extends ChangeNotifier {
   String? loadedPath;
   String get cover => index < builtInMusic.length
       ? builtInMusic[index].artwork
-      : 'assets/images/workouts/hiit_fat_burning.jpg';
+      : 'assets/images/workouts/hiit_fat_burning.webp';
   final tracks = <(String, String)>[
     for (final track in builtInMusic) (track.title, track.path),
   ];

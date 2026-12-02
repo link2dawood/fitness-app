@@ -91,7 +91,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Build Wider Shoulders - advanced",
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/beginner_build_wider_shoulders.jpg',
+    image: 'assets/images/workouts/beginner_build_wider_shoulders.webp',
     exerciseIds: [
       'dumbbell_side_lateral_raise',
       'arnold_dumbbell_press',
@@ -150,7 +150,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Extreme Height Growth",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.stretch,
-    image: 'assets/images/workouts/duration_explosive_height_gains.jpg',
+    image: 'assets/images/workouts/duration_explosive_height_gains.webp',
     exerciseIds: [
       'arm_raises',
       'forward_arm_swings',
@@ -213,7 +213,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Maximum Height Growth",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.stretch,
-    image: 'assets/images/workouts/duration_height_starter.jpg',
+    image: 'assets/images/workouts/duration_height_starter.webp',
     exerciseIds: [
       'standing_side_bend',
       'cross_body_shoulder_stretch',
@@ -276,7 +276,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Grow Taller Foundation',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.stretch,
-    image: 'assets/images/workouts/duration_grow_taller_foundation.jpg',
+    image: 'assets/images/workouts/duration_grow_taller_foundation.webp',
     exerciseIds: [
       'standing_side_bend',
       'cross_body_shoulder_stretch',
@@ -331,7 +331,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Height Starter',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.stretch,
-    image: 'assets/images/workouts/duration_height_starter.jpg',
+    image: 'assets/images/workouts/duration_height_starter.webp',
     exerciseIds: [
       'arm_raises',
       'forward_arm_swings',
@@ -386,7 +386,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Explosive Height Gains',
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.stretch,
-    image: 'assets/images/workouts/duration_explosive_height_gains.jpg',
+    image: 'assets/images/workouts/duration_explosive_height_gains.webp',
     exerciseIds: [
       'standing_side_bend',
       'cross_body_shoulder_stretch',
@@ -441,7 +441,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: '360 Height Boost',
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.stretch,
-    image: 'assets/images/workouts/duration_360_height_boost.jpg',
+    image: 'assets/images/workouts/duration_360_height_boost.webp',
     exerciseIds: [
       'sitting_hamstring_stretch_left',
       'sitting_hamstring_stretch_right',
@@ -496,7 +496,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Booty Shaping & Butt Lifting',
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/advanced_booty_shaping_butt_lifting.jpg',
+    image: 'assets/images/workouts/advanced_booty_shaping_butt_lifting.webp',
     exerciseIds: [
       'hip_bridge_leg_lift_left',
       'hip_bridge_leg_lift_right',
@@ -571,7 +571,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Athletes' Choice at Home",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/intermediate_athletes_choice_at_home.jpg',
+    image: 'assets/images/workouts/intermediate_athletes_choice_at_home.webp',
     exerciseIds: [
       'jumping_jacks',
       'quick_feet',
@@ -632,7 +632,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Dumbbell Workout at Home",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/intermediate_dumbbell_workout_at_home.jpg',
+    image: 'assets/images/workouts/intermediate_dumbbell_workout_at_home.webp',
     exerciseIds: [
       'dumbbell_squat',
       'dumbbell_reverse_lunge',
@@ -656,7 +656,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Butt Blaster Challenge",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/intermediate_butt_blaster_challenge.jpg',
+    image: 'assets/images/workouts/intermediate_butt_blaster_challenge.webp',
     exerciseIds: [
       'butt_bridge',
       'squats',
@@ -718,7 +718,7 @@ const trainingWorkouts = <TrainingWorkout>[
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
     image:
-        'assets/images/workouts/intermediate_intense_leg_power_challenge.jpg',
+        'assets/images/workouts/intermediate_intense_leg_power_challenge.webp',
     exerciseIds: [
       'squats',
       'backward_lunge',
@@ -779,7 +779,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Last Longer in Bed",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/intermediate_last_longer_in_bed.jpg',
+    image: 'assets/images/workouts/intermediate_last_longer_in_bed.webp',
     exerciseIds: [
       'butt_bridge',
       'bird_dog',
@@ -801,7 +801,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Lower Body Strength",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/intermediate_lower_body_strength.jpg',
+    image: 'assets/images/workouts/intermediate_lower_body_strength.webp',
     exerciseIds: [
       'dumbbell_squat',
       'dumbbell_reverse_lunge',
@@ -866,7 +866,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: '10 Min Butt Workout',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'butt_bridge',
       'side_leg_raise_left',
@@ -888,7 +888,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Abs Workout (No Crunch!)',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'dead_bug',
       'knee_plank',
@@ -910,7 +910,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Band Workout at Home',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'band_squat',
       'band_row',
@@ -936,7 +936,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Beginner Core Workout',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'dead_bug',
       'knee_plank',
@@ -960,7 +960,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Beginner Push-Up',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'arm_circles',
       'wall_push_ups',
@@ -981,7 +981,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Immunity Booster at Home',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'arm_circles',
       'punches',
@@ -1004,7 +1004,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Leg Workout (No Jumping!)',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'squats',
       'wall_sit',
@@ -1027,7 +1027,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Shape and Tighten Butt',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'butt_bridge',
       'side_leg_raise_left',
@@ -1052,7 +1052,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Killer Chest Workout',
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'dumbbell_floor_press',
       'dumbbell_lying_triceps_extension',
@@ -1113,7 +1113,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Elite Abs Builder',
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/abs.jpg',
+    image: 'assets/images/workouts/abs.webp',
     exerciseIds: [
       'dumbbell_woodchop_left',
       'dumbbell_woodchop_right',
@@ -1170,7 +1170,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Bigger Chest Builder',
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'dumbbell_lying_triceps_extension',
       'push_ups',
@@ -1229,7 +1229,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Intense V-Taper Challenge',
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'bent_over_row',
       'bent_over_dumbbell_rows_left',
@@ -1288,7 +1288,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Dumbbell Back Strength',
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'bent_over_row',
       'bent_over_dumbbell_rows_left',
@@ -1343,7 +1343,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Ultimate Full Body Builder',
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'dumbbell_squat',
       'dumbbell_reverse_lunge',
@@ -1404,7 +1404,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Peak Full Body Strength',
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'dumbbell_deadlift_left',
       'dumbbell_deadlift_right',
@@ -1463,7 +1463,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Full Body Power Progression',
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'bent_over_row',
       'dumbbell_floor_press',
@@ -1526,7 +1526,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Full Body Dumbbell Basics',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'dumbbell_squat',
       'dumbbell_reverse_lunge',
@@ -1585,7 +1585,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Full Body Strength Starter',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'dumbbell_reverse_lunge',
       'dumbbell_squat',
@@ -1644,7 +1644,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Elite Dumbbell Arms',
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'alternate_hammer_curl',
       'dumbbell_concentration_curl_left',
@@ -1709,7 +1709,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Bigger Arms Challenge',
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'dumbbell_concentration_curl_right',
       'dumbbell_triceps_extension',
@@ -1766,7 +1766,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Arm Mass Builder',
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'dumbbell_concentration_curl_left',
       'dumbbell_concentration_curl_right',
@@ -1823,7 +1823,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Strong Arms Basics',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'alternate_hammer_curl',
       'dumbbell_concentration_curl_left',
@@ -1876,7 +1876,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Ultimate Lower Body Pump',
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/squat.jpg',
+    image: 'assets/images/workouts/squat.webp',
     exerciseIds: [
       'dumbbell_squat',
       'dumbbell_reverse_lunge',
@@ -1935,7 +1935,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Lower Body Muscle Gain',
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/squat.jpg',
+    image: 'assets/images/workouts/squat.webp',
     exerciseIds: [
       'dumbbell_reverse_lunge',
       'dumbbell_deadlift_left',
@@ -1996,7 +1996,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Glutes & Legs Strength Starter',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/squat.jpg',
+    image: 'assets/images/workouts/squat.webp',
     exerciseIds: [
       'dumbbell_squat',
       'dumbbell_reverse_lunge',
@@ -2053,7 +2053,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Lower Back Pain Relief',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.stretch,
-    image: 'assets/images/workouts/stretch_warmup.jpg',
+    image: 'assets/images/workouts/stretch_warmup.webp',
     exerciseIds: [
       'cat_cow_pose',
       'childs_pose',
@@ -2100,7 +2100,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Knee Pain Relief',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.stretch,
-    image: 'assets/images/workouts/knee_pain_relief.jpg',
+    image: 'assets/images/workouts/knee_pain_relief.webp',
     exerciseIds: [
       'sitting_hamstring_stretch_left',
       'sitting_hamstring_stretch_right',
@@ -2126,7 +2126,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: '12 Min Classic',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/discover_12min_classic.jpg',
+    image: 'assets/images/workouts/discover_12min_classic.webp',
     exerciseIds: [
       'dead_bug',
       'heel_touch',
@@ -2149,7 +2149,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Stay in Shape at Home',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'wall_push_ups',
       'squats',
@@ -2204,7 +2204,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Body Calorie Burner',
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/discover_brutal_hiit.jpg',
+    image: 'assets/images/workouts/discover_brutal_hiit.webp',
     exerciseIds: [
       'jumping_jacks',
       'quick_feet',
@@ -2275,7 +2275,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Burn 100 Calories',
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/discover_brutal_hiit.jpg',
+    image: 'assets/images/workouts/discover_brutal_hiit.webp',
     exerciseIds: [
       'jumping_jacks',
       'quick_feet',
@@ -2299,7 +2299,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Brutal Ladder HIIT',
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/discover_brutal_hiit.jpg',
+    image: 'assets/images/workouts/discover_brutal_hiit.webp',
     exerciseIds: [
       'quick_feet',
       'jumping_jacks',
@@ -2370,7 +2370,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'HIIT Intermediate',
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/discover_brutal_hiit.jpg',
+    image: 'assets/images/workouts/discover_brutal_hiit.webp',
     exerciseIds: [
       'jumping_jacks',
       'quick_feet',
@@ -2423,7 +2423,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Get Rid of Man Boobs HIIT - beginner',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/beginner_chest_workout.jpg',
+    image: 'assets/images/workouts/beginner_chest_workout.webp',
     exerciseIds: [
       'arm_circles',
       'wall_push_ups',
@@ -2472,7 +2472,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Get Rid of Man Boobs HIIT - intermediate',
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/beginner_chest_workout.jpg',
+    image: 'assets/images/workouts/beginner_chest_workout.webp',
     exerciseIds: [
       'arm_circles',
       'incline_push_ups',
@@ -2521,7 +2521,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Get Rid of Man Boobs HIIT - advanced',
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/beginner_chest_workout.jpg',
+    image: 'assets/images/workouts/beginner_chest_workout.webp',
     exerciseIds: [
       'jumping_jacks',
       'push_ups',
@@ -2582,7 +2582,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Arm Workout (No Push-Ups!)',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'arm_circles',
       'arm_circles_counterclockwise',
@@ -2633,7 +2633,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Forearm Mastery',
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'alternate_hammer_curl',
       'dumbbell_concentration_curl_left',
@@ -2684,7 +2684,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Forearm Builder',
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'alternate_hammer_curl',
       'dumbbell_concentration_curl_left',
@@ -2735,7 +2735,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Forearm Foundation',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'wrists_ankles_stretch_left',
       'wrists_ankles_stretch_right',
@@ -2786,7 +2786,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Only 4 Moves for Abs',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/abs.jpg',
+    image: 'assets/images/workouts/abs.webp',
     exerciseIds: [
       'cross_arm_crunches',
       'heel_touch',
@@ -2808,7 +2808,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: '10 Min Abs Workout',
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/abs.jpg',
+    image: 'assets/images/workouts/abs.webp',
     exerciseIds: [
       'cross_arm_crunches',
       'bicycle_crunches',
@@ -2828,7 +2828,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Plank Challenge',
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/abs.jpg',
+    image: 'assets/images/workouts/abs.webp',
     exerciseIds: [
       'plank',
       'knee_plank',
@@ -2887,7 +2887,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Ripped V-Cut Abs Sculpting - beginner',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/abs.jpg',
+    image: 'assets/images/workouts/abs.webp',
     exerciseIds: [
       'cross_arm_crunches',
       'heel_touch',
@@ -2934,7 +2934,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Ripped V-Cut Abs Sculpting - intermediate',
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/abs.jpg',
+    image: 'assets/images/workouts/abs.webp',
     exerciseIds: [
       'bicycle_crunches',
       'leg_raises',
@@ -2989,7 +2989,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Ripped V-Cut Abs Sculpting - advanced',
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/abs.jpg',
+    image: 'assets/images/workouts/abs.webp',
     exerciseIds: [
       'bicycle_crunches',
       'leg_raises',
@@ -3048,7 +3048,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Killer Core HIIT Beginner',
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/abs.jpg',
+    image: 'assets/images/workouts/abs.webp',
     exerciseIds: [
       'cross_arm_crunches',
       'dead_bug',
@@ -3105,7 +3105,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Killer Core HIIT Intermediate',
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/abs.jpg',
+    image: 'assets/images/workouts/abs.webp',
     exerciseIds: [
       'bicycle_crunches',
       'mountain_climber',
@@ -3190,7 +3190,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: 'Killer Core HIIT Advanced',
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/abs.jpg',
+    image: 'assets/images/workouts/abs.webp',
     exerciseIds: [
       'bicycle_crunches',
       'mountain_climber',
@@ -3307,7 +3307,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "10 Min Leg Workout",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/squat.jpg',
+    image: 'assets/images/workouts/squat.webp',
     exerciseIds: [
       'quick_feet',
       'right_lunge_knee_hops',
@@ -3324,7 +3324,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "10 Min Shredded Arms",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'bird_dog_right',
       'back_bow_pulls',
@@ -3347,7 +3347,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "20 min \u00e2\u20ac\u00a2 Intermediate",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'military_push_ups',
       'military_press',
@@ -3364,7 +3364,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "26 min \u00e2\u20ac\u00a2 Beginner",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'side_crunches_right',
       'standing_side_bend',
@@ -3379,7 +3379,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "29 min \u00e2\u20ac\u00a2 Advanced",
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'jumping_squats',
       'jumping_push_ups',
@@ -3398,7 +3398,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "3 Exercises Lose Belly Fat",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/abs.jpg',
+    image: 'assets/images/workouts/abs.webp',
     exerciseIds: [
       'dead_bug',
       'heel_touch',
@@ -3418,7 +3418,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "30 min \u00e2\u20ac\u00a2 Advanced",
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'hover_push_up',
       'hip_hinge',
@@ -3437,7 +3437,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "6 Min Tabata",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'superman',
       'side_plank_front_kick_left',
@@ -3454,7 +3454,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "7 Min HIIT Fat Burning",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'torso_twist',
       'trunk_rotation',
@@ -3471,7 +3471,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "7 Min Strong Arms",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'floor_tricep_dips',
       'fast_spider_lunges',
@@ -3488,7 +3488,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Abs Advanced",
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_abs_advanced.jpg',
+    image: 'assets/images/workouts/bf_abs_advanced.webp',
     exerciseIds: [
       'plank_jacks',
       'plank_hip_dips',
@@ -3542,7 +3542,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Abs Beginner",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_abs_beginner.jpg',
+    image: 'assets/images/workouts/bf_abs_beginner.webp',
     exerciseIds: [
       'in_and_outs',
       'jumping_jacks',
@@ -3569,7 +3569,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Abs Intermediate",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_abs_intermediate.jpg',
+    image: 'assets/images/workouts/bf_abs_intermediate.webp',
     exerciseIds: [
       'toy_soldiers',
       'torso_twist',
@@ -3623,7 +3623,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Arm Advanced",
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_arm_advanced.jpg',
+    image: 'assets/images/workouts/bf_arm_advanced.webp',
     exerciseIds: [
       'bird_dog_left',
       'bird_dog_right',
@@ -3691,7 +3691,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Arm Beginner",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_arm_beginner.jpg',
+    image: 'assets/images/workouts/bf_arm_beginner.webp',
     exerciseIds: [
       'floor_tricep_dips',
       'fast_spider_lunges',
@@ -3741,7 +3741,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Arm Building Circuit",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'toy_soldiers',
       'triceps_kickbacks',
@@ -3801,7 +3801,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Arm Intermediate",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_arm_intermediate.jpg',
+    image: 'assets/images/workouts/bf_arm_intermediate.webp',
     exerciseIds: [
       'claps_over_head',
       'crab_kick_up',
@@ -3818,7 +3818,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Back Stretching",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.stretch,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'wrists_ankles_stretch_left',
       'wrists_ankles_stretch_right',
@@ -3844,7 +3844,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Before Workout Warm-Up",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.warmUp,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'side_step_jacks',
       'side_arm_raise',
@@ -3859,7 +3859,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Beginner Abs Shred",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/challenge_beginner_abs_shred.jpg',
+    image: 'assets/images/workouts/challenge_beginner_abs_shred.webp',
     exerciseIds: [
       'plank_hip_dips',
       'quick_feet',
@@ -3883,7 +3883,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Beginner Arm Routine",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'cross_touch_and_reach',
       'crab_kicks',
@@ -3898,7 +3898,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Beginner Back Builder",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'quick_feet',
       'reverse_snow_angels',
@@ -3921,7 +3921,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Beginner Chest Sculpt",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'swimmer_superman_timed',
       'slow_mountain_climber',
@@ -3979,7 +3979,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Beginner Chest Workout",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'side_plank_front_kick_right',
       'swimmer_and_superman',
@@ -3994,7 +3994,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Belly Fat Burner HIIT Advanced",
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/abs.jpg',
+    image: 'assets/images/workouts/abs.webp',
     exerciseIds: [
       'knee_to_elbow_crunches',
       'knee_plank',
@@ -4074,7 +4074,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Belly Fat Burner HIIT Beginner",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/abs.jpg',
+    image: 'assets/images/workouts/abs.webp',
     exerciseIds: [
       'bent_knee_side_hip_raises_right',
       'bent_knee_side_hip_raises_left',
@@ -4134,7 +4134,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Belly Fat Burner HIIT Intermediate",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/abs.jpg',
+    image: 'assets/images/workouts/abs.webp',
     exerciseIds: [
       'side_crunches_right',
       'standing_side_bend',
@@ -4206,7 +4206,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Bigger Strong Quads Leg Workout",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/squat.jpg',
+    image: 'assets/images/workouts/squat.webp',
     exerciseIds: [
       'thread_needle_left',
       'thread_needle_right',
@@ -4229,7 +4229,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Bubble Butt Workout",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/squat.jpg',
+    image: 'assets/images/workouts/squat.webp',
     exerciseIds: [
       'wall_glute_kickback_left_hold',
       'wall_glute_kickback_right_hold',
@@ -4246,7 +4246,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Build Strong Triceps",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'mountain_climber_timed',
       'overhead_arm_clockwise_circles',
@@ -4263,7 +4263,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Build Wider Shoulders",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'jumping_jacks',
       'lunge_twist',
@@ -4289,7 +4289,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Build Wider Shoulders - advanced",
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'squat_reach_ups',
       'star_jumps',
@@ -4353,7 +4353,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Build Wider Shoulders - intermediate",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'lateral_plank_walk',
       'left_leg_lateral_raise',
@@ -4405,7 +4405,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Butt Advanced",
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_butt_advanced.jpg',
+    image: 'assets/images/workouts/bf_butt_advanced.webp',
     exerciseIds: [
       'in_and_outs',
       'jumping_jacks',
@@ -4453,7 +4453,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Butt Beginner",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_butt_beginner.jpg',
+    image: 'assets/images/workouts/bf_butt_beginner.webp',
     exerciseIds: [
       'mountain_climber_timed',
       'push_up_rotation',
@@ -4479,7 +4479,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Butt Intermediate",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_butt_intermediate.jpg',
+    image: 'assets/images/workouts/bf_butt_intermediate.webp',
     exerciseIds: [
       'bird_dog',
       'bridge',
@@ -4525,7 +4525,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Butt Lift & Rounder Booty",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/squat.jpg',
+    image: 'assets/images/workouts/squat.webp',
     exerciseIds: [
       'lateral_plank_walk',
       'mountain_climber',
@@ -4542,7 +4542,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "CALISTHENICS PLAN",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/beginner_beginner_push_up.jpg',
+    image: 'assets/images/workouts/beginner_beginner_push_up.webp',
     exerciseIds: [
       'cross_body_shoulder_stretch',
       'elbow_rotations',
@@ -4597,7 +4597,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Chest Advanced",
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_chest_advanced.jpg',
+    image: 'assets/images/workouts/bf_chest_advanced.webp',
     exerciseIds: [
       'jumping_push_ups',
       'knee_push_ups',
@@ -4624,7 +4624,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Chest Beginner",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_chest_beginner.jpg',
+    image: 'assets/images/workouts/bf_chest_beginner.webp',
     exerciseIds: [
       'straight_arm_plank',
       'staggered_push_ups',
@@ -4639,7 +4639,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Chest Intermediate",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_chest_intermediate.jpg',
+    image: 'assets/images/workouts/bf_chest_intermediate.webp',
     exerciseIds: [
       'bird_dog',
       'box_push_ups',
@@ -4656,7 +4656,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Defined Arms with Dumbbells",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'dumbbell_woodchop_left',
       'dumbbell_woodchop_right',
@@ -4682,7 +4682,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Dumbbell Abs Shaper",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/abs.jpg',
+    image: 'assets/images/workouts/abs.webp',
     exerciseIds: [
       'dumbbell_single_arm_otis_up_left',
       'dumbbell_single_arm_otis_up_right',
@@ -4709,7 +4709,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Easy Arm Workout with Dumbbells",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'dumbbell_woodchop_left',
       'dumbbell_woodchop_right',
@@ -4734,7 +4734,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "FULL BODY CHALLENGE",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/challenge_full_body_challenge.jpg',
+    image: 'assets/images/workouts/challenge_full_body_challenge.webp',
     exerciseIds: [
       'knee_to_elbow_crunches',
       'plie_squats',
@@ -4756,7 +4756,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Fat Burning HIIT",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'scissors',
       'side_lying_leg_lift_left',
@@ -4802,7 +4802,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Forearm Advanced",
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_forearm_advanced.jpg',
+    image: 'assets/images/workouts/bf_forearm_advanced.webp',
     exerciseIds: [
       'reverse_flys',
       'right_leg_lateral_raise',
@@ -4862,7 +4862,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Forearm Beginner",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_forearm_beginner.jpg',
+    image: 'assets/images/workouts/bf_forearm_beginner.webp',
     exerciseIds: [
       'back_bow_pulls',
       'back_arches',
@@ -4922,7 +4922,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Forearm Intermediate",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_forearm_intermediate.jpg',
+    image: 'assets/images/workouts/bf_forearm_intermediate.webp',
     exerciseIds: [
       'arm_raises',
       'alternating_hooks',
@@ -4982,7 +4982,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Full Body Muscle Growth",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'side_leg_raise_left',
       'side_leg_raise_right',
@@ -5042,7 +5042,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Full Body Shred",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/advanced_body_calorie_burner.jpg',
+    image: 'assets/images/workouts/advanced_body_calorie_burner.webp',
     exerciseIds: [
       'glute_kick_back_right',
       'glute_kickback_crossover_left',
@@ -5059,7 +5059,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Full Body Stretching",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.stretch,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'sitting_hamstring_stretch_left',
       'sitting_hamstring_stretch_right',
@@ -5084,7 +5084,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "GET RIPPED WITH DUMBBELL",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/challenge_get_ripped_with_dumbbell.jpg',
+    image: 'assets/images/workouts/challenge_get_ripped_with_dumbbell.webp',
     exerciseIds: [
       'dumbbell_kickbacks',
       'dumbbell_woodchop_left',
@@ -5101,7 +5101,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "INTENSE BELLY FAT BURN",
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/beginner_killer_core_hiit_beginner.jpg',
+    image: 'assets/images/workouts/beginner_killer_core_hiit_beginner.webp',
     exerciseIds: [
       'back_bow_pulls',
       'back_arches',
@@ -5120,7 +5120,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Intense Leg Transformation",
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/squat.jpg',
+    image: 'assets/images/workouts/squat.webp',
     exerciseIds: [
       'wall_glute_kickback_right_hold',
       'walk_the_dog',
@@ -5192,7 +5192,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Killer Chest Routine",
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'plank_taps',
       'plank_leg_up',
@@ -5212,7 +5212,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "LOSE WEIGHT FOR MEN",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/advanced_belly_fat_burner_hiit_advanced.jpg',
+    image: 'assets/images/workouts/advanced_belly_fat_burner_hiit_advanced.webp',
     exerciseIds: [
       'mountain_climber_timed',
       'squats',
@@ -5234,7 +5234,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "LOWER BODY",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/squat.jpg',
+    image: 'assets/images/workouts/squat.webp',
     exerciseIds: [
       'mountain_climber_timed',
       'push_up_rotation',
@@ -5252,7 +5252,7 @@ const trainingWorkouts = <TrainingWorkout>[
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
     image:
-        'assets/images/workouts/intermediate_intense_leg_power_challenge.jpg',
+        'assets/images/workouts/intermediate_intense_leg_power_challenge.webp',
     exerciseIds: [
       'right_lunge_knee_hops',
       'reverse_flutter_kicks',
@@ -5269,7 +5269,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Leg Advanced",
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_leg_advanced.jpg',
+    image: 'assets/images/workouts/bf_leg_advanced.webp',
     exerciseIds: [
       'wall_sit',
       'wall_calf_raises',
@@ -5367,7 +5367,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Leg Beginner",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_leg_beginner.jpg',
+    image: 'assets/images/workouts/bf_leg_beginner.webp',
     exerciseIds: [
       'single_right_leg_calf_raises',
       'single_left_leg_calf_raises',
@@ -5382,7 +5382,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Leg Intermediate",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_leg_intermediate.jpg',
+    image: 'assets/images/workouts/bf_leg_intermediate.webp',
     exerciseIds: [
       'sumo_squat_leg_raises',
       'side_lying_leg_lift_right',
@@ -5466,7 +5466,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Legs & Glutes",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/squat.jpg',
+    image: 'assets/images/workouts/squat.webp',
     exerciseIds: [
       'wall_standing_glute_kickbacks_right',
       'wall_glute_kickback_left_hold',
@@ -5483,7 +5483,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Lose Fat (No Jumping!)",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'v_hold',
       'wide_arm_push_ups',
@@ -5539,7 +5539,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Lose Weight for Women",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/challenge_lose_weight_for_women.jpg',
+    image: 'assets/images/workouts/challenge_lose_weight_for_women.webp',
     exerciseIds: [
       'spiderman_plank',
       'straight_arm_knee_plank',
@@ -5556,7 +5556,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Lower Body Stretching",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.stretch,
-    image: 'assets/images/workouts/squat.jpg',
+    image: 'assets/images/workouts/squat.webp',
     exerciseIds: [
       'wrists_ankles_stretch_right',
       'adductor_stretch_standing',
@@ -5604,7 +5604,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "MASSIVE BODY CHALLENGE",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/advanced_leg_advanced.jpg',
+    image: 'assets/images/workouts/advanced_leg_advanced.webp',
     exerciseIds: [
       'bent_knee_side_hip_raises_right',
       'bent_knee_side_hip_raises_left',
@@ -5621,7 +5621,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Morning Warm-Up",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.warmUp,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'side_arm_raise',
       'forward_arm_swings',
@@ -5636,7 +5636,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Neck & Shoulder Tension Relief",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.stretch,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'triangle_pose_left',
       'triangle_pose_right',
@@ -5682,7 +5682,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Quick Bigger Chest Building",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'reverse_push_ups',
       'straight_arm_plank',
@@ -5705,7 +5705,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Rounder Booty Shaping",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/squat.jpg',
+    image: 'assets/images/workouts/squat.webp',
     exerciseIds: [
       'straight_arm_plank',
       'standing_glute_kickbacks',
@@ -5763,7 +5763,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "SIX PACK CHALLENGE",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/advanced_ripped_v_cut_abs_advanced.jpg',
+    image: 'assets/images/workouts/advanced_ripped_v_cut_abs_advanced.webp',
     exerciseIds: [
       'plank_hip_dips',
       'quick_feet',
@@ -5780,7 +5780,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Sculpted Arms Workout",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'jumping_jacks',
       'lunge_twist',
@@ -5797,7 +5797,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Shoulder & Back Advanced",
     difficulty: ExerciseDifficulty.hard,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_shoulder_back_advanced.jpg',
+    image: 'assets/images/workouts/bf_shoulder_back_advanced.webp',
     exerciseIds: [
       'side_plank_front_kick_right',
       'swimmer_and_superman',
@@ -5843,7 +5843,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Shoulder & Back Beginner",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_shoulder_back_beginner.jpg',
+    image: 'assets/images/workouts/bf_shoulder_back_beginner.webp',
     exerciseIds: [
       'standing_crossover_toe_touches',
       'straight_arm_plank_to_pike',
@@ -5889,7 +5889,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Shoulder & Back Intermediate",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/bf_shoulder_back_intermediate.jpg',
+    image: 'assets/images/workouts/bf_shoulder_back_intermediate.webp',
     exerciseIds: [
       'star_crawl',
       'straight_leg_bounds',
@@ -5935,7 +5935,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Shoulder Tension Relief",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.stretch,
-    image: 'assets/images/workouts/back_builder.jpg',
+    image: 'assets/images/workouts/back_builder.webp',
     exerciseIds: [
       'side_lying_floor_stretch_right',
       'seated_cat_cow',
@@ -5952,7 +5952,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Shred Your Quads",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/squat.jpg',
+    image: 'assets/images/workouts/squat.webp',
     exerciseIds: [
       'up_down_plank',
       'wall_sit',
@@ -6008,7 +6008,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Sleepy Time Stretching",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.stretch,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'downward_facing_dog_wall',
       'forward_bend',
@@ -6023,7 +6023,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Strong Legs Routine",
     difficulty: ExerciseDifficulty.medium,
     type: ExerciseType.training,
-    image: 'assets/images/workouts/squat.jpg',
+    image: 'assets/images/workouts/squat.webp',
     exerciseIds: [
       'flutter_kick_squats',
       'frog_pump',
@@ -6046,7 +6046,7 @@ const trainingWorkouts = <TrainingWorkout>[
     title: "Upper Body Stretching",
     difficulty: ExerciseDifficulty.easy,
     type: ExerciseType.stretch,
-    image: 'assets/images/workouts/massive_body.jpg',
+    image: 'assets/images/workouts/massive_body.webp',
     exerciseIds: [
       'clasp_hands_behind_back',
       'double_knees_to_chest',

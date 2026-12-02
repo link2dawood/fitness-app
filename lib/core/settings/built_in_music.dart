@@ -14,7 +14,7 @@ const builtInMusic = [
 
 extension BuiltInTrackAssets on ({String title, String stem, String cover}) {
   String get path => 'audio/$stem.m4a';
-  String get artwork => 'assets/images/workouts/$cover.png';
+  String get artwork => 'assets/images/workouts/$cover.webp';
 }
 
 String? resolveSavedMusicPath(String? saved) {

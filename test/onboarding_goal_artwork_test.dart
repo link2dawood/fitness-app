@@ -17,23 +17,23 @@ void main() {
         final expected = gender == Gender.female
             ? {
                 FitnessGoal.loseWeight:
-                    'assets/images/ui/goal_female_lose_weight.jpg',
+                    'assets/images/ui/goal_female_lose_weight.webp',
                 FitnessGoal.buildMuscle:
-                    'assets/images/ui/goal_female_build_muscle.jpg',
+                    'assets/images/ui/goal_female_build_muscle.webp',
                 FitnessGoal.keepFit:
-                    'assets/images/ui/goal_female_keep_fit.jpg',
+                    'assets/images/ui/goal_female_keep_fit.webp',
                 FitnessGoal.endurance:
-                    'assets/images/ui/goal_female_endurance.jpg',
+                    'assets/images/ui/goal_female_endurance.webp',
               }
             : {
                 FitnessGoal.loseWeight:
-                    'assets/images/workouts/popular_burn_fat_male_1.jpg',
+                    'assets/images/workouts/popular_burn_fat_male_1.webp',
                 FitnessGoal.buildMuscle:
-                    'assets/images/workouts/popular_build_muscle_male_3.jpg',
+                    'assets/images/workouts/popular_build_muscle_male_3.webp',
                 FitnessGoal.keepFit:
-                    'assets/images/workouts/popular_keep_fit_male_1.jpg',
+                    'assets/images/workouts/popular_keep_fit_male_1.webp',
                 FitnessGoal.endurance:
-                    'assets/images/workouts/popular_burn_fat_male_3.jpg',
+                    'assets/images/workouts/popular_burn_fat_male_3.webp',
               };
         await tester.pumpWidget(
           ChangeNotifierProvider.value(

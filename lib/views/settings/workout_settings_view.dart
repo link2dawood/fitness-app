@@ -65,7 +65,7 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
             'title': title,
             'path': path,
             'subtitle': 'Saved device audio',
-            'image': 'assets/images/workouts/hiit_fat_burning.jpg',
+            'image': 'assets/images/workouts/hiit_fat_burning.webp',
           });
         } catch (_) {
           // Skip invalid saved entries while retaining the built-in songs.
@@ -307,7 +307,7 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
       final track = {
         'title': title,
         'subtitle': 'Saved device audio',
-        'image': 'assets/images/workouts/hiit_fat_burning.jpg',
+        'image': 'assets/images/workouts/hiit_fat_burning.webp',
         'path': saved.path,
       };
       final prefs = _prefs ?? await SettingsRecord.load('settings_');

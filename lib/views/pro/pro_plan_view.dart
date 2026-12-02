@@ -31,7 +31,7 @@ class _ProPlanViewState extends State<ProPlanView> {
 
   static const _reviews = [
     _Review(
-      image: 'assets/images/reviews/user_1.jpg',
+      image: 'assets/images/reviews/user_1.webp',
       stars: 5,
       title: 'Lose 10kg in just 1 month',
       body:
@@ -42,7 +42,7 @@ class _ProPlanViewState extends State<ProPlanView> {
       date: '2025/02/14',
     ),
     _Review(
-      image: 'assets/images/reviews/user_2.jpg',
+      image: 'assets/images/reviews/user_2.webp',
       stars: 5,
       title: 'Boost vitality and confidence',
       body:
@@ -52,7 +52,7 @@ class _ProPlanViewState extends State<ProPlanView> {
       date: '2024/11/26',
     ),
     _Review(
-      image: 'assets/images/reviews/user_3.jpg',
+      image: 'assets/images/reviews/user_3.webp',
       stars: 5,
       title: 'Super helpful home workout app',
       body:
@@ -217,7 +217,7 @@ class _ProPlanViewState extends State<ProPlanView> {
         children: [
           // Full-width before/after image
           Image.asset(
-            'assets/images/ui/pro_before_after.jpg',
+            'assets/images/ui/pro_before_after.webp',
             fit: BoxFit.cover,
             alignment: const Alignment(0, -0.3),
           ),

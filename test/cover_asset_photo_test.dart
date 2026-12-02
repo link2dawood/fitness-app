@@ -16,7 +16,7 @@ void main() {
             child: SizedBox(
               width: 64,
               height: 80,
-              child: CoverAssetPhoto('assets/images/workouts/abs.jpg'),
+              child: CoverAssetPhoto('assets/images/workouts/abs.webp'),
             ),
           ),
         ),

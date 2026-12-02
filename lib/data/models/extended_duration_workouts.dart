@@ -14,18 +14,18 @@ const extendedDurationWorkoutIds = [
 
 const extendedDurationArtwork = <String, String>{
   'ultimate_full_body_builder':
-      'assets/images/workouts/intermediate_lower_body_strength.jpg',
-  'arm_advanced': 'assets/images/workouts/advanced_arm_advanced.jpg',
+      'assets/images/workouts/intermediate_lower_body_strength.webp',
+  'arm_advanced': 'assets/images/workouts/advanced_arm_advanced.webp',
   'intense_leg_transformation':
-      'assets/images/workouts/advanced_intense_leg_transformation.jpg',
-  'leg_intermediate': 'assets/images/workouts/beginner_leg_beginner.jpg',
+      'assets/images/workouts/advanced_intense_leg_transformation.webp',
+  'leg_intermediate': 'assets/images/workouts/beginner_leg_beginner.webp',
   'elite_dumbbell_arms':
-      'assets/images/workouts/intermediate_dumbbell_workout_at_home.jpg',
+      'assets/images/workouts/intermediate_dumbbell_workout_at_home.webp',
   'killer_core_hiit_intermediate':
-      'assets/images/workouts/beginner_10_min_abs_workout.jpg',
-  'leg_advanced': 'assets/images/workouts/advanced_leg_advanced.jpg',
+      'assets/images/workouts/beginner_10_min_abs_workout.webp',
+  'leg_advanced': 'assets/images/workouts/advanced_leg_advanced.webp',
   'killer_core_hiit_advanced':
-      'assets/images/workouts/advanced_killer_core_hiit_advanced.jpg',
+      'assets/images/workouts/advanced_killer_core_hiit_advanced.webp',
 };
 
 List<TrainingWorkout> get extendedDurationWorkouts => [

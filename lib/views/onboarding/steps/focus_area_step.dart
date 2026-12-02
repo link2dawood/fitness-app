@@ -71,8 +71,8 @@ class _FocusAreaStepState extends State<FocusAreaStep> {
   String? _loadedAsset;
 
   String _avatarAsset(Gender? gender) => gender == Gender.female
-      ? 'assets/images/avatars/female/avatar.png'
-      : 'assets/images/avatars/male/avatar.png';
+      ? 'assets/images/avatars/female/avatar.webp'
+      : 'assets/images/avatars/male/avatar.webp';
 
   void _loadFigure(String asset) {
     if (_loadedAsset == asset) {

@@ -514,7 +514,7 @@ class _TrainingPageState extends State<TrainingPage> {
                   width: double.infinity,
                   child: TrainingPhotoCard(
                     title: 'Find your next workout',
-                    image: 'assets/images/ui/recommended_height.jpg',
+                    image: 'assets/images/ui/recommended_height.webp',
                     subtitle: 'Browse animated workout routines',
                     actionLabel: 'EXPLORE',
                     onTap: _search,
@@ -553,8 +553,8 @@ class _TrainingPageState extends State<TrainingPage> {
                               image: femaleProfile
                                   ? femaleSearchArtwork(workout)
                                   : index.isEven
-                                  ? 'assets/images/workouts/stretch_warmup.jpg'
-                                  : 'assets/images/workouts/stretch_sleepy.jpg',
+                                  ? 'assets/images/workouts/stretch_warmup.webp'
+                                  : 'assets/images/workouts/stretch_sleepy.webp',
                               subtitle: workout.summary,
                               onTap: () => openTrainingWorkout(
                                 context,
@@ -606,7 +606,7 @@ class _TrainingPageState extends State<TrainingPage> {
                 width: double.infinity,
                 child: TrainingPhotoCard(
                   title: 'Explore more\nworkouts',
-                  image: 'assets/images/workouts/hiit_fat_burning.jpg',
+                  image: 'assets/images/workouts/hiit_fat_burning.webp',
                   subtitle: 'Discover more ways to train',
                   collage: true,
                   collageImages: goalArtwork,

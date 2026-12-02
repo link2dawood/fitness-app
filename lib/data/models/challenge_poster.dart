@@ -18,47 +18,47 @@ const challengePosterIds = {
 };
 
 const intenseBellyFatBurnMaleCutout =
-    'assets/images/workouts/poster_intense_belly_fat_burn_cutout_male.png';
+    'assets/images/workouts/poster_intense_belly_fat_burn_cutout_male.webp';
 
 /// Female-specific poster artwork for every card shown to a female profile.
 /// Keeping the mapping explicit prevents a fallback to a default (male) image.
 const femaleChallengePosterAssets = <String, String>{
   'female_full_body_challenge':
-      'assets/images/workouts/poster_full_body_challenge_female.png',
+      'assets/images/workouts/poster_full_body_challenge_female.webp',
   'female_sculpted_body_challenge':
-      'assets/images/workouts/poster_sculpted_body_challenge_cutout_female.png',
+      'assets/images/workouts/poster_sculpted_body_challenge_cutout_female.webp',
   'female_calisthenics_plan':
-      'assets/images/workouts/poster_calisthenics_plan_cutout_female.png',
+      'assets/images/workouts/poster_calisthenics_plan_cutout_female.webp',
   'female_get_fit_with_dumbbell':
-      'assets/images/workouts/poster_get_fit_with_dumbbell_cutout_female.png',
+      'assets/images/workouts/poster_get_fit_with_dumbbell_cutout_female.webp',
   'female_lose_weight_for_women':
-      'assets/images/workouts/poster_lose_weight_for_women_cutout_female.png',
+      'assets/images/workouts/poster_lose_weight_for_women_cutout_female.webp',
   'female_lower_body_challenge':
-      'assets/images/workouts/poster_lower_body_challenge_cutout_female.png',
+      'assets/images/workouts/poster_lower_body_challenge_cutout_female.webp',
   'female_flat_belly_six_pack':
-      'assets/images/workouts/poster_beginner_abs_shred_female.png',
+      'assets/images/workouts/poster_beginner_abs_shred_female.webp',
   'female_kegel_pelvic_firming':
-      'assets/images/workouts/poster_kegel_pelvic_firming_cutout_female.png',
+      'assets/images/workouts/poster_kegel_pelvic_firming_cutout_female.webp',
   'female_height_increase_challenge':
-      'assets/images/workouts/poster_height_increase_challenge_cutout_female.png',
+      'assets/images/workouts/poster_height_increase_challenge_cutout_female.webp',
   'female_intense_belly_fat_blast':
-      'assets/images/workouts/poster_intense_belly_fat_blast_cutout_female.png',
+      'assets/images/workouts/poster_intense_belly_fat_blast_cutout_female.webp',
   'intense_belly_fat_burn':
-      'assets/images/workouts/poster_sculpted_body_challenge_female.jpg',
+      'assets/images/workouts/poster_sculpted_body_challenge_female.webp',
   'calisthenics_plan':
-      'assets/images/workouts/poster_height_increase_challenge_female.jpg',
+      'assets/images/workouts/poster_height_increase_challenge_female.webp',
   'lose_weight_for_women':
-      'assets/images/workouts/poster_lose_weight_for_women_female.png',
+      'assets/images/workouts/poster_lose_weight_for_women_female.webp',
   'full_body_challenge':
-      'assets/images/workouts/poster_full_body_challenge_female.png',
+      'assets/images/workouts/poster_full_body_challenge_female.webp',
   'lower_body_challenge':
-      'assets/images/workouts/poster_kegel_pelvic_firming_female.jpg',
+      'assets/images/workouts/poster_kegel_pelvic_firming_female.webp',
   'get_ripped_with_dumbbell':
-      'assets/images/workouts/poster_get_ripped_with_dumbbell_female.png',
+      'assets/images/workouts/poster_get_ripped_with_dumbbell_female.webp',
   'full_body_shred':
-      'assets/images/workouts/poster_get_fit_with_dumbbell_female.jpg',
+      'assets/images/workouts/poster_get_fit_with_dumbbell_female.webp',
   'beginner_abs_shred':
-      'assets/images/workouts/poster_beginner_abs_shred_female.png',
+      'assets/images/workouts/poster_beginner_abs_shred_female.webp',
 };
 
 bool hasFemaleChallengePoster(String workoutId) =>
@@ -114,7 +114,7 @@ String challengePosterArtwork(TrainingWorkout workout, Gender? gender) {
         ? 'lower_body_challenge'
         : 'full_body_challenge';
   }
-  return 'assets/images/workouts/poster_$id.png';
+  return 'assets/images/workouts/poster_$id.webp';
 }
 
 Color challengePosterColor(String id) => switch (id) {

@@ -165,8 +165,8 @@ class _CustomWorkoutPageState extends State<CustomWorkoutPage> {
                   ClipOval(
                     child: Image.asset(
                       _gender == Gender.female
-                          ? 'assets/images/ui/plan_coach_female.png'
-                          : 'assets/images/ui/plan_coach.jpg',
+                          ? 'assets/images/ui/plan_coach_female.webp'
+                          : 'assets/images/ui/plan_coach.webp',
                       width: 140,
                       height: 140,
                       fit: BoxFit.cover,
@@ -237,7 +237,7 @@ class _CustomWorkoutPageState extends State<CustomWorkoutPage> {
                                       ? ExerciseDifficulty.medium
                                       : ExerciseDifficulty.easy,
                                   type: ExerciseType.training,
-                                  image: 'assets/images/workouts/abs.jpg',
+                                  image: 'assets/images/workouts/abs.webp',
                                   exerciseIds: workout.entries
                                       .map((e) => e.exerciseId)
                                       .toList(),

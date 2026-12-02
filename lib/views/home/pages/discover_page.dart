@@ -339,7 +339,7 @@ class _HeroBanner extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: _DiscoverPhotoAction(
         actionKey: const ValueKey('discover-hero'),
-        image: 'assets/images/workouts/hiit_fat_burning.jpg',
+        image: 'assets/images/workouts/hiit_fat_burning.webp',
         label: 'Open workout: ${workout.title}. ${workout.summary}',
         onTap: () => openTrainingWorkout(context, workout),
         minHeight: 220,
@@ -597,7 +597,7 @@ class _PromoBanner extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: _DiscoverPhotoAction(
         actionKey: const ValueKey('discover-collection-stay_active'),
-        image: 'assets/images/workouts/stretch_warmup.jpg',
+        image: 'assets/images/workouts/stretch_warmup.webp',
         label:
             'Open collection: ${collection.title}. ${collection.workouts.length} workouts',
         onTap: () => openDiscoverCollection(context, collection.id),
@@ -691,7 +691,7 @@ class _WithEquipmentCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: _DiscoverPhotoAction(
         actionKey: const ValueKey('discover-collection-with_equipment'),
-        image: 'assets/images/workouts/massive_body.jpg',
+        image: 'assets/images/workouts/massive_body.webp',
         label:
             'Open collection: ${collection.title}. ${collection.workouts.length} workouts',
         onTap: () => openDiscoverCollection(context, collection.id),

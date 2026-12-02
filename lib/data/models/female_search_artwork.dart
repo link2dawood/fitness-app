@@ -5,7 +5,7 @@ import 'training_workout.dart';
 String femaleRecommendationArtwork(TrainingWorkout workout) =>
     femaleSearchArtwork(
       workout,
-      fullBodyArtwork: 'assets/images/workouts/popular_keep_fit_female_2.jpg',
+      fullBodyArtwork: 'assets/images/workouts/popular_keep_fit_female_2.webp',
     );
 
 /// Female imagery for workout cards reached from Search.
@@ -14,7 +14,7 @@ String femaleRecommendationArtwork(TrainingWorkout workout) =>
 String femaleSearchArtwork(
   TrainingWorkout workout, {
   String? focusLabel,
-  String fullBodyArtwork = 'assets/images/body/fullbody_female.png',
+  String fullBodyArtwork = 'assets/images/body/fullbody_female.webp',
 }) {
   final exact = femaleBodyFocusArtwork[workout.id];
   if (exact != null) return exact;

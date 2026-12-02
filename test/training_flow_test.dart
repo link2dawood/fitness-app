@@ -44,7 +44,7 @@ const sample = TrainingWorkout(
   title: 'Test routine',
   difficulty: ExerciseDifficulty.easy,
   type: ExerciseType.training,
-  image: 'assets/images/workouts/abs.jpg',
+  image: 'assets/images/workouts/abs.webp',
   exerciseIds: ['wall_push_ups', 'punches'],
   targets: [3, 2],
   restSeconds: [1, 0],

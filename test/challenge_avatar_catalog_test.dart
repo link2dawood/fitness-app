@@ -21,7 +21,7 @@ void main() {
         expect(mapping, isNotNull, reason: '${workout.id}: $id');
         expect(
           File(
-            'assets/images/challenge_avatars/atlas_${mapping!.$1}.png',
+            'assets/images/challenge_avatars/atlas_${mapping!.$1}.webp',
           ).existsSync(),
           isTrue,
         );
@@ -67,7 +67,7 @@ void main() {
     final decoded = <int>{};
     for (final exercise in exercises.values) {
       final atlas = challengeAvatarFrames[exercise.id]!.$1;
-      final path = 'assets/images/challenge_avatars/atlas_$atlas.png';
+      final path = 'assets/images/challenge_avatars/atlas_$atlas.webp';
       if (decoded.add(atlas)) {
         await tester.runAsync(() async {
           final codec = await ui.instantiateImageCodec(
@@ -143,7 +143,7 @@ void main() {
       await tester.tap(find.byTooltip('Reload realistic avatar'));
       await tester.runAsync(() async {
         await precacheImage(
-          const AssetImage('assets/images/challenge_avatars/atlas_46.png'),
+          const AssetImage('assets/images/challenge_avatars/atlas_46.webp'),
           tester.element(find.byType(ChallengeAvatar)),
         );
       });
@@ -167,7 +167,7 @@ class _RetryAvatarBundle extends CachingAssetBundle {
   bool fail = true;
   @override
   Future<ByteData> load(String key) {
-    if (fail && key.endsWith('atlas_46.png')) {
+    if (fail && key.endsWith('atlas_46.webp')) {
       return Future.error(FlutterError('Simulated missing realistic asset'));
     }
     return rootBundle.load(key);

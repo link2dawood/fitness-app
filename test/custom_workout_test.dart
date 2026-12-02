@@ -64,8 +64,8 @@ void main() {
       expect(
         (image as AssetImage).assetName,
         gender == Gender.female
-            ? 'assets/images/ui/plan_coach_female.png'
-            : 'assets/images/ui/plan_coach.jpg',
+            ? 'assets/images/ui/plan_coach_female.webp'
+            : 'assets/images/ui/plan_coach.webp',
       );
       await tester.pumpWidget(const SizedBox());
     }

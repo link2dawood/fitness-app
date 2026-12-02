@@ -68,7 +68,7 @@ void main() {
           final mapping = challengeAvatarFrames[e.id]!;
           final codec = await ui.instantiateImageCodec(
             await File(
-              'assets/images/challenge_avatars/atlas_${mapping.$1}.png',
+              'assets/images/challenge_avatars/atlas_${mapping.$1}.webp',
             ).readAsBytes(),
           );
           final frame = await codec.getNextFrame();

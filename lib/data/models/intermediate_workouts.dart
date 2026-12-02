@@ -37,64 +37,64 @@ const intermediateWorkoutIds = [
 ];
 
 const intermediateArtwork = <String, String>{
-  'abs_intermediate': 'assets/images/workouts/beginner_abs_beginner.jpg',
-  'arm_intermediate': 'assets/images/workouts/beginner_arm_beginner.jpg',
-  'chest_intermediate': 'assets/images/workouts/beginner_chest_beginner.jpg',
-  'leg_intermediate': 'assets/images/workouts/beginner_leg_beginner.jpg',
+  'abs_intermediate': 'assets/images/workouts/beginner_abs_beginner.webp',
+  'arm_intermediate': 'assets/images/workouts/beginner_arm_beginner.webp',
+  'chest_intermediate': 'assets/images/workouts/beginner_chest_beginner.webp',
+  'leg_intermediate': 'assets/images/workouts/beginner_leg_beginner.webp',
   'shoulder_back_intermediate':
-      'assets/images/workouts/beginner_shoulder_back_beginner.jpg',
+      'assets/images/workouts/beginner_shoulder_back_beginner.webp',
   '6_min_tabata':
-      'assets/images/workouts/beginner_belly_fat_burner_hiit_beginner.jpg',
+      'assets/images/workouts/beginner_belly_fat_burner_hiit_beginner.webp',
   'arm_building_circuit':
-      'assets/images/workouts/beginner_beginner_arm_routine.jpg',
+      'assets/images/workouts/beginner_beginner_arm_routine.webp',
   'arm_workout_no_push_ups':
-      'assets/images/workouts/beginner_7_min_strong_arms.jpg',
+      'assets/images/workouts/beginner_7_min_strong_arms.webp',
   'athletes_choice_at_home':
-      'assets/images/workouts/intermediate_athletes_choice_at_home.jpg',
+      'assets/images/workouts/intermediate_athletes_choice_at_home.webp',
   'belly_fat_burner_hiit_intermediate':
-      'assets/images/workouts/beginner_killer_core_hiit_beginner.jpg',
+      'assets/images/workouts/beginner_killer_core_hiit_beginner.webp',
   'bubble_butt_workout':
-      'assets/images/workouts/beginner_shape_and_tighten_butt.jpg',
+      'assets/images/workouts/beginner_shape_and_tighten_butt.webp',
   'build_wider_shoulders_intermediate':
-      'assets/images/workouts/beginner_build_wider_shoulders.jpg',
+      'assets/images/workouts/beginner_build_wider_shoulders.webp',
   'burn_100_calories':
-      'assets/images/workouts/beginner_immunity_booster_at_home.jpg',
+      'assets/images/workouts/beginner_immunity_booster_at_home.webp',
   'shred_your_quads':
-      'assets/images/workouts/beginner_bigger_strong_quads_leg_workout.jpg',
+      'assets/images/workouts/beginner_bigger_strong_quads_leg_workout.webp',
   'butt_blaster_challenge':
-      'assets/images/workouts/intermediate_butt_blaster_challenge.jpg',
+      'assets/images/workouts/intermediate_butt_blaster_challenge.webp',
   'defined_arms_with_dumbbells':
-      'assets/images/workouts/beginner_easy_arm_workout_with_dumbbells.jpg',
-  'dumbbell_abs_shaper': 'assets/images/workouts/dumbbell_abs_shaper.jpg',
+      'assets/images/workouts/beginner_easy_arm_workout_with_dumbbells.webp',
+  'dumbbell_abs_shaper': 'assets/images/workouts/dumbbell_abs_shaper.webp',
   'dumbbell_workout_at_home':
-      'assets/images/workouts/intermediate_dumbbell_workout_at_home.jpg',
+      'assets/images/workouts/intermediate_dumbbell_workout_at_home.webp',
   'fat_burning_hiit':
-      'assets/images/workouts/beginner_7_min_hiit_fat_burning.jpg',
+      'assets/images/workouts/beginner_7_min_hiit_fat_burning.webp',
   'man_boobs_hiit_intermediate':
-      'assets/images/workouts/beginner_man_boobs_hiit_beginner.jpg',
+      'assets/images/workouts/beginner_man_boobs_hiit_beginner.webp',
   'hiit_intermediate':
-      'assets/images/workouts/beginner_before_workout_warm_up.jpg',
+      'assets/images/workouts/beginner_before_workout_warm_up.webp',
   'intense_leg_power_challenge':
-      'assets/images/workouts/intermediate_intense_leg_power_challenge.jpg',
+      'assets/images/workouts/intermediate_intense_leg_power_challenge.webp',
   'killer_chest_routine':
-      'assets/images/workouts/beginner_beginner_push_up.jpg',
+      'assets/images/workouts/beginner_beginner_push_up.webp',
   'killer_core_hiit_intermediate':
-      'assets/images/workouts/beginner_10_min_abs_workout.jpg',
+      'assets/images/workouts/beginner_10_min_abs_workout.webp',
   'last_longer_in_bed':
-      'assets/images/workouts/intermediate_last_longer_in_bed.jpg',
+      'assets/images/workouts/intermediate_last_longer_in_bed.webp',
   'lower_body_strength':
-      'assets/images/workouts/intermediate_lower_body_strength.jpg',
+      'assets/images/workouts/intermediate_lower_body_strength.webp',
   'lose_fat_no_jumping':
-      'assets/images/workouts/beginner_abs_workout_no_crunch.jpg',
-  'plank_challenge': 'assets/images/workouts/beginner_12_min_classic.jpg',
+      'assets/images/workouts/beginner_abs_workout_no_crunch.webp',
+  'plank_challenge': 'assets/images/workouts/beginner_12_min_classic.webp',
   'quick_bigger_chest_building':
-      'assets/images/workouts/beginner_beginner_chest_workout.jpg',
+      'assets/images/workouts/beginner_beginner_chest_workout.webp',
   'ripped_v_cut_abs_intermediate':
-      'assets/images/workouts/beginner_ripped_v_cut_abs_beginner.jpg',
+      'assets/images/workouts/beginner_ripped_v_cut_abs_beginner.webp',
   'rounder_booty_shaping':
-      'assets/images/workouts/beginner_butt_lift_rounder_booty.jpg',
+      'assets/images/workouts/beginner_butt_lift_rounder_booty.webp',
   'sculpted_arms_workout':
-      'assets/images/workouts/beginner_morning_warm_up.jpg',
+      'assets/images/workouts/beginner_morning_warm_up.webp',
 };
 
 List<TrainingWorkout> get intermediateWorkouts => [

@@ -106,7 +106,7 @@ void main() {
       expect(day.estimatedMinutes(30, 15), 21);
       for (var i = 1; i <= 5; i++) {
         expect(
-          File('assets/images/challenge_avatars/atlas_$i.png').existsSync(),
+          File('assets/images/challenge_avatars/atlas_$i.webp').existsSync(),
           isTrue,
         );
       }
@@ -296,7 +296,7 @@ void main() {
           final context = boundary.currentContext!;
           for (var i = 1; i <= 5; i++) {
             await precacheImage(
-              AssetImage('assets/images/challenge_avatars/atlas_$i.png'),
+              AssetImage('assets/images/challenge_avatars/atlas_$i.webp'),
               context,
             );
           }

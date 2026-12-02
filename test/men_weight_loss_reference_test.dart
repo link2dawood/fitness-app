@@ -75,7 +75,7 @@ void main() {
           final atlas = challengeAvatarFrames[id]!.$1;
           final codec = await ui.instantiateImageCodec(
             await File(
-              'assets/images/challenge_avatars/atlas_$atlas.png',
+              'assets/images/challenge_avatars/atlas_$atlas.webp',
             ).readAsBytes(),
           );
           final frame = await codec.getNextFrame();
@@ -144,7 +144,7 @@ void main() {
       await tester.runAsync(
         () => precacheImage(
           AssetImage(
-            'assets/images/challenge_avatars/atlas_${challengeAvatarFrames[exercise.id]!.$1}.png',
+            'assets/images/challenge_avatars/atlas_${challengeAvatarFrames[exercise.id]!.$1}.webp',
           ),
           tester.element(find.byType(ExerciseDetailCard)),
         ),

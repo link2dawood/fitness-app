@@ -10,6 +10,6 @@ List<String> popularGoalArtwork(String goal, Gender? gender) {
   final profile = gender == Gender.female ? 'female' : 'male';
   return [
     for (var index = 1; index <= 3; index++)
-      'assets/images/workouts/popular_${category}_${profile}_$index.jpg',
+      'assets/images/workouts/popular_${category}_${profile}_$index.webp',
   ];
 }

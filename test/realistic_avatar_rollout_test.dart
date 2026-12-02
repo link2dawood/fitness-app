@@ -18,7 +18,7 @@ void main() {
         final mapping = challengeAvatarFrames[id]!;
         expect(
           File(
-            'assets/images/challenge_avatars/atlas_${mapping.$1}.png',
+            'assets/images/challenge_avatars/atlas_${mapping.$1}.webp',
           ).existsSync(),
           isTrue,
           reason: id,
@@ -54,7 +54,7 @@ void main() {
         examples.putIfAbsent(mapping.$1, () => exercise.id);
       }
       for (final entry in examples.entries) {
-        final path = 'assets/images/challenge_avatars/atlas_${entry.key}.png';
+        final path = 'assets/images/challenge_avatars/atlas_${entry.key}.webp';
         await tester.runAsync(() async {
           final codec = await ui.instantiateImageCodec(
             await File(path).readAsBytes(),

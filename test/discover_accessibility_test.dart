@@ -128,8 +128,8 @@ void main() {
           final context = tester.element(find.byType(DiscoverPage));
           final paths = {
             ...DiscoverCatalog.workoutCards.map((c) => c.image),
-            'assets/images/workouts/stretch_warmup.jpg',
-            'assets/images/workouts/massive_body.jpg',
+            'assets/images/workouts/stretch_warmup.webp',
+            'assets/images/workouts/massive_body.webp',
           };
           for (final path in paths) {
             await precacheImage(AssetImage(path), context);

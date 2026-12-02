@@ -222,7 +222,7 @@ class _ChallengeAvatarState extends State<ChallengeAvatar>
     loadFailed = false;
     if (record == null) return;
     stream = AssetImage(
-      'assets/images/challenge_avatars/atlas_${record.$1}.png',
+      'assets/images/challenge_avatars/atlas_${record.$1}.webp',
     ).resolve(createLocalImageConfiguration(context));
     listener = ImageStreamListener(
       (image, _) {
@@ -266,7 +266,7 @@ class _ChallengeAvatarState extends State<ChallengeAvatar>
     final record = challengeAvatarFrames[widget.exercise.id];
     if (record == null) return;
     await AssetImage(
-      'assets/images/challenge_avatars/atlas_${record.$1}.png',
+      'assets/images/challenge_avatars/atlas_${record.$1}.webp',
     ).evict(configuration: createLocalImageConfiguration(context));
     if (mounted) setState(load);
   }

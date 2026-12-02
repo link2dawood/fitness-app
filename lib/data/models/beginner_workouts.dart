@@ -66,7 +66,7 @@ TrainingWorkout _beginnerPresentation(TrainingWorkout workout) =>
           : workout.title,
       difficulty: workout.difficulty,
       type: workout.type,
-      image: 'assets/images/workouts/beginner_${workout.id}.jpg',
+      image: 'assets/images/workouts/beginner_${workout.id}.webp',
       exerciseIds: workout.exerciseIds,
       targets: workout.targets,
       restSeconds: workout.restSeconds,
@@ -75,5 +75,5 @@ TrainingWorkout _beginnerPresentation(TrainingWorkout workout) =>
 
 Map<String, String> get beginnerArtwork => {
   for (final id in beginnerWorkoutIds)
-    id: 'assets/images/workouts/beginner_$id.jpg',
+    id: 'assets/images/workouts/beginner_$id.webp',
 };

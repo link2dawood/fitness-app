@@ -1,7 +1,7 @@
 // Usage: node tool/extract_men_reference.cjs <reference.mp4>
-// Requires Playwright and an installed Chrome. Source footage is user supplied.
+// Requires Playwright, Chrome and the cwebp CLI. Source footage is user supplied.
 const { chromium } = require('playwright');
-const fs = require('node:fs');
+const { execFileSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
 const clips = [
@@ -42,8 +42,11 @@ const clips = [
         }
         return canvas.toDataURL('image/png').split(',')[1];
       }, {start, end});
-      fs.writeFileSync(`assets/images/challenge_avatars/atlas_${atlas}.png`, Buffer.from(data, 'base64'));
-      console.log(`${id}: atlas_${atlas}.png`);
+      const output = `assets/images/challenge_avatars/atlas_${atlas}.webp`;
+      execFileSync('cwebp', ['-quiet', '-lossless', '-exact', '-', '-o', output], {
+        input: Buffer.from(data, 'base64'),
+      });
+      console.log(`${id}: ${output}`);
     }
   } finally { await browser.close(); }
 })();
