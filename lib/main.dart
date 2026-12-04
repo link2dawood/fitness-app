@@ -5,6 +5,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'app.dart';
 import 'core/analytics/app_analytics.dart';
+import 'core/supabase/supabase_service.dart';
 import 'data/repositories/onboarding_repository.dart';
 import 'views/startup/startup_gate.dart';
 
@@ -25,6 +26,7 @@ Future<void> main() async {
       options.debug = false;
     },
     appRunner: () async {
+      await SupabaseService.initialize();
       await AppAnalytics.initialize();
       SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
 

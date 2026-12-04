@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../../../core/routes/app_routes.dart';
 import '../../../core/analytics/app_analytics.dart';
+import '../../../core/supabase/supabase_service.dart';
 import '../../../viewmodels/home_viewmodel.dart';
 import '../../../widgets/rate_collection_dialog.dart';
 import '../../../widgets/pro_button.dart';
@@ -346,6 +347,28 @@ class _SettingsPageState extends State<SettingsPage> {
                 );
               },
               child: const Text('Verify Firebase Analytics'),
+            ),
+            const SizedBox(height: 8),
+            ElevatedButton(
+              onPressed: () async {
+                try {
+                  final rows = await SupabaseService.testConnection();
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        'Supabase connected. Rows returned: ${rows.length}',
+                      ),
+                    ),
+                  );
+                } catch (error) {
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('Supabase error: $error')),
+                  );
+                }
+              },
+              child: const Text('Verify Supabase Connection'),
             ),
             const SizedBox(height: 24),
           ],
