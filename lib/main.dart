@@ -4,10 +4,13 @@ import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'app.dart';
+import 'core/analytics/app_analytics.dart';
 import 'data/repositories/onboarding_repository.dart';
 import 'views/startup/startup_gate.dart';
 
 Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
   await SentryFlutter.init(
     (options) {
       const dsn = String.fromEnvironment('SENTRY_DSN');
@@ -21,8 +24,8 @@ Future<void> main() async {
       options.sendDefaultPii = false;
       options.debug = false;
     },
-    appRunner: () {
-      WidgetsFlutterBinding.ensureInitialized();
+    appRunner: () async {
+      await AppAnalytics.initialize();
       SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
 
       runApp(
