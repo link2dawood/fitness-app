@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import '../../core/supabase/cloud_sync.dart';
 import '../models/training_calendar.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -113,6 +114,17 @@ class TrainingHistoryRepository extends ChangeNotifier {
     }
     _entries = next;
     notifyListeners();
+    await CloudSync.stage('workout_sessions', {
+      completion.id: {
+        'source_workout_id': completion.workoutId,
+        'workout_title': completion.title,
+        'status': 'completed',
+        'started_at': completion.finishedAt
+            .subtract(Duration(seconds: completion.seconds)).toUtc().toIso8601String(),
+        'completed_at': completion.finishedAt.toUtc().toIso8601String(),
+        'duration_seconds': completion.seconds,
+      },
+    });
   }
 
   static DateTime day(DateTime value) =>

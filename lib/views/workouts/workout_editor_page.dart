@@ -263,6 +263,7 @@ class _WorkoutEditorPageState extends State<WorkoutEditorPage> {
     );
     try {
       await repository.save(workout);
+      await repository.saveToCloud(workout);
       if (!mounted) return;
       setState(() {
         _allowPop = true;

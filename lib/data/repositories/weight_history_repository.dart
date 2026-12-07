@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/supabase/cloud_sync.dart';
 
 class WeightRecord {
   WeightRecord({required DateTime date, required this.kg})
@@ -63,6 +64,13 @@ class WeightHistoryRepository extends ChangeNotifier {
       }
       _records = next;
       notifyListeners();
+      final day = record.toJson()['date'] as String;
+      await CloudSync.stage('user_measurements', {
+        'weight:$day': {
+          'weight_kg': record.kg,
+          'recorded_at': '${day}T00:00:00Z',
+        },
+      });
     });
     _writes = pending.then<void>((_) {}, onError: (Object _, StackTrace _) {});
     return pending;

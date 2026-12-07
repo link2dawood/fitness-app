@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/analytics/app_analytics.dart';
 import '../../../core/supabase/supabase_service.dart';
+import '../../../core/supabase/cloud_sync.dart';
 import '../../../viewmodels/home_viewmodel.dart';
 import '../../../widgets/rate_collection_dialog.dart';
 import '../../../widgets/pro_button.dart';
@@ -71,6 +72,21 @@ class _SettingsPageState extends State<SettingsPage> {
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         children: [
+          ValueListenableBuilder<bool>(
+            valueListenable: CloudSync.pending,
+            builder: (context, pending, _) => pending
+                ? ListTile(
+                    title: const Text('Cloud sync pending'),
+                    subtitle: const Text(
+                      'Your changes are saved on this device.',
+                    ),
+                    trailing: TextButton(
+                      onPressed: () async => CloudSync.retry(),
+                      child: const Text('Retry'),
+                    ),
+                  )
+                : const SizedBox.shrink(),
+          ),
           // ── 1. Main Settings Card ──────────────────────────────────────────
           Container(
             padding: const EdgeInsets.all(18),
@@ -369,6 +385,24 @@ class _SettingsPageState extends State<SettingsPage> {
                 }
               },
               child: const Text('Verify Supabase Connection'),
+            ),
+            ElevatedButton(
+              onPressed: () async {
+                String message;
+                try {
+                  final userId = await SupabaseService.requireUserId();
+                  message = 'Supabase user ID: $userId';
+                } catch (_) {
+                  message =
+                      'Sign-in failed. Check Supabase configuration and '
+                      'Anonymous Sign-Ins, then retry.';
+                }
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(message)));
+              },
+              child: const Text('Verify Supabase Sign-In'),
             ),
             const SizedBox(height: 24),
           ],

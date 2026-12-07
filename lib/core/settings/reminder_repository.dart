@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'general_settings.dart';
+import '../supabase/cloud_sync.dart';
 
 class WorkoutReminder {
   const WorkoutReminder({
@@ -111,5 +112,17 @@ class ReminderRepository {
       );
       rethrow;
     }
+    final ids = reminders.map((entry) => entry.id).toSet();
+    await CloudSync.stage('reminders', {
+      for (final entry in previous)
+        if (!ids.contains(entry.id)) entry.id.toString(): null,
+      for (final entry in reminders)
+        entry.id.toString(): {
+          'reminder_time':
+              '${entry.hour.toString().padLeft(2, '0')}:${entry.minute.toString().padLeft(2, '0')}:00',
+          'days_of_week': entry.days,
+          'enabled': entry.enabled,
+        },
+    });
   }
 }

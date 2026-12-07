@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -6,6 +8,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'app.dart';
 import 'core/analytics/app_analytics.dart';
 import 'core/supabase/supabase_service.dart';
+import 'core/supabase/cloud_sync.dart';
 import 'data/repositories/onboarding_repository.dart';
 import 'views/startup/startup_gate.dart';
 
@@ -25,9 +28,7 @@ Future<void> main() async {
       options.sendDefaultPii = false;
       options.debug = false;
     },
-    appRunner: () async {
-      await SupabaseService.initialize();
-      await AppAnalytics.initialize();
+    appRunner: () {
       SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
 
       runApp(
@@ -40,6 +41,11 @@ Future<void> main() async {
           child: const StartupGate(child: FitnessApp()),
         ),
       );
+
+      // Optional cloud services must never delay the first Flutter frame.
+      unawaited(SupabaseService.initialize());
+      unawaited(CloudSync.restoreStatus());
+      unawaited(AppAnalytics.initialize());
     },
   );
 }

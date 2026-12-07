@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/supabase/cloud_sync.dart';
 import '../models/exercise.dart';
 
 class WorkoutEntry {
@@ -142,6 +143,25 @@ class CustomWorkoutRepository {
   Future<void> delete(String id) async {
     final workouts = await load();
     await _write(workouts.where((workout) => workout.id != id).toList());
+  }
+
+  Future<void> saveToCloud(CustomWorkout workout) {
+    return CloudSync.stage('save_custom_workout', {
+      workout.id: {
+        'p_local_id': workout.id,
+        'p_title': workout.name,
+        'p_difficulty': workout.difficulty,
+        'p_entries': [
+          for (final entry in workout.entries)
+            {
+              'exercise_id': entry.exerciseId,
+              'timed': entry.exercise.timed,
+              'target': entry.target,
+              'rest_seconds': entry.restSeconds,
+            },
+        ],
+      },
+    });
   }
 
   Future<int> defaultRest() async {

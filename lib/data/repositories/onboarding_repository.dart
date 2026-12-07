@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/supabase/cloud_sync.dart';
 
 import '../models/user_profile.dart';
 import '../models/training_calendar.dart';
@@ -43,6 +44,16 @@ class OnboardingRepository {
       final prefs = await SharedPreferences.getInstance();
       if (!await prefs.setString(_profileKey, jsonEncode(next.toJson()))) {
         throw StateError('Could not save measurement');
+      }
+      if (weightKg != null || heightCm != null) {
+        final recordedAt = DateTime.now().toUtc().toIso8601String();
+        await CloudSync.stage('user_measurements', {
+          'profile:$recordedAt': {
+            if (weightKg != null) 'weight_kg': weightKg,
+            if (heightCm != null) 'height_cm': heightCm,
+            'recorded_at': recordedAt,
+          },
+        });
       }
       return next;
     });
