@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../../../core/routes/app_routes.dart';
 import '../../../core/analytics/app_analytics.dart';
+import '../../../core/analytics/crash_analytics.dart';
 import '../../../core/supabase/supabase_service.dart';
 import '../../../core/supabase/cloud_sync.dart';
 import '../../../viewmodels/home_viewmodel.dart';
@@ -342,10 +343,24 @@ class _SettingsPageState extends State<SettingsPage> {
 
           if (kDebugMode) ...[
             ElevatedButton(
-              onPressed: () {
-                throw StateError('This is test exception');
+              onPressed: () async {
+                await CrashAnalytics.captureException(
+                  StateError('Sentry test exception'),
+                  StackTrace.current,
+                  context: 'settings_test_button',
+                );
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      CrashAnalytics.isConfigured
+                          ? 'Test exception sent to Sentry.'
+                          : 'Sentry is disabled for this build.',
+                    ),
+                  ),
+                );
               },
-              child: const Text('Verify Sentry Setup'),
+              child: const Text('Send Sentry Test Exception'),
             ),
             const SizedBox(height: 8),
             ElevatedButton(

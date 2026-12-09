@@ -120,10 +120,14 @@ class CloudSync {
                   ...data,
                   'user_id': userId,
                   'local_id': item['id'],
-                }, onConflict: 'user_id,local_id')
+                },
+                  onConflict: 'user_id,local_id',
+                  ignoreDuplicates: name == 'feature_feedback',
+                )
                 .timeout(const Duration(seconds: 12));
           }
-        } catch (_) {
+        } catch (error) {
+          _logUploadFailure(name, error);
           continue;
         }
         await _serialize(() async {
@@ -135,8 +139,19 @@ class CloudSync {
           pending.value = jobs.isNotEmpty;
         });
       }
-    } catch (_) {
+    } catch (error) {
+      _logUploadFailure('session or queue', error);
       pending.value = true;
     }
+  }
+
+  static void _logUploadFailure(String operation, Object error) {
+    if (!kDebugMode) return;
+    final code = switch (error) {
+      PostgrestException(:final code) => code ?? 'no database code',
+      AuthException(:final code) => code ?? 'no auth code',
+      _ => error.runtimeType.toString(),
+    };
+    debugPrint('Supabase sync failed ($operation): $code');
   }
 }

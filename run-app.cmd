@@ -1,6 +1,8 @@
 @echo off
 setlocal
 cd /d "%~dp0"
+set "FITNESS_DEVICE=%~1"
+if not defined FITNESS_DEVICE set "FITNESS_DEVICE=chrome"
 
 if not exist ".env" (
   echo Missing .env in the project folder.
@@ -25,4 +27,9 @@ if not "%SUPABASE_PUBLISHABLE_KEY:~0,15%"=="sb_publishable_" (
 if not defined SENTRY_ENVIRONMENT set "SENTRY_ENVIRONMENT=development"
 if not defined SENTRY_DSN echo Sentry is disabled. Add SENTRY_DSN to .env to enable it.
 
-flutter run -d chrome "--dart-define=SUPABASE_URL=%SUPABASE_URL%" "--dart-define=SUPABASE_PUBLISHABLE_KEY=%SUPABASE_PUBLISHABLE_KEY%" "--dart-define=SENTRY_DSN=%SENTRY_DSN%" "--dart-define=SENTRY_ENVIRONMENT=%SENTRY_ENVIRONMENT%"
+if /i "%FITNESS_DEVICE%"=="apk" (
+  call flutter build apk --release "--dart-define=SUPABASE_URL=%SUPABASE_URL%" "--dart-define=SUPABASE_PUBLISHABLE_KEY=%SUPABASE_PUBLISHABLE_KEY%" "--dart-define=SENTRY_DSN=%SENTRY_DSN%" "--dart-define=SENTRY_ENVIRONMENT=production"
+  exit /b
+)
+
+flutter run -d "%FITNESS_DEVICE%" "--dart-define=SUPABASE_URL=%SUPABASE_URL%" "--dart-define=SUPABASE_PUBLISHABLE_KEY=%SUPABASE_PUBLISHABLE_KEY%" "--dart-define=SENTRY_DSN=%SENTRY_DSN%" "--dart-define=SENTRY_ENVIRONMENT=%SENTRY_ENVIRONMENT%"

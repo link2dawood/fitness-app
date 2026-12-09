@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/supabase/cloud_sync.dart';
 
 Future<void> showFeatureSuggestions(BuildContext context) =>
     showModalBottomSheet<void>(
@@ -50,16 +51,28 @@ class _FeatureSuggestionsSheetState extends State<FeatureSuggestionsSheet> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final requests = [...?prefs.getStringList('feature_requests')];
+      final features = options.where(_selected.contains).toList();
+      final details = _selected.contains('Others') ? _details.text.trim() : '';
+      final createdAt = DateTime.now().toUtc().toIso8601String();
       requests.add(
         jsonEncode({
-          'features': options.where(_selected.contains).toList(),
-          'details': _selected.contains('Others') ? _details.text.trim() : '',
-          'createdAt': DateTime.now().toUtc().toIso8601String(),
+          'features': features,
+          'details': details,
+          'createdAt': createdAt,
         }),
       );
       if (!await prefs.setStringList('feature_requests', requests)) {
         throw StateError('Save failed');
       }
+      await CloudSync.stage('feature_feedback', {
+        createdAt: {
+          'message': [
+            features.join(', '),
+            if (details.isNotEmpty) details,
+          ].join('\n'),
+          'category': 'feature_request',
+        },
+      });
       if (mounted) setState(() => _submitted = true);
     } catch (_) {
       if (mounted) {

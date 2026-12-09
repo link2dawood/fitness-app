@@ -27,6 +27,7 @@ Future<void> main() async {
       );
       options.sendDefaultPii = false;
       options.debug = false;
+      options.enableAutoSessionTracking = true;
     },
     appRunner: () {
       SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
