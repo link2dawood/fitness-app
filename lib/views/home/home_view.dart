@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../viewmodels/home_viewmodel.dart';
 import '../../data/models/user_profile.dart';
+import '../../core/ads/banner_ad.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/storage_recovery_view.dart';
 import '../../core/routes/app_routes.dart';
@@ -91,54 +92,60 @@ class HomeView extends StatelessWidget {
       body: showRateCardOnOpen
           ? _RateCardOnOpenTrigger(child: content)
           : content,
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: const Border(
-            top: BorderSide(color: Color(0xFFF1F3F7), width: 1.2),
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.03),
-              blurRadius: 10,
-              offset: const Offset(0, -3),
-            ),
-          ],
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _buildNavItem(
-                  icon: Icons.timer_rounded,
-                  label: 'Training',
-                  isSelected: vm.currentTab == 0,
-                  onTap: () => vm.setTab(0),
-                ),
-                _buildNavItem(
-                  icon: Icons.explore_rounded,
-                  label: 'Discover',
-                  isSelected: vm.currentTab == 1,
-                  onTap: () => vm.setTab(1),
-                ),
-                _buildNavItem(
-                  icon: Icons.bar_chart_rounded,
-                  label: 'Report',
-                  isSelected: vm.currentTab == 2,
-                  onTap: () => vm.setTab(2),
-                ),
-                _buildNavItem(
-                  icon: Icons.person_rounded,
-                  label: 'Settings',
-                  isSelected: vm.currentTab == 3,
-                  onTap: () => vm.setTab(3),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Center(child: BannerAdView()),
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              border: const Border(
+                top: BorderSide(color: Color(0xFFF1F3F7), width: 1.2),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.03),
+                  blurRadius: 10,
+                  offset: const Offset(0, -3),
                 ),
               ],
             ),
+            child: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    _buildNavItem(
+                      icon: Icons.timer_rounded,
+                      label: 'Training',
+                      isSelected: vm.currentTab == 0,
+                      onTap: () => vm.setTab(0),
+                    ),
+                    _buildNavItem(
+                      icon: Icons.explore_rounded,
+                      label: 'Discover',
+                      isSelected: vm.currentTab == 1,
+                      onTap: () => vm.setTab(1),
+                    ),
+                    _buildNavItem(
+                      icon: Icons.bar_chart_rounded,
+                      label: 'Report',
+                      isSelected: vm.currentTab == 2,
+                      onTap: () => vm.setTab(2),
+                    ),
+                    _buildNavItem(
+                      icon: Icons.person_rounded,
+                      label: 'Settings',
+                      isSelected: vm.currentTab == 3,
+                      onTap: () => vm.setTab(3),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

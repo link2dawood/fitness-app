@@ -14,6 +14,7 @@ for /f "usebackq eol=# tokens=1,* delims==" %%A in (".env") do (
   if "%%A"=="SUPABASE_PUBLISHABLE_KEY" set "SUPABASE_PUBLISHABLE_KEY=%%~B"
   if "%%A"=="SENTRY_DSN" set "SENTRY_DSN=%%~B"
   if "%%A"=="SENTRY_ENVIRONMENT" set "SENTRY_ENVIRONMENT=%%~B"
+  if "%%A"=="CLARITY_PROJECT_ID" set "CLARITY_PROJECT_ID=%%~B"
 )
 
 if not defined SUPABASE_URL (
@@ -26,10 +27,11 @@ if not "%SUPABASE_PUBLISHABLE_KEY:~0,15%"=="sb_publishable_" (
 )
 if not defined SENTRY_ENVIRONMENT set "SENTRY_ENVIRONMENT=development"
 if not defined SENTRY_DSN echo Sentry is disabled. Add SENTRY_DSN to .env to enable it.
+if not defined CLARITY_PROJECT_ID echo Clarity is disabled. Add CLARITY_PROJECT_ID to .env to enable it.
 
 if /i "%FITNESS_DEVICE%"=="apk" (
-  call flutter build apk --release "--dart-define=SUPABASE_URL=%SUPABASE_URL%" "--dart-define=SUPABASE_PUBLISHABLE_KEY=%SUPABASE_PUBLISHABLE_KEY%" "--dart-define=SENTRY_DSN=%SENTRY_DSN%" "--dart-define=SENTRY_ENVIRONMENT=production"
+  call flutter build apk --release "--dart-define=SUPABASE_URL=%SUPABASE_URL%" "--dart-define=SUPABASE_PUBLISHABLE_KEY=%SUPABASE_PUBLISHABLE_KEY%" "--dart-define=SENTRY_DSN=%SENTRY_DSN%" "--dart-define=SENTRY_ENVIRONMENT=production" "--dart-define=CLARITY_PROJECT_ID=%CLARITY_PROJECT_ID%"
   exit /b
 )
 
-flutter run -d "%FITNESS_DEVICE%" "--dart-define=SUPABASE_URL=%SUPABASE_URL%" "--dart-define=SUPABASE_PUBLISHABLE_KEY=%SUPABASE_PUBLISHABLE_KEY%" "--dart-define=SENTRY_DSN=%SENTRY_DSN%" "--dart-define=SENTRY_ENVIRONMENT=%SENTRY_ENVIRONMENT%"
+flutter run -d "%FITNESS_DEVICE%" "--dart-define=SUPABASE_URL=%SUPABASE_URL%" "--dart-define=SUPABASE_PUBLISHABLE_KEY=%SUPABASE_PUBLISHABLE_KEY%" "--dart-define=SENTRY_DSN=%SENTRY_DSN%" "--dart-define=SENTRY_ENVIRONMENT=%SENTRY_ENVIRONMENT%" "--dart-define=CLARITY_PROJECT_ID=%CLARITY_PROJECT_ID%"
