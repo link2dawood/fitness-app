@@ -67,7 +67,7 @@ class _StartupGateState extends State<StartupGate> {
     return MaterialApp(
       key: const ValueKey('startup-recovery-app'),
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
+      theme: AppTheme.light(),
       onGenerateInitialRoutes: (_) => [
         MaterialPageRoute<void>(builder: (_) => page),
       ],

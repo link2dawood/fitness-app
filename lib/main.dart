@@ -1,15 +1,14 @@
 import 'dart:async';
 
-import 'package:clarity_flutter/clarity_flutter.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'app.dart';
 import 'core/analytics/app_analytics.dart';
+import 'core/analytics/clarity_bootstrap.dart';
+import 'core/design/design_runtime.dart';
 import 'core/supabase/supabase_service.dart';
 import 'core/supabase/cloud_sync.dart';
 import 'data/repositories/onboarding_repository.dart';
@@ -17,6 +16,8 @@ import 'views/startup/startup_gate.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final designRuntime = DesignRuntimeController();
+  await designRuntime.load();
 
   await SentryFlutter.init(
     (options) {
@@ -35,16 +36,20 @@ Future<void> main() async {
     appRunner: () {
       SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
 
-      runApp(
-        MultiProvider(
-          providers: [
-            Provider<OnboardingRepository>(
-              create: (_) => OnboardingRepository(),
-            ),
-          ],
-          child: const StartupGate(child: FitnessApp()),
-        ),
+      final app = MultiProvider(
+        providers: [
+          ChangeNotifierProvider<DesignRuntimeController>.value(
+            value: designRuntime,
+          ),
+          Provider<OnboardingRepository>(
+            create: (_) => OnboardingRepository(),
+          ),
+        ],
+        child: const StartupGate(child: FitnessApp()),
       );
+
+      runApp(wrapWithClarity(app, _clarityProjectId));
+      designRuntime.startPolling();
 
       // Optional cloud services must never delay the first Flutter frame.
       unawaited(SupabaseService.initialize());
@@ -53,3 +58,5 @@ Future<void> main() async {
     },
   );
 }
+
+const _clarityProjectId = String.fromEnvironment('CLARITY_PROJECT_ID');

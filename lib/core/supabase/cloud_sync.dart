@@ -7,11 +7,23 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'supabase_service.dart';
 
+enum CloudSyncStatus { synced, syncing, pending, offline, signInRequired }
+
 class CloudSync {
   static const _key = 'fitness_cloud_outbox_v1';
   static final pending = ValueNotifier<bool>(false);
+  static final status = ValueNotifier<CloudSyncStatus>(
+    CloudSyncStatus.syncing,
+  );
   static Future<void> _tail = Future.value();
   static Future<void> _uploads = Future.value();
+
+  static String get accountLabel {
+    if (!SupabaseService.isInitialized) return 'Cloud account unavailable';
+    return Supabase.instance.client.auth.currentSession == null
+        ? 'Sign-in required'
+        : 'Cloud account connected';
+  }
 
   static Future<void> _serialize(Future<void> Function() action) {
     final next = _tail.then((_) => action());
@@ -33,10 +45,18 @@ class CloudSync {
 
   static Future<void> restoreStatus() async {
     try {
+      await SupabaseService.initialize();
       final prefs = await SharedPreferences.getInstance();
-      pending.value = _read(prefs).isNotEmpty;
+      final hasPending = _read(prefs).isNotEmpty;
+      pending.value = hasPending;
+      status.value = !SupabaseService.isInitialized
+          ? CloudSyncStatus.signInRequired
+          : hasPending
+          ? CloudSyncStatus.pending
+          : CloudSyncStatus.synced;
     } catch (_) {
       pending.value = true;
+      status.value = CloudSyncStatus.pending;
     }
   }
 
@@ -62,14 +82,17 @@ class CloudSync {
         }
         await _write(prefs, jobs);
         pending.value = true;
+        status.value = CloudSyncStatus.pending;
       });
       unawaited(retry());
     } catch (_) {
       pending.value = true;
+      status.value = CloudSyncStatus.pending;
     }
   }
 
   static Future<void> retry() {
+    status.value = CloudSyncStatus.syncing;
     _uploads = _uploads.then((_) => _upload());
     return _uploads;
   }
@@ -77,7 +100,12 @@ class CloudSync {
   static Future<void> _upload() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      if (_read(prefs).isEmpty) return;
+      if (_read(prefs).isEmpty) {
+        status.value = SupabaseService.isInitialized
+            ? CloudSyncStatus.synced
+            : CloudSyncStatus.signInRequired;
+        return;
+      }
       final userId = await SupabaseService.requireUserId().timeout(
         const Duration(seconds: 12),
       );
@@ -128,6 +156,9 @@ class CloudSync {
           }
         } catch (error) {
           _logUploadFailure(name, error);
+          status.value = _isOfflineError(error)
+              ? CloudSyncStatus.offline
+              : CloudSyncStatus.signInRequired;
           continue;
         }
         await _serialize(() async {
@@ -137,12 +168,28 @@ class CloudSync {
             await _write(prefs, jobs);
           }
           pending.value = jobs.isNotEmpty;
+          status.value = jobs.isEmpty
+              ? CloudSyncStatus.synced
+              : CloudSyncStatus.pending;
         });
       }
     } catch (error) {
       _logUploadFailure('session or queue', error);
       pending.value = true;
+      status.value = _isOfflineError(error)
+          ? CloudSyncStatus.offline
+          : CloudSyncStatus.signInRequired;
     }
+  }
+
+  static bool _isOfflineError(Object error) {
+    final message = error.toString().toLowerCase();
+    return message.contains('timeout') ||
+        message.contains('socket') ||
+        message.contains('network') ||
+        message.contains('connection') ||
+        message.contains('host lookup') ||
+        message.contains('failed host lookup');
   }
 
   static void _logUploadFailure(String operation, Object error) {

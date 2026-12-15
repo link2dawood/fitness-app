@@ -43,11 +43,37 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   void _showBackupAndRestoreModal(BuildContext context) {
+    final status = CloudSync.status.value;
     _showUnavailable(
       'Backup & Restore',
-      'Cloud backup is not available yet. Your profile is stored only on this device.',
+      '${_syncStatusLabel(status)}. ${CloudSync.accountLabel}.',
     );
   }
+
+  String _syncStatusLabel(CloudSyncStatus status) => switch (status) {
+    CloudSyncStatus.synced => 'Your changes are synced',
+    CloudSyncStatus.syncing => 'Syncing your changes',
+    CloudSyncStatus.pending => 'Sync pending; your changes are saved on this device',
+    CloudSyncStatus.offline => 'You appear to be offline; your changes are saved on this device',
+    CloudSyncStatus.signInRequired =>
+      'Cloud sign-in is required; your changes are saved on this device',
+  };
+
+  IconData _syncStatusIcon(CloudSyncStatus status) => switch (status) {
+    CloudSyncStatus.synced => Icons.cloud_done_rounded,
+    CloudSyncStatus.syncing => Icons.cloud_sync_rounded,
+    CloudSyncStatus.pending => Icons.cloud_upload_rounded,
+    CloudSyncStatus.offline => Icons.cloud_off_rounded,
+    CloudSyncStatus.signInRequired => Icons.cloud_queue_rounded,
+  };
+
+  Color _syncStatusColor(CloudSyncStatus status) => switch (status) {
+    CloudSyncStatus.synced => const Color(0xFF16A34A),
+    CloudSyncStatus.syncing => const Color(0xFF2563EB),
+    CloudSyncStatus.pending => const Color(0xFFD97706),
+    CloudSyncStatus.offline => const Color(0xFFDC2626),
+    CloudSyncStatus.signInRequired => const Color(0xFF6B7280),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -73,21 +99,6 @@ class _SettingsPageState extends State<SettingsPage> {
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         children: [
-          ValueListenableBuilder<bool>(
-            valueListenable: CloudSync.pending,
-            builder: (context, pending, _) => pending
-                ? ListTile(
-                    title: const Text('Cloud sync pending'),
-                    subtitle: const Text(
-                      'Your changes are saved on this device.',
-                    ),
-                    trailing: TextButton(
-                      onPressed: () async => CloudSync.retry(),
-                      child: const Text('Retry'),
-                    ),
-                  )
-                : const SizedBox.shrink(),
-          ),
           // ── 1. Main Settings Card ──────────────────────────────────────────
           Container(
             padding: const EdgeInsets.all(18),
@@ -105,55 +116,60 @@ class _SettingsPageState extends State<SettingsPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Backup & Restore Header (Clickable)
-                GestureDetector(
-                  onTap: () => _showBackupAndRestoreModal(context),
-                  behavior: HitTestBehavior.opaque,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
+                ValueListenableBuilder<CloudSyncStatus>(
+                  valueListenable: CloudSync.status,
+                  builder: (context, status, _) {
+                    final color = _syncStatusColor(status);
+                    final canRetry = status != CloudSyncStatus.syncing &&
+                        status != CloudSyncStatus.synced;
+                    return GestureDetector(
+                      onTap: () => _showBackupAndRestoreModal(context),
+                      behavior: HitTestBehavior.opaque,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            'Backup & Restore',
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Icon(_syncStatusIcon(status), color: color, size: 22),
+                              const SizedBox(width: 8),
+                              const Text(
+                                'Backup & Restore',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800,
+                                  color: Color(0xFF111827),
+                                ),
+                              ),
+                              const Spacer(),
+                              if (canRetry)
+                                TextButton(
+                                  onPressed: () => CloudSync.retry(),
+                                  child: const Text('Retry'),
+                                ),
+                            ],
+                          ),
+                          Text(
+                            _syncStatusLabel(status),
                             style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                              color: Color(0xFF111827),
+                              fontSize: 13,
+                              color: color,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
-                          const SizedBox(width: 6),
-                          const Text(
-                            'G',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w900,
-                              color: Color(0xFF4285F4),
+                          const SizedBox(height: 2),
+                          Text(
+                            CloudSync.accountLabel,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: Color(0xFF6B7280),
+                              fontWeight: FontWeight.w500,
                             ),
-                          ),
-                          const Spacer(),
-                          IconButton(
-                            icon: const Icon(
-                              Icons.sync_rounded,
-                              color: Color(0xFF0066FF),
-                              size: 22,
-                            ),
-                            onPressed: () =>
-                                _showBackupAndRestoreModal(context),
                           ),
                         ],
                       ),
-                      const Text(
-                        'Cloud backup is not available yet',
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: Color(0xFF9CA3AF),
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
+                    );
+                  },
                 ),
 
                 const SizedBox(height: 18),
@@ -499,57 +515,4 @@ class _SettingsPageState extends State<SettingsPage> {
       ),
     );
   }
-}
-
-class GoogleLogoPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final cx = size.width / 2;
-    final cy = size.height / 2;
-    final radius = size.width / 2;
-    final strokeWidth = size.width * 0.22;
-
-    final rect = Rect.fromCircle(
-      center: Offset(cx, cy),
-      radius: radius - strokeWidth / 2,
-    );
-
-    final redPaint = Paint()
-      ..color = const Color(0xFFEA4335)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth;
-
-    final yellowPaint = Paint()
-      ..color = const Color(0xFFFBBC05)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth;
-
-    final greenPaint = Paint()
-      ..color = const Color(0xFF34A853)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth;
-
-    final bluePaint = Paint()
-      ..color = const Color(0xFF4285F4)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth;
-
-    // Draw 4 color arcs
-    canvas.drawArc(rect, -2.35, 1.4, false, redPaint);
-    canvas.drawArc(rect, -0.95, 1.2, false, yellowPaint);
-    canvas.drawArc(rect, 0.25, 1.3, false, greenPaint);
-    canvas.drawArc(rect, 1.55, 1.5, false, bluePaint);
-
-    final barPaint = Paint()
-      ..color = const Color(0xFF4285F4)
-      ..style = PaintingStyle.fill;
-
-    canvas.drawRect(
-      Rect.fromLTWH(cx - 2, cy - strokeWidth / 2, radius * 0.9, strokeWidth),
-      barPaint,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

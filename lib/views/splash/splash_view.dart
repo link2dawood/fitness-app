@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/constants/app_strings.dart';
+import '../../core/design/design_config.dart';
+import '../../core/design/design_runtime.dart';
+import '../../generated/design/design_tokens.dart';
 import '../../viewmodels/splash_viewmodel.dart';
 import '../../data/repositories/onboarding_repository.dart';
 import '../../core/widgets/storage_recovery_view.dart';
@@ -75,6 +78,8 @@ class _SplashViewState extends State<SplashView>
 
   @override
   Widget build(BuildContext context) {
+    context.watch<DesignRuntimeController>();
+    final design = DesignConfig.current;
     if (_navigationError != null) {
       return StorageRecoveryView(
         title: 'Could not open your profile',
@@ -149,7 +154,7 @@ class _SplashViewState extends State<SplashView>
                 children: [
                   const Spacer(flex: 6),
 
-                  // Red logo card + text row  (matches reference layout)
+                  // Managed logo artwork + text row.
                   FadeTransition(
                     opacity: _logoFade,
                     child: ScaleTransition(
@@ -157,28 +162,12 @@ class _SplashViewState extends State<SplashView>
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          // Red rounded icon card
-                          Container(
+                          SizedBox(
                             width: 64,
                             height: 64,
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFD32F2F),
-                              borderRadius: BorderRadius.circular(14),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: const Color(
-                                    0xFFD32F2F,
-                                  ).withValues(alpha: 0.45),
-                                  blurRadius: 20,
-                                  spreadRadius: 2,
-                                  offset: const Offset(0, 6),
-                                ),
-                              ],
-                            ),
-                            child: const Icon(
-                              Icons.directions_run_rounded,
-                              size: 36,
-                              color: Colors.white,
+                            child: SvgPicture.asset(
+                              design.logoUrl,
+                              fit: BoxFit.contain,
                             ),
                           ),
                           const SizedBox(width: 16),
@@ -190,13 +179,13 @@ class _SplashViewState extends State<SplashView>
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisSize: MainAxisSize.min,
-                                children: const [
+                                children: [
                                   Text(
-                                    AppStrings.appName,
+                                    design.appName,
                                     style: TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.w900,
-                                      color: Colors.white,
+                                      color: design.textPrimary,
                                       letterSpacing: 0.8,
                                       height: 1.1,
                                     ),
@@ -204,16 +193,17 @@ class _SplashViewState extends State<SplashView>
                                     maxLines: 2,
                                   ),
                                   SizedBox(height: 5),
-                                  Text(
-                                    AppStrings.tagline,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w600,
-                                      color: Color(0xFFB0BEC5),
-                                      letterSpacing: 2.0,
+                                  if (design.showSplashTagline)
+                                    Text(
+                                      design.tagline,
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: DesignDarkColors.textSecondary,
+                                        letterSpacing: 2.0,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
                                     ),
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
                                 ],
                               ),
                             ),

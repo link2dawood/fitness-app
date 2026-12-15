@@ -1,47 +1,68 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/design/design_config.dart';
+import '../../generated/design/design_tokens.dart';
 import 'app_colors.dart';
 
 class AppTheme {
   AppTheme._();
 
-  static ThemeData get light {
-    final base = ThemeData(brightness: Brightness.light, useMaterial3: true);
+  static ThemeData light([DesignConfig? runtime]) {
+    final design = runtime ?? DesignConfig.current;
+    final primary = design.primary;
+    final secondary = design.secondary;
+    final background = design.background;
+    final surface = design.surface;
+    final textPrimary = design.textPrimary;
+    final textSecondary = design.textSecondary;
+    final border = design.border;
+    final fontFamily = design.fontFamily;
+
+    final base = ThemeData(
+      brightness: Brightness.light,
+      useMaterial3: true,
+      fontFamily: fontFamily,
+    );
+
+    TextStyle withFont(TextStyle style) => style.copyWith(fontFamily: fontFamily);
 
     return base.copyWith(
-      scaffoldBackgroundColor: AppColors.background,
-      appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
+      scaffoldBackgroundColor: background,
+      appBarTheme: AppBarTheme(
+        backgroundColor: background,
+        foregroundColor: textPrimary,
         elevation: 0,
         scrolledUnderElevation: 0,
-        systemOverlayStyle: SystemUiOverlayStyle(
+        systemOverlayStyle: const SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
           statusBarIconBrightness: Brightness.dark,
         ),
       ),
       colorScheme: ColorScheme.light(
-        primary: AppColors.primary,
+        primary: primary,
         onPrimary: AppColors.onPrimary,
-        primaryContainer: AppColors.primary.withValues(alpha: .15),
-        onPrimaryContainer: AppColors.textPrimary,
-        secondary: AppColors.primary,
+        primaryContainer: primary.withValues(alpha: .15),
+        onPrimaryContainer: textPrimary,
+        secondary: secondary,
         onSecondary: AppColors.onPrimary,
-        secondaryContainer: AppColors.primary.withValues(alpha: .15),
-        onSecondaryContainer: AppColors.textPrimary,
-        surface: AppColors.surface,
-        onSurface: AppColors.textPrimary,
+        secondaryContainer: primary.withValues(alpha: .15),
+        onSecondaryContainer: textPrimary,
+        surface: surface,
+        onSurface: textPrimary,
       ),
       chipTheme: base.chipTheme.copyWith(
-        backgroundColor: AppColors.surface,
-        selectedColor: AppColors.primary.withValues(alpha: .15),
-        secondarySelectedColor: AppColors.primary.withValues(alpha: .15),
-        checkmarkColor: AppColors.primary,
+        backgroundColor: surface,
+        selectedColor: primary.withValues(alpha: .15),
+        secondarySelectedColor: primary.withValues(alpha: .15),
+        checkmarkColor: primary,
         shape: const StadiumBorder(),
-        side: const BorderSide(color: AppColors.border),
-        labelStyle: const TextStyle(color: AppColors.textPrimary),
-        secondaryLabelStyle: const TextStyle(color: AppColors.textPrimary),
+        side: BorderSide(color: border),
+        labelStyle: TextStyle(color: textPrimary, fontFamily: fontFamily),
+        secondaryLabelStyle: TextStyle(
+          color: textPrimary,
+          fontFamily: fontFamily,
+        ),
       ),
       iconButtonTheme: IconButtonThemeData(
         style: IconButton.styleFrom(
@@ -49,18 +70,30 @@ class AppTheme {
           tapTargetSize: MaterialTapTargetSize.padded,
         ),
       ),
-      textTheme: base.textTheme.apply(
-        bodyColor: AppColors.textPrimary,
-        displayColor: AppColors.textPrimary,
-      ),
+      textTheme: base.textTheme
+          .apply(bodyColor: textPrimary, displayColor: textPrimary)
+          .copyWith(
+            displayLarge: withFont(DesignTypography.displayLarge),
+            headlineLarge: withFont(DesignTypography.headlineLarge),
+            headlineMedium: withFont(DesignTypography.headlineMedium),
+            titleLarge: withFont(DesignTypography.titleLarge),
+            titleMedium: withFont(DesignTypography.titleMedium),
+            bodyLarge: withFont(DesignTypography.bodyLarge),
+            bodyMedium: withFont(DesignTypography.bodyMedium),
+            labelLarge: withFont(DesignTypography.labelLarge),
+            labelMedium: withFont(DesignTypography.labelMedium),
+          ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.textSecondary,
-          textStyle: const TextStyle(fontWeight: FontWeight.w600),
+          foregroundColor: textSecondary,
+          textStyle: TextStyle(
+            fontWeight: FontWeight.w600,
+            fontFamily: fontFamily,
+          ),
         ),
       ),
-      dividerColor: AppColors.border,
-      cardColor: AppColors.surface,
+      dividerColor: border,
+      cardColor: surface,
     );
   }
 }
