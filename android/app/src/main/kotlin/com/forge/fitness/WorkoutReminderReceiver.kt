@@ -1,4 +1,4 @@
-package com.example.fitness_pro
+package com.forge.fitness
 
 import android.app.AlarmManager
 import android.app.Notification

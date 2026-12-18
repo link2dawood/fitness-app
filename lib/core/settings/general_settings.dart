@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -23,10 +25,15 @@ class GeneralSettings extends ChangeNotifier {
       prefs.getString('general_language'),
     );
     try {
-      await channel.invokeMethod<void>('keepScreenOn', screen);
+      await channel
+          .invokeMethod<void>('keepScreenOn', screen)
+          .timeout(const Duration(seconds: 2));
     } on MissingPluginException {
       // Native screen control is currently available on Android.
     } on PlatformException {
+      screen = false;
+    } on TimeoutException {
+      // A device-specific native channel must never block app startup.
       screen = false;
     }
     weightImperial = weight;

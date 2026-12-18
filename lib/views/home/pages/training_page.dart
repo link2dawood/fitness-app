@@ -95,7 +95,11 @@ class _TrainingPageState extends State<TrainingPage> {
         Expanded(
           child: Text(
             title,
-            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+            style: const TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w800,
+              color: Colors.black,
+            ),
           ),
         ),
         if (route != null)
@@ -184,6 +188,7 @@ class _TrainingPageState extends State<TrainingPage> {
                       style: TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.w900,
+                        color: Colors.black,
                       ),
                     ),
                   ),
@@ -247,6 +252,7 @@ class _TrainingPageState extends State<TrainingPage> {
                                   style: TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.w800,
+                                    color: Colors.black,
                                   ),
                                 ),
                                 Text(
@@ -257,7 +263,7 @@ class _TrainingPageState extends State<TrainingPage> {
                                       : '${history.weeklyDays(now, firstDay: firstDay)}/${vm.profile?.workoutDaysPerWeek ?? 4}',
                                   style: const TextStyle(
                                     fontSize: 20,
-                                    color: AppColors.primary,
+                                    color: Colors.black,
                                     fontWeight: FontWeight.w800,
                                   ),
                                 ),
@@ -314,6 +320,7 @@ class _TrainingPageState extends State<TrainingPage> {
                                             ][date.weekday - 1],
                                             style: const TextStyle(
                                               fontSize: 11,
+                                              color: Colors.black,
                                             ),
                                           ),
                                         ),
@@ -332,7 +339,7 @@ class _TrainingPageState extends State<TrainingPage> {
                                               fontSize: 14,
                                               color: date == today
                                                   ? Colors.white
-                                                  : AppColors.textPrimary,
+                                                  : Colors.black,
                                             ),
                                           ),
                                         ),
@@ -356,6 +363,9 @@ class _TrainingPageState extends State<TrainingPage> {
                       Align(
                         alignment: Alignment.centerRight,
                         child: TextButton.icon(
+                          style: TextButton.styleFrom(
+                            foregroundColor: Colors.black,
+                          ),
                           onPressed: vm.isLoading || vm.historyError != null
                               ? null
                               : () => showTrainingHistory(

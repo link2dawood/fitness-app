@@ -3,13 +3,12 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <application
-        android:label="fitness_pro"
+        android:label="Fitness Pro"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
-        <!-- Google test App ID. Replace before publishing. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-2027412034915024~2759993188" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

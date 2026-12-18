@@ -1,0 +1,7 @@
+# Copy this file to android/key.properties and replace every value.
+# Never commit android/key.properties or the keystore file.
+
+storePassword=REPLACE_WITH_KEYSTORE_PASSWORD
+keyPassword=REPLACE_WITH_KEY_PASSWORD
+keyAlias=fitness-pro-upload
+storeFile=app/upload-keystore.jks

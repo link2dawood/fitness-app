@@ -3,10 +3,10 @@
 import 'package:flutter/material.dart';
 
 class DesignColors {
-  static const primary = Color(0xFF6DF83A);
+  static const primary = Color(0xFF44FF00);
   static const primaryStrong = Color(0xFFB71C1C);
   static const primarySoft = Color(0xFFFDECEC);
-  static const secondary = Color(0xFFDB0000);
+  static const secondary = Color(0xFFFF0000);
   static const accent = Color(0xFFFFB300);
   static const success = Color(0xFF2E7D32);
   static const warning = Color(0xFFED6C02);

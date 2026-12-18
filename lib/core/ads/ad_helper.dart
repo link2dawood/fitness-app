@@ -8,11 +8,10 @@ class AdHelper {
       defaultTargetPlatform == TargetPlatform.android ||
       defaultTargetPlatform == TargetPlatform.iOS;
 
-  // Google test ad unit IDs. Replace these before publishing.
   static String get bannerAdUnitId {
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
-        return 'ca-app-pub-3940256099942544/6300978111';
+        return 'ca-app-pub-2027412034915024/6836482331';
       case TargetPlatform.iOS:
         return 'ca-app-pub-3940256099942544/2934735716';
       default:

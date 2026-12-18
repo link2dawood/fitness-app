@@ -57,6 +57,22 @@ class DesignRuntimeConfig {
     final splash = _map(brand['splashBranding']);
     final logoVariant = splash['logoVariant']?.toString() ?? 'icon';
     final logoPath = logo[logoVariant]?.toString() ?? logo['icon']?.toString();
+    final background = _color(
+      brandColors['background'],
+      DesignColors.background,
+    );
+    final textPrimary = _readableTextColor(
+      brandColors['textPrimary'],
+      background: background,
+      fallback: DesignColors.textPrimary,
+      minimumContrast: 4.5,
+    );
+    final textSecondary = _readableTextColor(
+      brandColors['textSecondary'],
+      background: background,
+      fallback: DesignColors.textSecondary,
+      minimumContrast: 3,
+    );
 
     return DesignRuntimeConfig(
       appName: _string(brand['appName'], DesignBrand.appName),
@@ -64,10 +80,10 @@ class DesignRuntimeConfig {
       fontFamily: _string(typography['fontFamily'], DesignTypography.fontFamily),
       primary: _color(brandColors['primary'], DesignColors.primary),
       secondary: _color(brandColors['secondary'], DesignColors.secondary),
-      background: _color(brandColors['background'], DesignColors.background),
+      background: background,
       surface: _color(brandColors['surface'], DesignColors.surface),
-      textPrimary: _color(brandColors['textPrimary'], DesignColors.textPrimary),
-      textSecondary: _color(brandColors['textSecondary'], DesignColors.textSecondary),
+      textPrimary: textPrimary,
+      textSecondary: textSecondary,
       border: _color(brandColors['border'], DesignColors.border),
       radiusMedium: _number(radius['medium'], DesignRadius.medium),
       spacingBase: _number(spacing['4'], DesignSpacing.value4),
@@ -108,6 +124,40 @@ class DesignRuntimeConfig {
     final normalized = hex.length == 6 ? 'FF$hex' : hex;
     final parsed = int.tryParse(normalized, radix: 16);
     return parsed == null ? fallback : Color(parsed);
+  }
+
+  static Color _readableTextColor(
+    Object? value, {
+    required Color background,
+    required Color fallback,
+    required double minimumContrast,
+  }) {
+    final requested = _color(value, fallback);
+    if (_contrastRatio(requested, background) >= minimumContrast) {
+      return requested;
+    }
+
+    if (_contrastRatio(fallback, background) >= minimumContrast) {
+      return fallback;
+    }
+
+    final black = Colors.black;
+    final white = Colors.white;
+    return _contrastRatio(black, background) >= _contrastRatio(white, background)
+        ? black
+        : white;
+  }
+
+  static double _contrastRatio(Color foreground, Color background) {
+    final foregroundLuminance = foreground.computeLuminance();
+    final backgroundLuminance = background.computeLuminance();
+    final lighter = foregroundLuminance > backgroundLuminance
+        ? foregroundLuminance
+        : backgroundLuminance;
+    final darker = foregroundLuminance > backgroundLuminance
+        ? backgroundLuminance
+        : foregroundLuminance;
+    return (lighter + 0.05) / (darker + 0.05);
   }
 
   static String _assetPath(String? path) {
@@ -187,7 +237,7 @@ class DesignRuntimeController extends ChangeNotifier {
   Future<Map<String, dynamic>> _fetchPayload() async {
     final response = await _client
         .get(Uri.parse(_runtimeUrl()))
-        .timeout(const Duration(milliseconds: 900));
+        .timeout(const Duration(seconds: 2));
     if (response.statusCode != 200) throw Exception('HTTP ${response.statusCode}');
     return jsonDecode(response.body) as Map<String, dynamic>;
   }
