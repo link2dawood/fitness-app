@@ -105,7 +105,7 @@ class WeeklyGoalStep extends StatelessWidget {
     final firstDay = vm.profile.firstDayOfWeek;
 
     return StepScaffold(
-      title: 'Set your weekly goal',
+      title: 'Weekly goal',
       subtitle:
           'We recommend training at least 3 days\nweekly for a better result.',
       centerTitle: true,
@@ -198,7 +198,7 @@ class WeeklyGoalStep extends StatelessWidget {
                 Icon(
                   Icons.calendar_today_rounded,
                   size: 18,
-                  color: Color(0xFF0066FF),
+                  color: AppColors.primary,
                 ),
                 SizedBox(width: 8),
                 Text(
@@ -298,7 +298,7 @@ class _DayButton extends StatelessWidget {
         height: height,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: selected ? AppColors.primary : Colors.white,
+          color: selected ? AppColors.primarySoft : Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: selected ? AppColors.primary : const Color(0xFFE5E7EB),
@@ -324,7 +324,7 @@ class _DayButton extends StatelessWidget {
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w800,
-            color: selected ? Colors.white : const Color(0xFF111827),
+            color: selected ? AppColors.onPrimary : const Color(0xFF111827),
           ),
         ),
       ),

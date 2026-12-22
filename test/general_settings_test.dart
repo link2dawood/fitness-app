@@ -47,7 +47,7 @@ void main() {
     expect(GeneralSettings.instance.keepScreenOn, isTrue);
     await tester.tap(find.text('Privacy Policy'));
     await tester.pumpAndSettle();
-    expect(find.text('Privacy policy not published'), findsOneWidget);
+    expect(find.text('Fitness Pro Privacy Policy'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

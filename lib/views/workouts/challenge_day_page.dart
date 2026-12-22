@@ -326,15 +326,15 @@ class _ChallengeDayPageState extends State<ChallengeDayPage> {
                 leading: IconButton(
                   tooltip: 'Back to training',
                   style: IconButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: Colors.black38,
+                    foregroundColor: AppColors.textPrimary,
+                    backgroundColor: Colors.white70,
                   ),
                   onPressed: () => Navigator.maybePop(context),
                   icon: const Icon(Icons.arrow_back),
                 ),
                 expandedHeight: 240,
                 pinned: true,
-                foregroundColor: Colors.white,
+                foregroundColor: AppColors.textPrimary,
                 backgroundColor: const Color(0xFFE0F2FE),
                 title: const Text('Day 1'),
                 flexibleSpace: FlexibleSpaceBar(
@@ -452,6 +452,7 @@ class _ChallengeDayPageState extends State<ChallengeDayPage> {
                 onReorderItem: (oldIndex, newIndex) {
                   if (busy || inProgress) return;
                   final entries = [...day!.entries];
+                  if (oldIndex < newIndex) newIndex -= 1;
                   entries.insert(newIndex, entries.removeAt(oldIndex));
                   setState(() => day = ChallengeDay(entries: entries));
                   savePlan(entries);

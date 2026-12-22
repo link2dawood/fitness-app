@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../data/models/training_recommendations.dart';
 import '../../../data/models/user_profile.dart';
 import '../../../data/repositories/onboarding_repository.dart';
@@ -251,7 +252,7 @@ class _DiscoverActionState extends State<_DiscoverAction> {
             foregroundDecoration: BoxDecoration(
               borderRadius: BorderRadius.circular(widget.radius),
               border: focused
-                  ? Border.all(color: const Color(0xFF0062FF), width: 3)
+                  ? Border.all(color: AppColors.primary, width: 3)
                   : null,
             ),
             child: widget.child,
@@ -531,6 +532,10 @@ class _DiscoverPicksSectionState extends State<_DiscoverPicksSection>
                 const SizedBox(height: 8),
                 const Text(
                   'Complete your fitness profile for personalized picks.',
+                  style: TextStyle(
+                    color: AppColors.textSecondary,
+                    height: 1.4,
+                  ),
                 ),
               ],
               if (status != null) ...[const SizedBox(height: 8), status],
@@ -568,10 +573,17 @@ class _DiscoverPicksSectionState extends State<_DiscoverPicksSection>
               children: [
                 const Text(
                   'Personalized picks could not be loaded. Showing featured workouts.',
+                  style: TextStyle(
+                    color: AppColors.textSecondary,
+                    height: 1.4,
+                  ),
                 ),
                 TextButton(
                   onPressed: retry,
-                  child: const Text('Retry personalized picks'),
+                  child: const Text(
+                    'Retry personalized picks',
+                    style: TextStyle(color: AppColors.primaryStrong),
+                  ),
                 ),
               ],
             ),

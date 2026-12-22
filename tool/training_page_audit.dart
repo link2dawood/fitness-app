@@ -14,6 +14,7 @@ import 'package:fitness_pro/views/home/pages/training_page.dart';
 
 void main() {
   setUpAll(() async {
+    await Directory('build/training-audit').create(recursive: true);
     final text = FontLoader('Roboto')
       ..addFont(
         Future.value(

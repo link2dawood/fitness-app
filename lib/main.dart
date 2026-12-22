@@ -1,7 +1,10 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -16,6 +19,13 @@ import 'views/startup/startup_gate.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // The Mobile Ads SDK must be initialized before any BannerAd is loaded.
+  if (defaultTargetPlatform == TargetPlatform.android ||
+      defaultTargetPlatform == TargetPlatform.iOS) {
+    await MobileAds.instance.initialize();
+  }
+
   final designRuntime = DesignRuntimeController();
   const sentryDsn = String.fromEnvironment('SENTRY_DSN');
 
@@ -55,8 +65,9 @@ void _runApp(DesignRuntimeController designRuntime) {
   );
 
   runApp(wrapWithClarity(app, _clarityProjectId));
+
   // Render immediately with generated local tokens. The design server is
-  // development-only and must never block the first Android frame.
+  // development-only and must never block the first Flutter frame.
   unawaited(designRuntime.refresh());
   designRuntime.startPolling();
 

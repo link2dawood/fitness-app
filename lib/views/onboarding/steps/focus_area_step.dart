@@ -120,7 +120,7 @@ class _FocusAreaStepState extends State<FocusAreaStep> {
     final figure = _figure;
 
     return StepScaffold(
-      title: 'Please choose your focus area',
+      title: 'Choose a focus area',
       subtitle: 'Pick one or more body parts you want to train the most.',
       child: figure == null
           ? const SizedBox.shrink()
@@ -434,7 +434,7 @@ class _FocusAreaTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
           color: selected
-              ? AppColors.primary.withValues(alpha: 0.12)
+              ? AppColors.primarySoft
               : AppColors.surface,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(

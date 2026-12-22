@@ -1,18 +1,19 @@
 import '../../widgets/app_action.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+
+import '../../core/theme/app_colors.dart';
 
 /// Full-screen Pro Plan / Paywall page matching the reference design.
 ///
 /// Sections:
 ///  1. Before / After hero image with a tab overlay
-///  2. "Unlock Your Personalized Plan!" heading
-///  3. Monthly + Newcomer Discount plan tiles (radio selection)
-///  4. "Enable 7 days free trial" toggle
+///  2. "Premium plan coming soon" heading
+///  3. Planned premium features (not purchasable in this release)
+///  4. Premium trial placeholder
 ///  5. "More You Can Get" feature list
 ///  6. "Join 100M+ Happy Users" review carousel
 ///  7. Legal disclaimer + Terms / Privacy links
-///  8. Sticky "START →" bottom CTA
+///  8. Disabled "Coming soon" bottom CTA
 class ProPlanView extends StatefulWidget {
   const ProPlanView({super.key});
 
@@ -21,8 +22,6 @@ class ProPlanView extends StatefulWidget {
 }
 
 class _ProPlanViewState extends State<ProPlanView> {
-  /// 0 = monthly, 1 = yearly (newcomer discount)
-  int _selectedPlan = 1;
   bool _freeTrialEnabled = false;
 
   // ── Review carousel state ────────────────────────────────────────────────
@@ -103,7 +102,7 @@ class _ProPlanViewState extends State<ProPlanView> {
             ),
           ),
 
-          // ── Top bar: close + restore ────────────────────────────────────
+          // ── Top bar: close + future restore placeholder ────────────────
           Positioned(
             top: MediaQuery.of(context).padding.top + 8,
             left: 12,
@@ -119,9 +118,11 @@ class _ProPlanViewState extends State<ProPlanView> {
                   onTap: () => showDialog<void>(
                     context: context,
                     builder: (ctx) => AlertDialog(
-                      title: const Text('Purchases unavailable'),
+                      title: const Text('Premium features coming soon'),
                       content: const Text(
-                        'Premium purchases and restoration are not available yet.',
+                        'Premium purchases and restore functionality will be '
+                        'available in a future version. No payment is taken '
+                        'from this screen.',
                       ),
                       actions: [
                         TextButton(
@@ -172,7 +173,7 @@ class _ProPlanViewState extends State<ProPlanView> {
                 child: FilledButton(
                   onPressed: null,
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFF0062FF),
+                    backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(28),
                     ),
@@ -245,7 +246,7 @@ class _ProPlanViewState extends State<ProPlanView> {
             child: Container(
               height: 48,
               decoration: BoxDecoration(
-                color: const Color(0xFF0062FF),
+                  color: AppColors.primary,
                 borderRadius: BorderRadius.circular(24),
               ),
               child: Row(
@@ -304,7 +305,7 @@ class _ProPlanViewState extends State<ProPlanView> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Unlock Your Personalized\nPlan!',
+            'Premium plan\ncoming soon',
             style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w900,
@@ -312,19 +313,27 @@ class _ProPlanViewState extends State<ProPlanView> {
               color: Color(0xFF111827),
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 12),
+          const Text(
+            'Premium access is being prepared for a future release. '
+            'The options below are previews only and cannot be purchased.',
+            style: TextStyle(
+              fontSize: 14,
+              height: 1.45,
+              color: Color(0xFF6B7280),
+            ),
+          ),
+          const SizedBox(height: 20),
 
-          // Monthly option
-          _planTile(index: 0, title: 'Monthly', price: 'Rs 1,400.00/month'),
+          // Planned options are intentionally non-interactive until billing is
+          // implemented and verified through Google Play.
+          _planTile(title: 'Monthly access', price: 'Coming soon'),
           const SizedBox(height: 12),
 
-          // Newcomer discount
+          // No price or discount is advertised before billing is implemented.
           _planTile(
-            index: 1,
-            title: 'Newcomer Discount',
-            price: 'Just Rs 5,600.00/year',
-            oldPrice: 'Rs16800.0/year',
-            badge: 'Save 67%',
+            title: 'Yearly access',
+            price: 'Coming soon',
           ),
         ],
       ),
@@ -332,19 +341,12 @@ class _ProPlanViewState extends State<ProPlanView> {
   }
 
   Widget _planTile({
-    required int index,
     required String title,
     required String price,
-    String? oldPrice,
-    String? badge,
   }) {
-    final selected = _selectedPlan == index;
     return AppAction(
-      selected: selected,
-      onTap: () {
-        HapticFeedback.selectionClick();
-        setState(() => _selectedPlan = index);
-      },
+      selected: false,
+      onTap: null,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.all(16),
@@ -352,35 +354,22 @@ class _ProPlanViewState extends State<ProPlanView> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: selected ? const Color(0xFF0062FF) : const Color(0xFFE5E7EB),
-            width: selected ? 2 : 1,
+            color: const Color(0xFFE5E7EB),
+            width: 1,
           ),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(
-              selected ? Icons.check_circle : Icons.radio_button_unchecked,
-              color: selected
-                  ? const Color(0xFF0062FF)
-                  : const Color(0xFFD1D5DB),
+              Icons.radio_button_unchecked,
+              color: const Color(0xFFD1D5DB),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (badge != null)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
-                      child: Text(
-                        badge,
-                        style: const TextStyle(
-                          color: Color(0xFF0062FF),
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
                   Text(
                     title,
                     style: const TextStyle(
@@ -399,15 +388,6 @@ class _ProPlanViewState extends State<ProPlanView> {
                           color: Color(0xFF6B7280),
                         ),
                       ),
-                      if (oldPrice != null)
-                        Text(
-                          oldPrice,
-                          style: const TextStyle(
-                            fontSize: 13,
-                            color: Color(0xFF9CA3AF),
-                            decoration: TextDecoration.lineThrough,
-                          ),
-                        ),
                     ],
                   ),
                 ],
@@ -427,10 +407,13 @@ class _ProPlanViewState extends State<ProPlanView> {
     padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
     child: SwitchListTile.adaptive(
       contentPadding: EdgeInsets.zero,
-      title: const Text('Enable 7 days free trial'),
+      title: const Text('Free trial coming soon'),
+      subtitle: const Text(
+        'Trials will be enabled after Google Play billing is implemented.',
+      ),
       value: _freeTrialEnabled,
-      activeTrackColor: const Color(0xFF0062FF),
-      onChanged: (value) => setState(() => _freeTrialEnabled = value),
+      activeTrackColor: AppColors.primary,
+      onChanged: null,
     ),
   );
 
@@ -696,9 +679,9 @@ class _ProPlanViewState extends State<ProPlanView> {
       child: Column(
         children: [
           const Text(
-            'The subscription will auto-renew unless you cancel it '
-            'at least 24 hours before your trial or current period '
-            'ends. You can cancel anytime during the trial.',
+            'Premium purchases, trials, and restore functionality are not '
+            'available in this version. Terms and the final Privacy Policy '
+            'will be shown before premium features launch.',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 12,

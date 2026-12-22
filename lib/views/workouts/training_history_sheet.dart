@@ -9,6 +9,7 @@ Future<void> showPersistedTrainingHistory(BuildContext context) =>
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      backgroundColor: Colors.white,
       builder: (_) => const PersistedTrainingHistorySheet(),
     );
 
@@ -93,6 +94,7 @@ Future<void> showTrainingHistory(
 }) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
+  backgroundColor: Colors.white,
   builder: (_) =>
       TrainingHistorySheet(date: date, firstDay: firstDay, now: now),
 );
@@ -136,7 +138,13 @@ class _TrainingHistorySheetState extends State<TrainingHistorySheet> {
         ),
         child: Column(
           children: [
-            FittedBox(fit: BoxFit.scaleDown, child: Text('${date.day}')),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                '${date.day}',
+                style: const TextStyle(color: AppColors.textPrimary),
+              ),
+            ),
             const SizedBox(height: 4),
             Icon(
               days.contains(date) ? Icons.check_circle : Icons.circle_outlined,
@@ -194,7 +202,11 @@ class _TrainingHistorySheetState extends State<TrainingHistorySheet> {
                       Expanded(
                         child: Text(
                           'History • ${selected.year}/${selected.month}/${selected.day}',
-                          style: Theme.of(context).textTheme.titleLarge,
+                          style: const TextStyle(
+                            color: AppColors.textPrimary,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
                       IconButton(
@@ -217,6 +229,7 @@ class _TrainingHistorySheetState extends State<TrainingHistorySheet> {
                         child: Text(
                           '${month.year}/${month.month.toString().padLeft(2, '0')}',
                           textAlign: TextAlign.center,
+                          style: const TextStyle(color: AppColors.textPrimary),
                         ),
                       ),
                       IconButton(
@@ -247,6 +260,9 @@ class _TrainingHistorySheetState extends State<TrainingHistorySheet> {
                                 'Sat',
                                 'Sun',
                               ][day - 1],
+                              style: const TextStyle(
+                                color: AppColors.textPrimary,
+                              ),
                             ),
                           ),
                         ),
@@ -272,12 +288,18 @@ class _TrainingHistorySheetState extends State<TrainingHistorySheet> {
                   const SizedBox(height: 20),
                   Text(
                     '${entries.length} completed workout${entries.length == 1 ? '' : 's'}',
-                    style: const TextStyle(fontWeight: FontWeight.w700),
+                    style: const TextStyle(
+                      color: AppColors.textPrimary,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   if (entries.isEmpty)
                     const Padding(
                       padding: EdgeInsets.symmetric(vertical: 20),
-                      child: Text('No completed workouts on this day.'),
+                      child: Text(
+                        'No completed workouts on this day.',
+                        style: const TextStyle(color: AppColors.textSecondary),
+                      ),
                     ),
                   for (final entry in entries)
                     ListTile(
@@ -286,9 +308,13 @@ class _TrainingHistorySheetState extends State<TrainingHistorySheet> {
                         Icons.check_circle,
                         color: AppColors.primary,
                       ),
-                      title: Text(entry.title),
+                      title: Text(
+                        entry.title,
+                        style: const TextStyle(color: AppColors.textPrimary),
+                      ),
                       subtitle: Text(
                         '${entry.seconds ~/ 60} min ${entry.seconds % 60} sec • ${entry.finishedAt.hour.toString().padLeft(2, '0')}:${entry.finishedAt.minute.toString().padLeft(2, '0')}',
+                        style: const TextStyle(color: AppColors.textSecondary),
                       ),
                     ),
                 ],

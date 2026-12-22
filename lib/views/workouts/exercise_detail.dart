@@ -55,7 +55,14 @@ class _ExerciseDetailCardState extends State<ExerciseDetailCard> {
 
   Widget paragraph(String text) => Padding(
     padding: const EdgeInsets.only(bottom: 10),
-    child: Text(text, style: const TextStyle(height: 1.5, fontSize: 15)),
+    child: Text(
+      text,
+      style: const TextStyle(
+        color: AppColors.textPrimary,
+        height: 1.5,
+        fontSize: 15,
+      ),
+    ),
   );
 
   Widget muscles(ExerciseDefinition exercise) => Wrap(
@@ -74,7 +81,10 @@ class _ExerciseDetailCardState extends State<ExerciseDetailCard> {
             const SizedBox(height: 6),
             Text(
               focus.label,
-              style: const TextStyle(fontWeight: FontWeight.w600),
+              style: const TextStyle(
+                color: AppColors.textPrimary,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ],
         ),
@@ -99,6 +109,7 @@ class _ExerciseDetailCardState extends State<ExerciseDetailCard> {
                     child: Text(
                       exercise.name.toUpperCase(),
                       style: const TextStyle(
+                        color: AppColors.textPrimary,
                         fontSize: 19,
                         fontWeight: FontWeight.w800,
                       ),
@@ -166,8 +177,8 @@ class _ExerciseDetailCardState extends State<ExerciseDetailCard> {
                                   labelStyle: TextStyle(
                                     fontSize: 12,
                                     color: view == index
-                                        ? Colors.white
-                                        : AppColors.textSecondary,
+                                        ? AppColors.onPrimary
+                                        : AppColors.textPrimary,
                                   ),
                                   selected: view == index,
                                   showCheckmark: false,
@@ -197,6 +208,7 @@ class _ExerciseDetailCardState extends State<ExerciseDetailCard> {
                                   ? '${exercise.target} seconds'
                                   : '×${exercise.target}',
                               style: const TextStyle(
+                                color: AppColors.textPrimary,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -215,10 +227,31 @@ class _ExerciseDetailCardState extends State<ExerciseDetailCard> {
                         spacing: 8,
                         runSpacing: 4,
                         children: [
-                          Chip(label: Text(exercise.difficulty.label)),
-                          Chip(label: Text(exercise.type.label)),
+                          Chip(
+                            label: Text(
+                              exercise.difficulty.label,
+                              style: const TextStyle(
+                                color: AppColors.textPrimary,
+                              ),
+                            ),
+                          ),
+                          Chip(
+                            label: Text(
+                              exercise.type.label,
+                              style: const TextStyle(
+                                color: AppColors.textPrimary,
+                              ),
+                            ),
+                          ),
                           for (final item in exercise.equipment)
-                            Chip(label: Text(item.label)),
+                            Chip(
+                              label: Text(
+                                item.label,
+                                style: const TextStyle(
+                                  color: AppColors.textPrimary,
+                                ),
+                              ),
+                            ),
                         ],
                       ),
                       heading('COMMON MISTAKES'),
@@ -239,7 +272,7 @@ class _ExerciseDetailCardState extends State<ExerciseDetailCard> {
                     child: FilledButton(
                       style: FilledButton.styleFrom(
                         backgroundColor: widget.accent,
-                        foregroundColor: Colors.white,
+                        foregroundColor: AppColors.onPrimary,
                       ),
                       onPressed: widget.onClose ?? () => Navigator.pop(context),
                       child: const Text('Done'),

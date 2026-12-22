@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/settings/general_settings.dart';
 import '../../core/routes/app_routes.dart';
+import '../../core/theme/app_colors.dart';
 
 class GeneralSettingsView extends StatefulWidget {
   const GeneralSettingsView({super.key});
@@ -42,7 +43,7 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
     final save = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       showDragHandle: true,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, update) => SafeArea(
@@ -107,11 +108,49 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
     await _perform(() => settings.setUnits(weight: weight, height: height));
   }
 
+  Future<void> _theme() async {
+    final selected = await showModalBottomSheet<ThemeMode>(
+      context: context,
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Padding(
+              padding: EdgeInsets.fromLTRB(24, 8, 24, 12),
+              child: Text(
+                'Appearance',
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+              ),
+            ),
+            for (final option in const [
+              (ThemeMode.light, 'Light', Icons.light_mode_outlined),
+              (ThemeMode.dark, 'Dark', Icons.dark_mode_outlined),
+              (ThemeMode.system, 'Use device setting', Icons.settings_outlined),
+            ])
+              RadioListTile<ThemeMode>(
+                value: option.$1,
+                groupValue: settings.themeMode,
+                title: Text(option.$2),
+                secondary: Icon(option.$3),
+                onChanged: (value) => Navigator.of(ctx).pop(value),
+              ),
+            const SizedBox(height: 12),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || selected == null) return;
+    await _perform(() => settings.setThemeMode(selected));
+  }
+
   void _privacy() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: Theme.of(context).colorScheme.surface,
           appBar: AppBar(title: const Text('Privacy Policy')),
           body: const SingleChildScrollView(
             padding: EdgeInsets.all(24),
@@ -119,12 +158,19 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Privacy policy not published',
+                  'Fitness Pro Privacy Policy',
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
                 ),
                 SizedBox(height: 16),
                 Text(
-                  'An official privacy policy has not been provided for this app yet. It will be available here when published.',
+                  'Last updated: December 2026\n\n'
+                  'Fitness Pro provides guided fitness workouts, progress tracking, reminders, and related features. We collect information you enter, such as height, weight, gender preference, goals, measurements, workout history, custom workouts, and reminder settings.\n\n'
+                  'The app may also process device and app information, usage and diagnostics, advertising information, and selected workout or measurement records when cloud synchronization is enabled. Fitness Pro may use Google Firebase Analytics, Sentry, Microsoft Clarity, Google AdMob, and Supabase.\n\n'
+                  'Information is used to provide workouts, save progress, synchronize supported data, deliver reminders, improve reliability, understand feature usage, show and measure ads, and respond to support requests. Some information is stored locally on your device.\n\n'
+                  'Local data remains on your device until you remove it, clear app storage, or uninstall the app. For cloud-data deletion requests or privacy questions, contact Forgenutritions@gmail.com.\n\n'
+                  'Fitness Pro is not directed to children under 13. It is a workout and tracking tool, not medical advice.\n\n'
+                  'The full policy is available at:\n'
+                  'https://sites.google.com/view/fitnesspro-privacy-policy/privacy-policy',
                 ),
               ],
             ),
@@ -139,17 +185,20 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
     return ListenableBuilder(
       listenable: settings,
       builder: (context, _) => Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: AppBar(
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.white,
+          backgroundColor: Theme.of(context).colorScheme.surface,
+          surfaceTintColor: Colors.transparent,
           title: const Text(
             'General Settings',
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
           ),
-          bottom: const PreferredSize(
+          bottom: PreferredSize(
             preferredSize: Size.fromHeight(1),
-            child: Divider(height: 1, color: Color(0xFFF3F4F6)),
+            child: Divider(
+              height: 1,
+              color: Theme.of(context).colorScheme.outlineVariant,
+            ),
           ),
         ),
         body: ListView(
@@ -161,14 +210,15 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
               _reminder,
             ),
             _row(Icons.straighten_outlined, 'Metric & Imperial Units', _units),
+            _row(Icons.palette_outlined, 'Theme', _theme),
             SwitchListTile(
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 8,
                 vertical: 14,
               ),
-              secondary: const Icon(
+              secondary: Icon(
                 Icons.stay_current_portrait,
-                color: Color(0xFF9A9D99),
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
                 size: 28,
               ),
               title: const Text(
@@ -176,12 +226,15 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
                 style: TextStyle(fontSize: 17),
               ),
               value: settings.keepScreenOn,
-              activeTrackColor: const Color(0xFF0066FF),
+              activeTrackColor: AppColors.primary,
               onChanged: _busy
                   ? null
                   : (value) => _perform(() => settings.setKeepScreenOn(value)),
             ),
-            const Divider(height: 1, color: Color(0xFFFAFAFA)),
+            Divider(
+              height: 1,
+              color: Theme.of(context).colorScheme.outlineVariant,
+            ),
             _row(Icons.visibility_outlined, 'Privacy Policy', _privacy),
           ],
         ),
@@ -193,11 +246,18 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
     children: [
       ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
-        leading: Icon(icon, color: const Color(0xFF9A9D99), size: 28),
+        leading: Icon(
+          icon,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+          size: 28,
+        ),
         title: Text(title, style: const TextStyle(fontSize: 17)),
         onTap: _busy ? null : onTap,
       ),
-      const Divider(height: 1, color: Color(0xFFFAFAFA)),
+      Divider(
+        height: 1,
+        color: Theme.of(context).colorScheme.outlineVariant,
+      ),
     ],
   );
 }

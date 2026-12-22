@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/routes/app_routes.dart';
-import '../../../core/analytics/app_analytics.dart';
-import '../../../core/analytics/crash_analytics.dart';
-import '../../../core/supabase/supabase_service.dart';
 import '../../../core/supabase/cloud_sync.dart';
 import '../../../viewmodels/home_viewmodel.dart';
 import '../../../widgets/rate_collection_dialog.dart';
@@ -78,9 +74,10 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<HomeViewModel>();
+    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF3F4F6),
+      backgroundColor: colors.surface,
       appBar: AppBar(
         title: const Text(
           'SETTINGS',
@@ -88,10 +85,10 @@ class _SettingsPageState extends State<SettingsPage> {
             fontSize: 22,
             fontWeight: FontWeight.w900,
             letterSpacing: 0.3,
-            color: Color(0xFF111827),
           ),
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: colors.surface,
+        foregroundColor: colors.onSurface,
         elevation: 0,
         centerTitle: false,
       ),
@@ -103,7 +100,7 @@ class _SettingsPageState extends State<SettingsPage> {
           Container(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: colors.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(22),
               boxShadow: [
                 BoxShadow(
@@ -133,12 +130,12 @@ class _SettingsPageState extends State<SettingsPage> {
                             children: [
                               Icon(_syncStatusIcon(status), color: color, size: 22),
                               const SizedBox(width: 8),
-                              const Text(
+                              Text(
                                 'Backup & Restore',
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFF111827),
+                                  color: colors.onSurface,
                                 ),
                               ),
                               const Spacer(),
@@ -160,9 +157,9 @@ class _SettingsPageState extends State<SettingsPage> {
                           const SizedBox(height: 2),
                           Text(
                             CloudSync.accountLabel,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF6B7280),
+                              color: colors.onSurfaceVariant,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -240,7 +237,7 @@ class _SettingsPageState extends State<SettingsPage> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: colors.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(22),
               boxShadow: [
                 BoxShadow(
@@ -356,87 +353,6 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
 
           const SizedBox(height: 24),
-
-          if (kDebugMode) ...[
-            ElevatedButton(
-              onPressed: () async {
-                await CrashAnalytics.captureException(
-                  StateError('Sentry test exception'),
-                  StackTrace.current,
-                  context: 'settings_test_button',
-                );
-                if (!context.mounted) return;
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      CrashAnalytics.isConfigured
-                          ? 'Test exception sent to Sentry.'
-                          : 'Sentry is disabled for this build.',
-                    ),
-                  ),
-                );
-              },
-              child: const Text('Send Sentry Test Exception'),
-            ),
-            const SizedBox(height: 8),
-            ElevatedButton(
-              onPressed: () async {
-                await AppAnalytics.logTestEvent();
-                if (!context.mounted) return;
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      AppAnalytics.isAvailable
-                          ? 'Analytics test event sent.'
-                          : 'Analytics is unavailable on this platform.',
-                    ),
-                  ),
-                );
-              },
-              child: const Text('Verify Firebase Analytics'),
-            ),
-            const SizedBox(height: 8),
-            ElevatedButton(
-              onPressed: () async {
-                try {
-                  final rows = await SupabaseService.testConnection();
-                  if (!context.mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        'Supabase connected. Rows returned: ${rows.length}',
-                      ),
-                    ),
-                  );
-                } catch (error) {
-                  if (!context.mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Supabase error: $error')),
-                  );
-                }
-              },
-              child: const Text('Verify Supabase Connection'),
-            ),
-            ElevatedButton(
-              onPressed: () async {
-                String message;
-                try {
-                  final userId = await SupabaseService.requireUserId();
-                  message = 'Supabase user ID: $userId';
-                } catch (_) {
-                  message =
-                      'Sign-in failed. Check Supabase configuration and '
-                      'Anonymous Sign-Ins, then retry.';
-                }
-                if (!context.mounted) return;
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(SnackBar(content: Text(message)));
-              },
-              child: const Text('Verify Supabase Sign-In'),
-            ),
-            const SizedBox(height: 24),
-          ],
         ],
       ),
     );
@@ -460,6 +376,7 @@ class _SettingsPageState extends State<SettingsPage> {
     Widget? trailing,
     VoidCallback? onTap,
   }) {
+    final colors = Theme.of(context).colorScheme;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
@@ -484,20 +401,20 @@ class _SettingsPageState extends State<SettingsPage> {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF111827),
+                      color: colors.onSurface,
                     ),
                   ),
                   if (subtitle != null) ...[
                     const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xFF6B7280),
+                        color: colors.onSurfaceVariant,
                       ),
                     ),
                   ],

@@ -96,7 +96,7 @@ class _TrainingWorkoutPageState extends State<TrainingWorkoutPage> {
       ColoredBox(
         color: const Color(0xFFE0F2FE),
         child: Container(
-          padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 8),
           decoration: const BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
@@ -106,16 +106,21 @@ class _TrainingWorkoutPageState extends State<TrainingWorkoutPage> {
             children: [
               Text(
                 isChallenge ? 'DAY 1' : widget.workout.title,
-                style: TextStyle(fontSize: 34, fontWeight: FontWeight.w900),
+                style: const TextStyle(
+                  color: AppColors.textPrimary,
+                  fontSize: 34,
+                  fontWeight: FontWeight.w900,
+                ),
               ),
               Text(
                 isChallenge ? widget.workout.title : widget.workout.summary,
                 style: const TextStyle(
+                  color: AppColors.textSecondary,
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
               Wrap(
                 spacing: 22,
                 runSpacing: 8,
@@ -123,7 +128,7 @@ class _TrainingWorkoutPageState extends State<TrainingWorkoutPage> {
                   Text(
                     '~${widget.workout.estimatedMinutes} mins',
                     style: const TextStyle(
-                      color: Colors.grey,
+                      color: AppColors.textSecondary,
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
                     ),
@@ -131,18 +136,18 @@ class _TrainingWorkoutPageState extends State<TrainingWorkoutPage> {
                   Text(
                     '${widget.workout.exercises.length} Exercises',
                     style: const TextStyle(
-                      color: Colors.grey,
+                      color: AppColors.textSecondary,
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 16),
               DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF10CFE3), Color(0xFF004BFF)],
+                    colors: [AppColors.primary, AppColors.primaryStrong],
                   ),
                   borderRadius: BorderRadius.circular(40),
                 ),
@@ -152,23 +157,28 @@ class _TrainingWorkoutPageState extends State<TrainingWorkoutPage> {
                     style: FilledButton.styleFrom(
                       backgroundColor: Colors.transparent,
                       shadowColor: Colors.transparent,
-                      minimumSize: const Size(0, 60),
+                      minimumSize: const Size(0, 56),
                     ),
                     onPressed: _start,
                     child: Text(
                       isChallenge ? 'Start' : 'Start workout',
                       style: TextStyle(
                         fontSize: 23,
+                        color: AppColors.onPrimary,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
                   ),
                 ),
               ),
-              const SizedBox(height: 30),
+              const SizedBox(height: 16),
               const Text(
                 'Exercises',
-                style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800),
+                style: TextStyle(
+                  color: AppColors.textPrimary,
+                  fontSize: 23,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
             ],
           ),
@@ -318,6 +328,7 @@ class _TrainingWorkoutPageState extends State<TrainingWorkoutPage> {
                       exercise.timed
                           ? '${widget.workout.targetAt(entryIndex)} seconds'
                           : '${widget.workout.targetAt(entryIndex)} reps',
+                      style: const TextStyle(color: AppColors.textSecondary),
                     ),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -765,16 +776,32 @@ class _TrainingSessionPageState extends State<TrainingSessionPage>
     final leave = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
+        titleTextStyle: const TextStyle(
+          color: AppColors.textPrimary,
+          fontSize: 24,
+          fontWeight: FontWeight.w500,
+        ),
+        contentTextStyle: const TextStyle(
+          color: AppColors.textPrimary,
+          fontSize: 16,
+          height: 1.4,
+        ),
         title: const Text('Leave workout?'),
         content: const Text('This session will not count as completed.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Stay'),
+            child: const Text(
+              'Stay',
+              style: TextStyle(color: AppColors.textSecondary),
+            ),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Leave'),
+            child: const Text(
+              'Leave',
+              style: TextStyle(color: AppColors.primaryStrong),
+            ),
           ),
         ],
       ),

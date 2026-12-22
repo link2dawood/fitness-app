@@ -287,6 +287,7 @@ class _ChallengePlanEditorState extends State<ChallengePlanEditor> {
         padding: const EdgeInsets.all(12),
         itemCount: draft.length,
         onReorderItem: (oldIndex, newIndex) => setState(() {
+          if (oldIndex < newIndex) newIndex -= 1;
           draft.insert(newIndex, draft.removeAt(oldIndex));
         }),
         itemBuilder: (context, index) {

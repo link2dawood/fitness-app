@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../../viewmodels/home_viewmodel.dart';
 import '../../../data/repositories/training_history_repository.dart';
 import '../../../data/models/training_calendar.dart';
@@ -180,9 +181,11 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                       ),
                     ),
                     padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
+                    child: DefaultTextStyle.merge(
+                      style: const TextStyle(color: AppColors.textPrimary),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
                         // Drag handle
                         Container(
                           width: 40,
@@ -387,7 +390,7 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                                     vertical: 12,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFF0066FF),
+                                    color: AppColors.primary,
                                     borderRadius: BorderRadius.circular(30),
                                   ),
                                   child: const Center(
@@ -405,7 +408,8 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                             ),
                           ],
                         ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -455,10 +459,12 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                       ),
                     ),
                     padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
+                    child: DefaultTextStyle.merge(
+                      style: const TextStyle(color: AppColors.textPrimary),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
                         // Title "Height"
                         const Align(
                           alignment: Alignment.centerLeft,
@@ -506,7 +512,7 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                                   style: const TextStyle(
                                     fontSize: 52,
                                     fontWeight: FontWeight.w900,
-                                    color: Color(0xFF0066FF),
+                                    color: AppColors.primary,
                                     height: 1,
                                   ),
                                 ),
@@ -523,7 +529,7 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                                   style: const TextStyle(
                                     fontSize: 52,
                                     fontWeight: FontWeight.w900,
-                                    color: Color(0xFF0066FF),
+                                    color: AppColors.primary,
                                     height: 1,
                                   ),
                                 ),
@@ -547,7 +553,7 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                                   style: const TextStyle(
                                     fontSize: 52,
                                     fontWeight: FontWeight.w900,
-                                    color: Color(0xFF0066FF),
+                                    color: AppColors.primary,
                                     height: 1,
                                   ),
                                 ),
@@ -680,7 +686,7 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                                     vertical: 12,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFF0066FF),
+                                    color: AppColors.primary,
                                     borderRadius: BorderRadius.circular(30),
                                   ),
                                   child: const Center(
@@ -698,7 +704,8 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                             ),
                           ],
                         ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -716,8 +723,8 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
     child: TextButton(
       style: TextButton.styleFrom(
         minimumSize: const Size(48, 48),
-        backgroundColor: active ? const Color(0xFF0066FF) : Colors.transparent,
-        foregroundColor: active ? Colors.white : const Color(0xFF374151),
+        backgroundColor: active ? AppColors.primary : Colors.transparent,
+        foregroundColor: active ? AppColors.onPrimary : AppColors.textSecondary,
       ),
       onPressed: onTap,
       child: Text(label),
@@ -748,13 +755,15 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
         : null;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF2F2F7),
+      backgroundColor: AppColors.background,
       body: SafeArea(
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+        child: DefaultTextStyle.merge(
+          style: const TextStyle(color: AppColors.textPrimary),
+          child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
               // ── AppBar ──────────────────────────────────────────────
               const Padding(
                 padding: EdgeInsets.fromLTRB(20, 16, 20, 12),
@@ -816,7 +825,8 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                   : _buildBmiCard(bmi, heightFt, heightIn, heightCm),
 
               const SizedBox(height: 24),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -916,7 +926,7 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
           label,
           style: const TextStyle(
             fontSize: 13,
-            color: Color(0xFF9CA3AF),
+            color: AppColors.textSecondary,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -970,7 +980,7 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                         d,
                         style: const TextStyle(
                           fontSize: 12,
-                          color: Color(0xFFAAAAAA),
+                          color: AppColors.textSecondary,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -1003,10 +1013,10 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
                                   color: didComplete
-                                      ? const Color(0xFFDCEBFF)
+                                      ? AppColors.primarySoft
                                       : null,
                                   border: Border.all(
-                                    color: const Color(0xFF0066FF),
+                                    color: AppColors.primary,
                                     width: 2,
                                   ),
                                 ),
@@ -1033,7 +1043,7 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                                     fontWeight: FontWeight.w500,
                                     color: date.isBefore(today)
                                         ? const Color(0xFF6B7280)
-                                        : const Color(0xFFBBBBBB),
+                                        : AppColors.textDisabled,
                                   ),
                                 ),
                               ),
@@ -1053,7 +1063,7 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
               'Day Streak',
               style: TextStyle(
                 fontSize: 13,
-                color: Color(0xFF9CA3AF),
+                color: AppColors.textSecondary,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -1087,13 +1097,24 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
   }) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 16),
     child: Card(
+      color: Colors.white,
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
           children: [
-            Text(message),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: AppColors.textSecondary),
+            ),
             if (onEdit != null)
-              TextButton(onPressed: onEdit, child: Text(actionLabel)),
+              TextButton(
+                onPressed: onEdit,
+                child: Text(
+                  actionLabel,
+                  style: const TextStyle(color: AppColors.primaryStrong),
+                ),
+              ),
           ],
         ),
       ),
@@ -1158,7 +1179,7 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                       'Current',
                       style: TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF9CA3AF),
+                        color: AppColors.textSecondary,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -1184,7 +1205,7 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                           'Heaviest ',
                           style: TextStyle(
                             fontSize: 13,
-                            color: Color(0xFF9CA3AF),
+                            color: AppColors.textSecondary,
                           ),
                         ),
                         Text(
@@ -1207,7 +1228,7 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                           'Lightest   ',
                           style: TextStyle(
                             fontSize: 13,
-                            color: Color(0xFF9CA3AF),
+                            color: AppColors.textSecondary,
                           ),
                         ),
                         Text(
@@ -1233,7 +1254,7 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                 _monthName(_today.month),
                 style: const TextStyle(
                   fontSize: 12,
-                  color: Color(0xFF9CA3AF),
+                  color: AppColors.textSecondary,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -1375,7 +1396,7 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                       'Height',
                       style: TextStyle(
                         fontSize: 15,
-                        color: Color(0xFF9CA3AF),
+                        color: AppColors.textSecondary,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -1397,7 +1418,7 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                   const Icon(
                     Icons.edit_outlined,
                     size: 16,
-                    color: Color(0xFF9CA3AF),
+                    color: AppColors.textSecondary,
                   ),
                 ],
               ),
@@ -1441,7 +1462,7 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF0066FF),
+                  color: AppColors.primaryStrong,
                 ),
               ),
             ),
@@ -1455,7 +1476,7 @@ class _ReportPageState extends State<ReportPage> with WidgetsBindingObserver {
     key: ValueKey('report-action-$label'),
     style: FilledButton.styleFrom(
       minimumSize: const Size(48, 48),
-      backgroundColor: const Color(0xFF0066FF),
+      backgroundColor: AppColors.primary,
     ),
     onPressed: onTap,
     child: Text(label),
@@ -1552,7 +1573,7 @@ class _WeightChartPainter extends CustomPainter {
 
     const textStyle = TextStyle(
       fontSize: 10,
-      color: Color(0xFFBBBBBB),
+      color: AppColors.textDisabled,
       fontWeight: FontWeight.w500,
     );
 
@@ -1646,7 +1667,7 @@ class _WeightChartPainter extends CustomPainter {
 
       if (points.length > 1) {
         final linePaint = Paint()
-          ..color = const Color(0xFF0066FF).withValues(alpha: 0.6)
+          ..color = AppColors.primary.withValues(alpha: 0.6)
           ..strokeWidth = 1.8
           ..style = PaintingStyle.stroke;
 
@@ -1658,7 +1679,7 @@ class _WeightChartPainter extends CustomPainter {
       }
 
       final dotPaint = Paint()
-        ..color = const Color(0xFF0066FF)
+        ..color = AppColors.primary
         ..style = PaintingStyle.fill;
       for (final p in points) {
         canvas.drawCircle(p, 4, dotPaint);
@@ -1706,7 +1727,7 @@ class _MedalIconPainter extends CustomPainter {
       Offset(cx, cy + 5),
       12,
       Paint()
-        ..color = const Color(0xFF0066FF).withValues(alpha: 0.5)
+        ..color = AppColors.primary.withValues(alpha: 0.5)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.5,
     );
@@ -1742,9 +1763,9 @@ class _FlameIconPainter extends CustomPainter {
     final b = size.height * 0.95;
 
     final fill = Paint()
-      ..color = const Color(0xFF0066FF).withValues(alpha: 0.2);
+      ..color = AppColors.primary.withValues(alpha: 0.2);
     final stroke = Paint()
-      ..color = const Color(0xFF0066FF).withValues(alpha: 0.6)
+      ..color = AppColors.primary.withValues(alpha: 0.6)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2;
 

@@ -3,10 +3,11 @@
 import 'package:flutter/material.dart';
 
 class DesignColors {
-  static const primary = Color(0xFF44FF00);
-  static const primaryStrong = Color(0xFFB71C1C);
-  static const primarySoft = Color(0xFFFDECEC);
-  static const secondary = Color(0xFFFF0000);
+  // Soft fitness green used across actions, selections, and progress states.
+  static const primary = Color(0xFF7AC143);
+  static const primaryStrong = Color(0xFF4F8F2D);
+  static const primarySoft = Color(0xFFEAF5E3);
+  static const secondary = Color(0xFF4F8F2D);
   static const accent = Color(0xFFFFB300);
   static const success = Color(0xFF2E7D32);
   static const warning = Color(0xFFED6C02);
@@ -18,7 +19,9 @@ class DesignColors {
   static const textSecondary = Color(0xFF707070);
   static const textDisabled = Color(0xFFA6A6A6);
   static const border = Color(0xFFE5E5E5);
-  static const onPrimary = Color(0xFFFFFFFF);
+  // The lime accent is bright; dark text keeps buttons and selected states
+  // readable instead of placing white text on a low-contrast background.
+  static const onPrimary = Color(0xFF10210A);
   static const onDark = Color(0xFFFFFFFF);
 }
 

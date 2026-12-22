@@ -375,6 +375,7 @@ class _WorkoutEditorPageState extends State<WorkoutEditorPage> {
               itemCount: _entries.length,
               onReorderItem: (oldIndex, newIndex) {
                 if (_saving) return;
+                if (oldIndex < newIndex) newIndex -= 1;
                 setState(() {
                   final entry = _entries.removeAt(oldIndex);
                   _entries.insert(newIndex, entry);

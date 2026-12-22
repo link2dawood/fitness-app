@@ -15,7 +15,7 @@ class FitnessLevelStep extends StatelessWidget {
     final vm = context.watch<OnboardingViewModel>();
 
     return StepScaffold(
-      title: 'What is your fitness level?',
+      title: 'Fitness level?',
       subtitle: 'Be honest. A quick push-up test is a good guide.',
       child: ListView.separated(
         itemCount: FitnessLevel.values.length,

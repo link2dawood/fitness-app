@@ -29,31 +29,35 @@ class StepScaffold extends StatelessWidget {
                 ? CrossAxisAlignment.center
                 : CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 24),
+              const SizedBox(height: 12),
               Text(
                 title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
                 textAlign: centerTitle ? TextAlign.center : TextAlign.start,
                 style: const TextStyle(
-                  fontSize: 28,
-                  height: 1.25,
-                  fontWeight: FontWeight.w800,
+                  color: AppColors.textPrimary,
+                  fontSize: 32,
+                  height: 1.08,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: -0.4,
                 ),
               ),
               if (subtitle != null && subtitle!.isNotEmpty) ...[
-                const SizedBox(height: 8),
+                const SizedBox(height: 5),
                 Text(
                   subtitle!,
                   textAlign: centerTitle ? TextAlign.center : TextAlign.start,
                   style: const TextStyle(
-                    fontSize: 15,
-                    height: 1.4,
+                    fontSize: 14,
+                    height: 1.3,
                     color: AppColors.textSecondary,
                   ),
                 ),
               ],
-              const SizedBox(height: 28),
+              const SizedBox(height: 16),
               SizedBox(
-                height: math.max(380, constraints.maxHeight - 200),
+                height: math.max(340, constraints.maxHeight - 170),
                 child: child,
               ),
             ],

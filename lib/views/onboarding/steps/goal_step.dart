@@ -16,7 +16,7 @@ class GoalStep extends StatelessWidget {
     final vm = context.watch<OnboardingViewModel>();
 
     return StepScaffold(
-      title: 'What are your main goals?',
+      title: 'Your main goal?',
       subtitle: 'Pick what you want to achieve with your workouts.',
       child: ListView.separated(
         physics: const BouncingScrollPhysics(),
@@ -101,7 +101,7 @@ class _GoalCard extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: 115),
       decoration: BoxDecoration(
         color: selected
-            ? AppColors.primary.withValues(alpha: .10)
+            ? AppColors.primarySoft
             : AppColors.surface,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(

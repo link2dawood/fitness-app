@@ -5,6 +5,7 @@ import 'core/constants/app_strings.dart';
 import 'core/design/design_config.dart';
 import 'core/design/design_runtime.dart';
 import 'core/routes/app_routes.dart';
+import 'core/settings/general_settings.dart';
 import 'core/theme/app_theme.dart';
 
 class FitnessApp extends StatelessWidget {
@@ -12,15 +13,22 @@ class FitnessApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.watch<DesignRuntimeController>();
-    return MaterialApp(
-      title: DesignConfig.current.appName.isEmpty
-          ? AppStrings.appName
-          : DesignConfig.current.appName,
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(DesignConfig.current),
-      initialRoute: AppRoutes.splash,
-      onGenerateRoute: AppRoutes.onGenerateRoute,
+    return ListenableBuilder(
+      listenable: GeneralSettings.instance,
+      builder: (context, _) {
+        context.watch<DesignRuntimeController>();
+        return MaterialApp(
+          title: DesignConfig.current.appName.isEmpty
+              ? AppStrings.appName
+              : DesignConfig.current.appName,
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light(DesignConfig.current),
+          darkTheme: AppTheme.dark(DesignConfig.current),
+          themeMode: GeneralSettings.instance.themeMode,
+          initialRoute: AppRoutes.splash,
+          onGenerateRoute: AppRoutes.onGenerateRoute,
+        );
+      },
     );
   }
 }

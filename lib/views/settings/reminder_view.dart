@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/settings/reminder_repository.dart';
+import '../../core/theme/app_colors.dart';
 
 class ReminderView extends StatefulWidget {
   const ReminderView({super.key});
@@ -208,7 +209,7 @@ class _ReminderViewState extends State<ReminderView> {
       child: FloatingActionButton(
         tooltip: 'Add reminder',
         shape: const CircleBorder(),
-        backgroundColor: const Color(0xFF064BFF),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         onPressed: _loading || _saving || _error != null ? null : () => _edit(),
         child: const Icon(Icons.add, size: 34),
@@ -258,7 +259,7 @@ class _ReminderViewState extends State<ReminderView> {
                             ),
                             Switch(
                               value: reminder.enabled,
-                              activeTrackColor: const Color(0xFF064BFF),
+                              activeTrackColor: AppColors.primary,
                               onChanged: _saving
                                   ? null
                                   : (value) => _save([

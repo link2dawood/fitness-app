@@ -17,7 +17,7 @@ class GenderStep extends StatelessWidget {
     final selected = vm.profile.gender;
 
     return StepScaffold(
-      title: "What's your gender?",
+      title: 'Your gender?',
       subtitle: 'Tell us about yourself to set up your workout preferences.',
       child: LayoutBuilder(
         builder: (context, constraints) {

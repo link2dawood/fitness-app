@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -15,6 +16,7 @@ class GeneralSettings extends ChangeNotifier {
   bool heightImperial = false;
   bool keepScreenOn = false;
   AppLanguage language = AppLanguage.english;
+  ThemeMode themeMode = ThemeMode.light;
 
   Future<void> load() async {
     final prefs = await SettingsRecord.load('general_');
@@ -24,6 +26,11 @@ class GeneralSettings extends ChangeNotifier {
     final selectedLanguage = AppLanguage.fromCode(
       prefs.getString('general_language'),
     );
+    final selectedTheme = switch (prefs.getString('general_theme_mode')) {
+      'dark' => ThemeMode.dark,
+      'system' => ThemeMode.system,
+      _ => ThemeMode.light,
+    };
     try {
       await channel
           .invokeMethod<void>('keepScreenOn', screen)
@@ -40,6 +47,7 @@ class GeneralSettings extends ChangeNotifier {
     heightImperial = height;
     keepScreenOn = screen;
     language = selectedLanguage;
+    themeMode = selectedTheme;
     notifyListeners();
   }
 
@@ -51,6 +59,7 @@ class GeneralSettings extends ChangeNotifier {
       'general_height_imperial',
       'general_keep_screen_on',
       'general_language',
+      'general_theme_mode',
     ]) {
       if (!await prefs.remove(key)) {
         throw StateError('Could not reset app settings');
@@ -88,6 +97,20 @@ class GeneralSettings extends ChangeNotifier {
       rethrow;
     }
     keepScreenOn = enabled;
+    notifyListeners();
+  }
+
+  Future<void> setThemeMode(ThemeMode value) async {
+    final prefs = await SettingsRecord.load('general_');
+    final saved = switch (value) {
+      ThemeMode.dark => 'dark',
+      ThemeMode.system => 'system',
+      ThemeMode.light => 'light',
+    };
+    if (!await prefs.setString('general_theme_mode', saved)) {
+      throw StateError('Could not save theme preference');
+    }
+    themeMode = value;
     notifyListeners();
   }
 }

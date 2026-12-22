@@ -94,6 +94,123 @@ class AppTheme {
       ),
       dividerColor: border,
       cardColor: surface,
+      dialogTheme: DialogThemeData(
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
+        titleTextStyle: TextStyle(
+          color: textPrimary,
+          fontSize: 24,
+          fontWeight: FontWeight.w700,
+          fontFamily: fontFamily,
+        ),
+        contentTextStyle: TextStyle(
+          color: textPrimary,
+          fontSize: 16,
+          height: 1.4,
+          fontFamily: fontFamily,
+        ),
+      ),
+    );
+  }
+
+  static ThemeData dark([DesignConfig? runtime]) {
+    final design = runtime ?? DesignConfig.current;
+    final fontFamily = design.fontFamily;
+    final base = ThemeData(
+      brightness: Brightness.dark,
+      useMaterial3: true,
+      fontFamily: fontFamily,
+    );
+    final textPrimary = DesignDarkColors.textPrimary;
+    final textSecondary = DesignDarkColors.textSecondary;
+    final background = DesignDarkColors.background;
+    final surface = DesignDarkColors.surface;
+    final border = DesignDarkColors.border;
+
+    TextStyle withFont(TextStyle style) => style.copyWith(fontFamily: fontFamily);
+
+    return base.copyWith(
+      scaffoldBackgroundColor: background,
+      appBarTheme: AppBarTheme(
+        backgroundColor: background,
+        foregroundColor: textPrimary,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        systemOverlayStyle: const SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: Brightness.light,
+        ),
+      ),
+      colorScheme: ColorScheme.dark(
+        primary: DesignColors.primary,
+        onPrimary: DesignColors.onPrimary,
+        primaryContainer: DesignColors.primary.withValues(alpha: .22),
+        onPrimaryContainer: textPrimary,
+        secondary: DesignColors.secondary,
+        onSecondary: DesignColors.onPrimary,
+        secondaryContainer: DesignColors.primary.withValues(alpha: .22),
+        onSecondaryContainer: textPrimary,
+        surface: surface,
+        onSurface: textPrimary,
+      ),
+      textTheme: base.textTheme
+          .apply(bodyColor: textPrimary, displayColor: textPrimary)
+          .copyWith(
+            displayLarge: withFont(DesignTypography.displayLarge),
+            headlineLarge: withFont(DesignTypography.headlineLarge),
+            headlineMedium: withFont(DesignTypography.headlineMedium),
+            titleLarge: withFont(DesignTypography.titleLarge),
+            titleMedium: withFont(DesignTypography.titleMedium),
+            bodyLarge: withFont(DesignTypography.bodyLarge),
+            bodyMedium: withFont(DesignTypography.bodyMedium),
+            labelLarge: withFont(DesignTypography.labelLarge),
+            labelMedium: withFont(DesignTypography.labelMedium),
+          ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: DesignColors.primary,
+          textStyle: TextStyle(
+            fontWeight: FontWeight.w600,
+            fontFamily: fontFamily,
+          ),
+        ),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          tapTargetSize: MaterialTapTargetSize.padded,
+        ),
+      ),
+      dividerColor: border,
+      cardColor: surface,
+      chipTheme: base.chipTheme.copyWith(
+        backgroundColor: surface,
+        selectedColor: DesignColors.primary.withValues(alpha: .22),
+        secondarySelectedColor: DesignColors.primary.withValues(alpha: .22),
+        checkmarkColor: DesignColors.primary,
+        side: BorderSide(color: border),
+        labelStyle: TextStyle(color: textPrimary, fontFamily: fontFamily),
+        secondaryLabelStyle: TextStyle(
+          color: textPrimary,
+          fontFamily: fontFamily,
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
+        titleTextStyle: TextStyle(
+          color: textPrimary,
+          fontSize: 24,
+          fontWeight: FontWeight.w700,
+          fontFamily: fontFamily,
+        ),
+        contentTextStyle: TextStyle(
+          color: textPrimary,
+          fontSize: 16,
+          height: 1.4,
+          fontFamily: fontFamily,
+        ),
+      ),
     );
   }
 }

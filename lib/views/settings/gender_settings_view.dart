@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../data/models/user_profile.dart';
 import '../../data/repositories/onboarding_repository.dart';
+import '../../core/theme/app_colors.dart';
 
 class GenderSettingsView extends StatefulWidget {
   const GenderSettingsView({super.key});
@@ -85,7 +86,7 @@ class _GenderSettingsViewState extends State<GenderSettingsView> {
                         ? Icons.radio_button_checked
                         : Icons.radio_button_off,
                     color: selected == gender
-                        ? const Color(0xFF0066FF)
+                        ? AppColors.primary
                         : Colors.grey,
                   ),
                   onTap: () => update(() => selected = gender),
@@ -187,7 +188,7 @@ class _GenderSettingsViewState extends State<GenderSettingsView> {
                 Expanded(
                   child: FilledButton(
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF0066FF),
+                      backgroundColor: AppColors.primary,
                       minimumSize: const Size(0, 56),
                       textStyle: const TextStyle(
                         fontSize: 20,

@@ -39,8 +39,7 @@ class SelectableCard extends StatelessWidget {
         ? effectiveColor // solid accent when selected
         : effectiveColor.withValues(alpha: 0.12); // soft pastel when idle
     final iconFg = selected
-        ? Colors
-              .white // white icon on solid bg
+        ? AppColors.onPrimary // readable icon on the lime accent
         : effectiveColor; // colored icon on pastel bg
 
     return AppAction(
@@ -54,7 +53,7 @@ class SelectableCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: selected
-              ? AppColors.primary.withValues(alpha: 0.10)
+              ? AppColors.primarySoft
               : AppColors.surface,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
@@ -85,9 +84,10 @@ class SelectableCard extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   if (subtitle != null) ...[

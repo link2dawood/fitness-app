@@ -34,7 +34,10 @@ class _BannerAdViewState extends State<BannerAdView> {
             _isLoaded = true;
           });
         },
-        onAdFailedToLoad: (ad, _) {
+        onAdFailedToLoad: (ad, error) {
+          debugPrint(
+            'Fitness Pro banner failed: ${error.code} ${error.message}',
+          );
           ad.dispose();
         },
       ),

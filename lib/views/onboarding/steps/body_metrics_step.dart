@@ -44,8 +44,8 @@ class _BodyMetricsStepState extends State<BodyMetricsStep> {
     final lb = _kgToLb(p.weightKg);
 
     return StepScaffold(
-      title: 'Let us know you better',
-      subtitle: 'Let us know you better to help boost your\nworkout results',
+      title: 'About you',
+      subtitle: 'Add a few details to improve your workout plan.',
       child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.only(bottom: 40),

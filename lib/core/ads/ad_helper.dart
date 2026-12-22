@@ -11,7 +11,11 @@ class AdHelper {
   static String get bannerAdUnitId {
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
-        return 'ca-app-pub-2027412034915024/6836482331';
+        // Use Google's test unit while running debug builds. Production builds
+        // continue to use the AdMob unit created for Fitness Pro.
+        return kDebugMode
+            ? 'ca-app-pub-3940256099942544/6300978111'
+            : 'ca-app-pub-2027412034915024/2092018588';
       case TargetPlatform.iOS:
         return 'ca-app-pub-3940256099942544/2934735716';
       default:

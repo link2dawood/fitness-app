@@ -15,7 +15,7 @@ class MotivationStep extends StatelessWidget {
     final vm = context.watch<OnboardingViewModel>();
 
     return StepScaffold(
-      title: 'What motivates you most?',
+      title: 'Your motivation?',
       subtitle: 'Knowing your why helps us keep you on track.',
       child: ListView.separated(
         itemCount: Motivation.values.length,

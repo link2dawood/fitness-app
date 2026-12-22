@@ -15,7 +15,7 @@ class ActivityLevelStep extends StatelessWidget {
     final vm = context.watch<OnboardingViewModel>();
 
     return StepScaffold(
-      title: "What's your activity\nlevel?",
+      title: 'Activity level?',
       centerTitle: true,
       child: ListView.separated(
         physics: const BouncingScrollPhysics(),
