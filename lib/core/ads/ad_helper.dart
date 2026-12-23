@@ -15,7 +15,7 @@ class AdHelper {
         // continue to use the AdMob unit created for Fitness Pro.
         return kDebugMode
             ? 'ca-app-pub-3940256099942544/6300978111'
-            : 'ca-app-pub-2027412034915024/2092018588';
+            : 'ca-app-pub-5553975522423673/3255166250';
       case TargetPlatform.iOS:
         return 'ca-app-pub-3940256099942544/2934735716';
       default:

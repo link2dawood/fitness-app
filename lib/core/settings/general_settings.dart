@@ -31,17 +31,19 @@ class GeneralSettings extends ChangeNotifier {
       'system' => ThemeMode.system,
       _ => ThemeMode.light,
     };
-    try {
-      await channel
-          .invokeMethod<void>('keepScreenOn', screen)
-          .timeout(const Duration(seconds: 2));
-    } on MissingPluginException {
-      // Native screen control is currently available on Android.
-    } on PlatformException {
-      screen = false;
-    } on TimeoutException {
-      // A device-specific native channel must never block app startup.
-      screen = false;
+    if (!kIsWeb) {
+      try {
+        await channel
+            .invokeMethod<void>('keepScreenOn', screen)
+            .timeout(const Duration(seconds: 2));
+      } on MissingPluginException {
+        // Native screen control is currently available on Android.
+      } on PlatformException {
+        screen = false;
+      } on TimeoutException {
+        // A device-specific native channel must never block app startup.
+        screen = false;
+      }
     }
     weightImperial = weight;
     heightImperial = height;
@@ -88,7 +90,7 @@ class GeneralSettings extends ChangeNotifier {
   }
 
   Future<void> setKeepScreenOn(bool enabled) async {
-    await channel.invokeMethod<void>('keepScreenOn', enabled);
+    if (!kIsWeb) await channel.invokeMethod<void>('keepScreenOn', enabled);
     try {
       final prefs = await SettingsRecord.load('general_');
       await prefs.setBool('general_keep_screen_on', enabled);

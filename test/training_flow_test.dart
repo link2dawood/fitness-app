@@ -50,7 +50,7 @@ const sample = TrainingWorkout(
   restSeconds: [1, 0],
 );
 Widget app(Widget home) => MaterialApp(
-  theme: AppTheme.light,
+  theme: AppTheme.light(),
   builder: (context, child) => MediaQuery(
     data: MediaQuery.of(context).copyWith(disableAnimations: true),
     child: child!,

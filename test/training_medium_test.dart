@@ -30,7 +30,7 @@ class FailOnceRepository extends OnboardingRepository {
 }
 
 Widget app(Widget child) => MaterialApp(
-  theme: AppTheme.light,
+  theme: AppTheme.light(),
   builder: (context, widget) => MediaQuery(
     data: MediaQuery.of(context).copyWith(disableAnimations: true),
     child: widget!,
@@ -345,7 +345,7 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       await tester.pumpWidget(
         MaterialApp(
-          theme: AppTheme.light,
+          theme: AppTheme.light(),
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(
               context,
@@ -374,7 +374,7 @@ void main() {
       expect(headers, ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);
       await tester.pumpWidget(
         MaterialApp(
-          theme: AppTheme.light,
+          theme: AppTheme.light(),
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(
               context,

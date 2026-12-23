@@ -26,7 +26,7 @@ const advanced = UserProfile(
 );
 Widget app({HomeViewModel? model, double scale = 1}) {
   final app = MaterialApp(
-    theme: AppTheme.light,
+    theme: AppTheme.light(),
     builder: (context, child) => MediaQuery(
       data: MediaQuery.of(
         context,

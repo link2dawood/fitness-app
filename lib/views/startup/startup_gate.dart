@@ -53,7 +53,22 @@ class _StartupGateState extends State<StartupGate> {
   Widget build(BuildContext context) {
     if (!_loading && !_failed) return widget.child;
     final page = _loading
-        ? const Scaffold(body: Center(child: CircularProgressIndicator()))
+        ? const Scaffold(
+            backgroundColor: Colors.black,
+            body: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircularProgressIndicator(color: Color(0xFF7AC143)),
+                  SizedBox(height: 16),
+                  Text(
+                    'Loading Fitness Pro…',
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                ],
+              ),
+            ),
+          )
         : StorageRecoveryView(
             title: 'Could not load app settings',
             message:

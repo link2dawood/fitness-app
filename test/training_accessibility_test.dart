@@ -12,7 +12,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Widget app(Widget child) => MaterialApp(
-  theme: AppTheme.light,
+  theme: AppTheme.light(),
   builder: (context, widget) => MediaQuery(
     data: MediaQuery.of(context).copyWith(disableAnimations: true),
     child: widget!,

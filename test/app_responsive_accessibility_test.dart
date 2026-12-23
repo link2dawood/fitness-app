@@ -57,8 +57,8 @@ void main() {
     );
   });
   Widget app(Widget child, double scale) => MaterialApp(
-    theme: AppTheme.light.copyWith(
-      textTheme: AppTheme.light.textTheme.apply(fontFamily: 'AppLayout'),
+    theme: AppTheme.light().copyWith(
+      textTheme: AppTheme.light().textTheme.apply(fontFamily: 'AppLayout'),
     ),
     builder: (context, child) => MediaQuery(
       data: MediaQuery.of(

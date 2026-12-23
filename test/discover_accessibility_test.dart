@@ -13,8 +13,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 Widget app({double scale = 1, bool rtl = false}) => MaterialApp(
   debugShowCheckedModeBanner: false,
-  theme: AppTheme.light.copyWith(
-    textTheme: AppTheme.light.textTheme.apply(fontFamily: 'DiscoverAudit'),
+  theme: AppTheme.light().copyWith(
+    textTheme: AppTheme.light().textTheme.apply(fontFamily: 'DiscoverAudit'),
   ),
   builder: (context, child) => MediaQuery(
     data: MediaQuery.of(

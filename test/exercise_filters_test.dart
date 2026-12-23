@@ -88,7 +88,7 @@ void main() {
           key: boundary,
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.light,
+            theme: AppTheme.light(),
             home: Scaffold(
               body: Builder(
                 builder: (context) => TextButton(

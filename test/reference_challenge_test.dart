@@ -20,16 +20,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 Widget app(Widget child, {double scale = 1}) => MaterialApp(
   debugShowCheckedModeBanner: false,
   theme: const bool.fromEnvironment('EXPORT_CHALLENGE_PREVIEWS')
-      ? AppTheme.light.copyWith(
+      ? AppTheme.light().copyWith(
           textButtonTheme: TextButtonThemeData(
-            style: AppTheme.light.textButtonTheme.style!.copyWith(
+            style: AppTheme.light().textButtonTheme.style!.copyWith(
               textStyle: const WidgetStatePropertyAll(
                 TextStyle(fontFamily: 'Roboto', fontWeight: FontWeight.w600),
               ),
             ),
           ),
         )
-      : AppTheme.light,
+      : AppTheme.light(),
   builder: (context, widget) => MediaQuery(
     data: MediaQuery.of(
       context,

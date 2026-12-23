@@ -10,6 +10,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'app.dart';
 import 'core/analytics/app_analytics.dart';
+import 'core/design/design_runtime.dart';
 import 'core/supabase/supabase_service.dart';
 import 'core/supabase/cloud_sync.dart';
 import 'data/repositories/onboarding_repository.dart';
@@ -18,12 +19,15 @@ import 'views/startup/startup_gate.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  const sentryDsn = String.fromEnvironment('SENTRY_DSN');
+  if (sentryDsn.trim().isEmpty) {
+    _runApp();
+    return;
+  }
+
   await SentryFlutter.init(
     (options) {
-      const dsn = String.fromEnvironment('SENTRY_DSN');
-      if (dsn.isNotEmpty) {
-        options.dsn = dsn;
-      }
+      options.dsn = sentryDsn.trim();
       options.environment = const String.fromEnvironment(
         'SENTRY_ENVIRONMENT',
         defaultValue: 'development',
@@ -32,24 +36,33 @@ Future<void> main() async {
       options.debug = false;
       options.enableAutoSessionTracking = true;
     },
-    appRunner: () {
-      SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
-
-      runApp(
-        MultiProvider(
-          providers: [
-            Provider<OnboardingRepository>(
-              create: (_) => OnboardingRepository(),
-            ),
-          ],
-          child: const StartupGate(child: FitnessApp()),
-        ),
-      );
-
-      // Optional cloud services must never delay the first Flutter frame.
-      unawaited(SupabaseService.initialize());
-      unawaited(CloudSync.restoreStatus());
-      unawaited(AppAnalytics.initialize());
-    },
+    appRunner: _runApp,
   );
+}
+
+void _runApp() {
+  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
+  final designRuntime = DesignRuntimeController();
+
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider<DesignRuntimeController>.value(
+          value: designRuntime,
+        ),
+        Provider<OnboardingRepository>(
+          create: (_) => OnboardingRepository(),
+        ),
+      ],
+      child: const StartupGate(child: FitnessApp()),
+    ),
+  );
+
+  unawaited(designRuntime.refresh());
+  designRuntime.startPolling();
+
+  // Optional cloud services must never delay the first Flutter frame.
+  unawaited(SupabaseService.initialize());
+  unawaited(CloudSync.restoreStatus());
+  unawaited(AppAnalytics.initialize());
 }
