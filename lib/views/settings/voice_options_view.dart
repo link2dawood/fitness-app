@@ -143,6 +143,7 @@ class _VoiceOptionsViewState extends State<VoiceOptionsView>
     Widget? trailing,
     bool nested = false,
   }) => Padding(
+    // Theme-aware colors keep this page readable in both modes.
     padding: EdgeInsets.only(left: nested ? 50 : 0),
     child: Column(
       children: [
@@ -151,8 +152,18 @@ class _VoiceOptionsViewState extends State<VoiceOptionsView>
             horizontal: 12,
             vertical: 12,
           ),
-          leading: Icon(icon, color: const Color(0xFF999999), size: 28),
-          title: Text(title, style: const TextStyle(fontSize: 19)),
+          leading: Icon(
+            icon,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+            size: 28,
+          ),
+          title: Text(
+            title,
+            style: TextStyle(
+              fontSize: 19,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
+          ),
           subtitle: subtitle == null
               ? null
               : Text(
@@ -161,15 +172,16 @@ class _VoiceOptionsViewState extends State<VoiceOptionsView>
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 15,
-                    color: nested
-                        ? const Color(0xFF294154)
-                        : const Color(0xFF999999),
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
           trailing: trailing,
           onTap: _busy ? null : onTap,
         ),
-        const Divider(height: 1, color: Color(0xFFF0F1F4)),
+        Divider(
+          height: 1,
+          color: Theme.of(context).colorScheme.outlineVariant,
+        ),
       ],
     ),
   );
@@ -183,22 +195,27 @@ class _VoiceOptionsViewState extends State<VoiceOptionsView>
       color: selected ? AppColors.primary : const Color(0xFF999999),
       size: 30,
     );
+    final colors = Theme.of(context).colorScheme;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: colors.surface,
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        title: const Text(
+        backgroundColor: colors.surface,
+        surfaceTintColor: Colors.transparent,
+        foregroundColor: colors.onSurface,
+        title: Text(
           'Voice Options (TTS)',
-          style: TextStyle(fontWeight: FontWeight.w800),
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            color: colors.onSurface,
+          ),
         ),
-        bottom: const PreferredSize(
+        bottom: PreferredSize(
           preferredSize: Size.fromHeight(1),
-          child: Divider(height: 1, color: Color(0xFFF0F1F4)),
+          child: Divider(height: 1, color: Color(0xFFE5E5E5)),
         ),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(child: CircularProgressIndicator(color: colors.primary))
           : ListView(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               children: [

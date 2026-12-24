@@ -55,9 +55,11 @@ class _LanguageOptionsDialogState extends State<LanguageOptionsDialog> {
   }
 
   @override
-  Widget build(BuildContext context) => Dialog(
-    backgroundColor: Colors.white,
-    surfaceTintColor: Colors.white,
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Dialog(
+    backgroundColor: colors.surface,
+    surfaceTintColor: Colors.transparent,
     insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
     child: SizedBox(
@@ -90,7 +92,7 @@ class _LanguageOptionsDialogState extends State<LanguageOptionsDialog> {
                               : Icons.radio_button_off,
                           color: selected
                               ? AppColors.primary
-                              : const Color(0xFF757575),
+                              : colors.onSurfaceVariant,
                           size: 28,
                         ),
                         title: Text(
@@ -101,9 +103,9 @@ class _LanguageOptionsDialogState extends State<LanguageOptionsDialog> {
                           textAlign: language.rtl
                               ? TextAlign.right
                               : TextAlign.left,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 20,
-                            color: Colors.black,
+                            color: colors.onSurface,
                           ),
                         ),
                         onTap: _saving ? null : () => _select(language),
@@ -133,4 +135,5 @@ class _LanguageOptionsDialogState extends State<LanguageOptionsDialog> {
       ),
     ),
   );
+  }
 }

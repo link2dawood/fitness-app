@@ -74,7 +74,7 @@ class _ReminderViewState extends State<ReminderView> {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, update) => SafeArea(
           child: SingleChildScrollView(
@@ -193,13 +193,18 @@ class _ReminderViewState extends State<ReminderView> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: Colors.white,
+    backgroundColor: Theme.of(context).colorScheme.surface,
     appBar: AppBar(
-      backgroundColor: Colors.white,
-      surfaceTintColor: Colors.white,
-      title: const Text(
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      surfaceTintColor: Colors.transparent,
+      foregroundColor: Theme.of(context).colorScheme.onSurface,
+      title: Text(
         'Reminder',
-        style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+        style: TextStyle(
+          fontSize: 24,
+          fontWeight: FontWeight.w800,
+          color: Theme.of(context).colorScheme.onSurface,
+        ),
       ),
     ),
     floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
@@ -210,32 +215,89 @@ class _ReminderViewState extends State<ReminderView> {
         tooltip: 'Add reminder',
         shape: const CircleBorder(),
         backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
+        foregroundColor: AppColors.onPrimary,
         onPressed: _loading || _saving || _error != null ? null : () => _edit(),
         child: const Icon(Icons.add, size: 34),
       ),
     ),
     body: _loading
-        ? const Center(child: CircularProgressIndicator())
+        ? Center(
+            child: CircularProgressIndicator(
+              color: Theme.of(context).colorScheme.primary,
+            ),
+          )
         : _error != null
-        ? Center(child: Text(_error!))
+        ? Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                _error!,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
+              ),
+            ),
+          )
         : _reminders.isEmpty
-        ? const Center(
-            child: Text(
-              'Tap + to add a workout reminder.',
-              style: TextStyle(color: Colors.grey),
+        ? Center(
+            child: Padding(
+              padding: const EdgeInsets.all(28),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.notifications_none_rounded,
+                    size: 64,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'No reminders yet',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Create a daily reminder to stay consistent with your workouts.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 15,
+                      height: 1.4,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
             ),
           )
         : ListView(
-            padding: const EdgeInsets.fromLTRB(6, 8, 6, 110),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 110),
             children: [
+              Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: Text(
+                  'Your workout reminders',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
               for (final reminder in _reminders)
                 Card(
-                  color: Colors.white,
-                  elevation: 3,
+                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                  elevation: 0,
                   margin: const EdgeInsets.only(bottom: 16),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: BorderRadius.circular(22),
+                    side: BorderSide(
+                      color: Theme.of(context).colorScheme.outlineVariant,
+                    ),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(16, 16, 12, 14),
@@ -252,14 +314,20 @@ class _ReminderViewState extends State<ReminderView> {
                                   ),
                                   child: Text(
                                     _time(reminder.hour, reminder.minute),
-                                    style: const TextStyle(fontSize: 30),
+                                    style: TextStyle(
+                                      fontSize: 32,
+                                      fontWeight: FontWeight.w900,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSurface,
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
                             Switch(
                               value: reminder.enabled,
-                              activeTrackColor: AppColors.primary,
+                                      activeTrackColor: AppColors.primary,
                               onChanged: _saving
                                   ? null
                                   : (value) => _save([
@@ -280,18 +348,26 @@ class _ReminderViewState extends State<ReminderView> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    const Text(
+                                    Text(
                                       'Repeat',
-                                      style: TextStyle(fontSize: 22),
+                                      style: TextStyle(
+                                        fontSize: 17,
+                                        fontWeight: FontWeight.w800,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSurface,
+                                      ),
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
                                       reminder.days
                                           .map((day) => dayNames[day - 1])
                                           .join(', '),
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 16,
-                                        color: Colors.grey,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSurfaceVariant,
                                       ),
                                     ),
                                   ],

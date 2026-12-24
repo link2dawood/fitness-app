@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/settings/general_settings.dart';
 import '../../core/routes/app_routes.dart';
@@ -53,12 +54,19 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Metric & Imperial Units',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    color: Theme.of(ctx).colorScheme.onSurface,
+                  ),
                 ),
                 const SizedBox(height: 24),
-                const Text('Weight'),
+                Text(
+                  'Weight',
+                  style: TextStyle(color: Theme.of(ctx).colorScheme.onSurface),
+                ),
                 const SizedBox(height: 8),
                 SegmentedButton<bool>(
                   segments: const [
@@ -66,11 +74,19 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
                     ButtonSegment(value: true, label: Text('lbs')),
                   ],
                   selected: {weight},
+                  style: ButtonStyle(
+                    foregroundColor: WidgetStatePropertyAll(
+                      Theme.of(ctx).colorScheme.onSurface,
+                    ),
+                  ),
                   onSelectionChanged: (value) =>
                       update(() => weight = value.single),
                 ),
                 const SizedBox(height: 24),
-                const Text('Height'),
+                Text(
+                  'Height',
+                  style: TextStyle(color: Theme.of(ctx).colorScheme.onSurface),
+                ),
                 const SizedBox(height: 8),
                 SegmentedButton<bool>(
                   segments: const [
@@ -78,6 +94,11 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
                     ButtonSegment(value: true, label: Text('ft / in')),
                   ],
                   selected: {height},
+                  style: ButtonStyle(
+                    foregroundColor: WidgetStatePropertyAll(
+                      Theme.of(ctx).colorScheme.onSurface,
+                    ),
+                  ),
                   onSelectionChanged: (value) =>
                       update(() => height = value.single),
                 ),
@@ -118,11 +139,15 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.fromLTRB(24, 8, 24, 12),
               child: Text(
                 'Appearance',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  color: Theme.of(ctx).colorScheme.onSurface,
+                ),
               ),
             ),
             for (final option in const [
@@ -133,8 +158,14 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
               RadioListTile<ThemeMode>(
                 value: option.$1,
                 groupValue: settings.themeMode,
-                title: Text(option.$2),
-                secondary: Icon(option.$3),
+                title: Text(
+                  option.$2,
+                  style: TextStyle(color: Theme.of(ctx).colorScheme.onSurface),
+                ),
+                secondary: Icon(
+                  option.$3,
+                  color: Theme.of(ctx).colorScheme.onSurfaceVariant,
+                ),
                 onChanged: (value) => Navigator.of(ctx).pop(value),
               ),
             const SizedBox(height: 12),
@@ -146,58 +177,43 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
     await _perform(() => settings.setThemeMode(selected));
   }
 
-  void _privacy() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => Scaffold(
-          backgroundColor: Theme.of(context).colorScheme.surface,
-          appBar: AppBar(title: const Text('Privacy Policy')),
-          body: const SingleChildScrollView(
-            padding: EdgeInsets.all(24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Fitness Pro Privacy Policy',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
-                ),
-                SizedBox(height: 16),
-                Text(
-                  'Last updated: December 2026\n\n'
-                  'Fitness Pro provides guided fitness workouts, progress tracking, reminders, and related features. We collect information you enter, such as height, weight, gender preference, goals, measurements, workout history, custom workouts, and reminder settings.\n\n'
-                  'The app may also process device and app information, usage and diagnostics, advertising information, and selected workout or measurement records when cloud synchronization is enabled. Fitness Pro may use Google Firebase Analytics, Sentry, Microsoft Clarity, Google AdMob, and Supabase.\n\n'
-                  'Information is used to provide workouts, save progress, synchronize supported data, deliver reminders, improve reliability, understand feature usage, show and measure ads, and respond to support requests. Some information is stored locally on your device.\n\n'
-                  'Local data remains on your device until you remove it, clear app storage, or uninstall the app. For cloud-data deletion requests or privacy questions, contact Forgenutritions@gmail.com.\n\n'
-                  'Fitness Pro is not directed to children under 13. It is a workout and tracking tool, not medical advice.\n\n'
-                  'The full policy is available at:\n'
-                  'https://sites.google.com/view/fitnesspro-privacy-policy/privacy-policy',
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+  Future<void> _privacy() async {
+    final uri = Uri.parse(
+      'https://forge-fitness-pro-website.vercel.app/privacy-policy/',
     );
+    final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not open the Privacy Policy link.')),
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: settings,
-      builder: (context, _) => Scaffold(
-        backgroundColor: Theme.of(context).colorScheme.surface,
+      builder: (context, _) {
+        final colors = Theme.of(context).colorScheme;
+        return Scaffold(
+        backgroundColor: colors.surface,
         appBar: AppBar(
-          backgroundColor: Theme.of(context).colorScheme.surface,
+          backgroundColor: colors.surface,
           surfaceTintColor: Colors.transparent,
-          title: const Text(
+          foregroundColor: colors.onSurface,
+          title: Text(
             'General Settings',
-            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w800,
+              color: colors.onSurface,
+            ),
           ),
           bottom: PreferredSize(
             preferredSize: Size.fromHeight(1),
             child: Divider(
               height: 1,
-              color: Theme.of(context).colorScheme.outlineVariant,
+              color: colors.outlineVariant,
             ),
           ),
         ),
@@ -218,12 +234,15 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
               ),
               secondary: Icon(
                 Icons.stay_current_portrait,
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
+                color: colors.onSurfaceVariant,
                 size: 28,
               ),
-              title: const Text(
+              title: Text(
                 'Keep the screen on',
-                style: TextStyle(fontSize: 17),
+                style: TextStyle(
+                  fontSize: 17,
+                  color: colors.onSurface,
+                ),
               ),
               value: settings.keepScreenOn,
               activeTrackColor: AppColors.primary,
@@ -233,12 +252,13 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
             ),
             Divider(
               height: 1,
-              color: Theme.of(context).colorScheme.outlineVariant,
+              color: colors.outlineVariant,
             ),
-            _row(Icons.visibility_outlined, 'Privacy Policy', _privacy),
+            _row(Icons.visibility_outlined, 'Privacy Policy', () => _privacy()),
           ],
         ),
-      ),
+        );
+      },
     );
   }
 
@@ -251,7 +271,13 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
           color: Theme.of(context).colorScheme.onSurfaceVariant,
           size: 28,
         ),
-        title: Text(title, style: const TextStyle(fontSize: 17)),
+        title: Text(
+          title,
+          style: TextStyle(
+            fontSize: 17,
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
+        ),
         onTap: _busy ? null : onTap,
       ),
       Divider(

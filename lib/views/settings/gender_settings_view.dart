@@ -65,7 +65,7 @@ class _GenderSettingsViewState extends State<GenderSettingsView> {
     final result = await showModalBottomSheet<Gender>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -87,7 +87,7 @@ class _GenderSettingsViewState extends State<GenderSettingsView> {
                         : Icons.radio_button_off,
                     color: selected == gender
                         ? AppColors.primary
-                        : Colors.grey,
+                        : Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                   onTap: () => update(() => selected = gender),
                 ),
@@ -111,7 +111,7 @@ class _GenderSettingsViewState extends State<GenderSettingsView> {
     final result = await showModalBottomSheet<DateTime>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -213,7 +213,7 @@ class _GenderSettingsViewState extends State<GenderSettingsView> {
     required VoidCallback onTap,
   }) {
     return Card(
-      color: Colors.white,
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
       elevation: 0,
       margin: const EdgeInsets.only(bottom: 16),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
@@ -224,18 +224,25 @@ class _GenderSettingsViewState extends State<GenderSettingsView> {
         ),
         title: Text(
           title,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
         ),
         subtitle: Padding(
           padding: const EdgeInsets.only(top: 6),
           child: Text(
             value,
-            style: const TextStyle(fontSize: 16, color: Color(0xFF6B7280)),
+            style: TextStyle(
+              fontSize: 16,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
           ),
         ),
-        trailing: const Icon(
+        trailing: Icon(
           Icons.chevron_right_rounded,
-          color: Color(0xFF9CA3AF),
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
         onTap: _saving ? null : onTap,
       ),
@@ -245,13 +252,18 @@ class _GenderSettingsViewState extends State<GenderSettingsView> {
   @override
   Widget build(BuildContext context) {
     final birth = _profile?.dateOfBirth;
+    final colors = Theme.of(context).colorScheme;
     return Scaffold(
-      backgroundColor: const Color(0xFFF3F4F6),
+      backgroundColor: colors.surface,
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        title: const Text(
+        backgroundColor: colors.surface,
+        foregroundColor: colors.onSurface,
+        title: Text(
           'Gender',
-          style: TextStyle(fontWeight: FontWeight.w800),
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            color: colors.onSurface,
+          ),
         ),
       ),
       body: _error != null

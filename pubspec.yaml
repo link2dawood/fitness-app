@@ -48,6 +48,7 @@ dependencies:
   supabase_flutter: ^2.18.3
   clarity_flutter: ^1.10.1
   google_mobile_ads: ^9.2.0
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_test:

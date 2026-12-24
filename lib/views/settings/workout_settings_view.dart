@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/routes/app_routes.dart';
+import '../../../core/theme/app_colors.dart';
 
 class WorkoutSettingsView extends StatefulWidget {
   const WorkoutSettingsView({super.key});
@@ -356,30 +357,31 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: colors.surface,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: colors.surface,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_rounded,
-            color: Color(0xFF111827),
+            color: colors.onSurface,
             size: 24,
           ),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: const Text(
+        title: Text(
           'Workout Settings',
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF111827),
+            color: colors.onSurface,
           ),
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
-          child: Container(color: const Color(0xFFF3F4F6), height: 1),
+          child: Container(color: colors.outlineVariant, height: 1),
         ),
       ),
       body: !_preferencesReady
@@ -409,7 +411,7 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
                     Navigator.of(context).pushNamed(AppRoutes.genderSettings);
                   },
                 ),
-                const Divider(color: Color(0xFFF3F4F6), height: 1),
+                Divider(color: colors.outlineVariant, height: 1),
                 _buildItem(
                   icon: Icons.music_note_rounded,
                   title: 'Music',
@@ -419,7 +421,7 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
                     _showMusicModal(context);
                   },
                 ),
-                const Divider(color: Color(0xFFF3F4F6), height: 1),
+                Divider(color: colors.outlineVariant, height: 1),
                 _buildItem(
                   icon: Icons.coffee_rounded,
                   title: 'Rest timer',
@@ -429,7 +431,7 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
                     _showRestTimerModal(context);
                   },
                 ),
-                const Divider(color: Color(0xFFF3F4F6), height: 1),
+                Divider(color: colors.outlineVariant, height: 1),
                 _buildItem(
                   icon: Icons.history_toggle_off_rounded,
                   title: 'Prep timer',
@@ -439,7 +441,7 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
                     _showPrepTimerModal(context);
                   },
                 ),
-                const Divider(color: Color(0xFFF3F4F6), height: 1),
+                Divider(color: colors.outlineVariant, height: 1),
                 _buildItem(
                   icon: Icons.record_voice_over_rounded,
                   title: 'Sound options',
@@ -465,25 +467,29 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
         padding: const EdgeInsets.symmetric(vertical: 18.0),
         child: Row(
           children: [
-            Icon(icon, size: 24, color: const Color(0xFF8E97A5)),
+            Icon(
+              icon,
+              size: 24,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
             const SizedBox(width: 16),
             Expanded(
               child: Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF111827),
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
             ),
             if (valueText != null)
               Text(
                 valueText,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF0066FF),
+                  color: Theme.of(context).colorScheme.primary,
                 ),
               ),
           ],
@@ -504,12 +510,14 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom),
       child: Container(
         width: double.infinity,
-        decoration: const BoxDecoration(
-          color: Colors.white,
+        decoration: BoxDecoration(
+          color: Theme.of(ctx).colorScheme.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
         ),
         padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
-        child: Material(
+        child: DefaultTextStyle.merge(
+          style: TextStyle(color: Theme.of(ctx).colorScheme.onSurface),
+          child: Material(
           type: MaterialType.transparency,
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -517,14 +525,16 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
             children: [
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w900,
+                  color: Theme.of(ctx).colorScheme.onSurface,
                 ),
               ),
               const SizedBox(height: 20),
               ...children,
             ],
+          ),
           ),
         ),
       ),
@@ -538,8 +548,8 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
   ) => FilledButton(
     style: FilledButton.styleFrom(
       minimumSize: const Size(48, 54),
-      backgroundColor: const Color(0xFF0066FF),
-      foregroundColor: Colors.white,
+      backgroundColor: AppColors.primary,
+      foregroundColor: AppColors.onPrimary,
     ),
     onPressed: _savingPreferences
         ? null
