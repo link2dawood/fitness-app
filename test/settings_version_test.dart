@@ -29,7 +29,7 @@ void main() {
   ) async {
     PackageInfo.setMockInitialValues(
       appName: 'fitness_pro',
-      packageName: 'com.example.fitness_pro',
+      packageName: 'com.forge.fitness',
       version: '',
       buildNumber: '',
       buildSignature: '',
@@ -48,7 +48,7 @@ void main() {
     ).firstMatch(File('pubspec.yaml').readAsStringSync())!.group(1)!.split('+');
     PackageInfo.setMockInitialValues(
       appName: 'fitness_pro',
-      packageName: 'com.example.fitness_pro',
+      packageName: 'com.forge.fitness',
       version: declared.first,
       buildNumber: declared.length > 1 ? declared[1] : '',
       buildSignature: '',
@@ -63,7 +63,7 @@ void main() {
   ) async {
     PackageInfo.setMockInitialValues(
       appName: 'fitness_pro',
-      packageName: 'com.example.fitness_pro',
+      packageName: 'com.forge.fitness',
       version: '9.8.7',
       buildNumber: '432',
       buildSignature: '',
@@ -77,7 +77,7 @@ void main() {
   ) async {
     PackageInfo.setMockInitialValues(
       appName: 'fitness_pro',
-      packageName: 'com.example.fitness_pro',
+      packageName: 'com.forge.fitness',
       version: '2.3.4',
       buildNumber: '',
       buildSignature: '',

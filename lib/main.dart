@@ -1,15 +1,13 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'app.dart';
-import 'core/analytics/app_analytics.dart';
+import 'core/ads/ad_consent.dart';
 import 'core/design/design_runtime.dart';
 import 'core/supabase/supabase_service.dart';
 import 'core/supabase/cloud_sync.dart';
@@ -47,6 +45,7 @@ void _runApp() {
   runApp(
     MultiProvider(
       providers: [
+        ChangeNotifierProvider<AdConsent>.value(value: AdConsent.instance),
         ChangeNotifierProvider<DesignRuntimeController>.value(
           value: designRuntime,
         ),
@@ -64,5 +63,4 @@ void _runApp() {
   // Optional cloud services must never delay the first Flutter frame.
   unawaited(SupabaseService.initialize());
   unawaited(CloudSync.restoreStatus());
-  unawaited(AppAnalytics.initialize());
 }

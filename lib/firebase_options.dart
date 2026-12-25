@@ -52,7 +52,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDDT-1iJBPH6cPbkcGECVzRYl2GMFZo2Zk',
-    appId: '1:487488121671:android:0c50e4b1dd3ea917a7fa62',
+    appId: '1:487488121671:android:a2728756c6696f7fa7fa62',
     messagingSenderId: '487488121671',
     projectId: 'fitness-pro-8a499',
     storageBucket: 'fitness-pro-8a499.firebasestorage.app',
@@ -60,20 +60,20 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAF46bp5PJVl7kmUDG3tx1jMW4FCGvZolk',
-    appId: '1:487488121671:ios:8f7cd341b933bfb8a7fa62',
+    appId: '1:487488121671:ios:b1447bc0ed953a9fa7fa62',
     messagingSenderId: '487488121671',
     projectId: 'fitness-pro-8a499',
     storageBucket: 'fitness-pro-8a499.firebasestorage.app',
-    iosBundleId: 'com.example.fitnessPro',
+    iosBundleId: 'com.forge.fitness',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyAF46bp5PJVl7kmUDG3tx1jMW4FCGvZolk',
-    appId: '1:487488121671:ios:8f7cd341b933bfb8a7fa62',
+    appId: '1:487488121671:ios:b1447bc0ed953a9fa7fa62',
     messagingSenderId: '487488121671',
     projectId: 'fitness-pro-8a499',
     storageBucket: 'fitness-pro-8a499.firebasestorage.app',
-    iosBundleId: 'com.example.fitnessPro',
+    iosBundleId: 'com.forge.fitness',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(

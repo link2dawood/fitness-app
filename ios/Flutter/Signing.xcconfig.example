@@ -1,0 +1,4 @@
+// Copy to Signing.xcconfig on the Mac that builds Runner.
+// Use the team that owns com.forge.fitness in Apple Developer.
+CODE_SIGN_STYLE = Automatic
+DEVELOPMENT_TEAM = YOUR_TEAM_ID

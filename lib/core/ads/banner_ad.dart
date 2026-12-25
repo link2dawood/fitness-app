@@ -2,24 +2,56 @@ import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_helper.dart';
+import 'ad_consent.dart';
 
-class BannerAdView extends StatefulWidget {
+class BannerAdView extends StatelessWidget {
   const BannerAdView({super.key});
 
   @override
-  State<BannerAdView> createState() => _BannerAdViewState();
+  Widget build(BuildContext context) {
+    final consent = AdConsent.instance;
+    return ListenableBuilder(
+      listenable: consent,
+      builder: (_, _) => consent.allowed
+          ? _ApprovedBanner(key: ValueKey(consent.revision))
+          : const SizedBox.shrink(),
+    );
+  }
 }
 
-class _BannerAdViewState extends State<BannerAdView> {
+class _ApprovedBanner extends StatefulWidget {
+  const _ApprovedBanner({required super.key});
+
+  @override
+  State<_ApprovedBanner> createState() => _BannerAdViewState();
+}
+
+class _BannerAdViewState extends State<_ApprovedBanner> {
   BannerAd? _bannerAd;
   bool _isLoaded = false;
 
   @override
   void initState() {
     super.initState();
-    if (!AdHelper.isSupportedPlatform) return;
+    if (AdHelper.isSupportedPlatform) _loadBanner();
+  }
 
-    final bannerAd = BannerAd(
+  Future<void> _loadBanner() async {
+    try {
+      await AdHelper.initialize();
+      if (!mounted ||
+          !AdConsent.instance.allowed ||
+          widget.key != ValueKey(AdConsent.instance.revision)) {
+        return;
+      }
+      await _createBanner().load();
+    } catch (error) {
+      debugPrint('Fitness Pro banner unavailable: $error');
+    }
+  }
+
+  BannerAd _createBanner() {
+    return BannerAd(
       adUnitId: AdHelper.bannerAdUnitId,
       size: AdSize.banner,
       request: const AdRequest(),
@@ -41,7 +73,7 @@ class _BannerAdViewState extends State<BannerAdView> {
           ad.dispose();
         },
       ),
-    )..load();
+    );
   }
 
   @override

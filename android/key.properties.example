@@ -4,4 +4,5 @@
 storePassword=REPLACE_WITH_KEYSTORE_PASSWORD
 keyPassword=REPLACE_WITH_KEY_PASSWORD
 keyAlias=fitness-pro-upload
-storeFile=app/upload-keystore.jks
+# Relative to android/app, or an absolute path with forward slashes.
+storeFile=upload-keystore.jks

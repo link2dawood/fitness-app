@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/settings/general_settings.dart';
+import '../../core/ads/ad_consent.dart';
+import '../../core/ads/ad_helper.dart';
+import 'privacy_choices.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 
@@ -177,18 +180,6 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
     await _perform(() => settings.setThemeMode(selected));
   }
 
-  Future<void> _privacy() async {
-    final uri = Uri.parse(
-      'https://forge-fitness-pro-website.vercel.app/privacy-policy/',
-    );
-    final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!opened && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not open the Privacy Policy link.')),
-      );
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -254,7 +245,22 @@ class _GeneralSettingsViewState extends State<GeneralSettingsView> {
               height: 1,
               color: colors.outlineVariant,
             ),
-            _row(Icons.visibility_outlined, 'Privacy Policy', () => _privacy()),
+            _row(Icons.visibility_outlined, 'Privacy Policy', () => openPrivacyPolicy(context)),
+            if (AdHelper.isSupportedPlatform || kIsWeb)
+              _row(Icons.insights_outlined, 'Analytics preferences',
+                  () => _perform(() => chooseAnalytics(context))),
+            if (AdHelper.isSupportedPlatform)
+              ListenableBuilder(
+                listenable: AdConsent.instance,
+                builder: (_, _) {
+                  final ads = AdConsent.instance;
+                  if (ads.busy) return const LinearProgressIndicator();
+                  if (!ads.optionsRequired && !ads.failed) return const SizedBox.shrink();
+                  return _row(Icons.privacy_tip_outlined,
+                      ads.failed ? 'Retry ad privacy check' : 'Ad privacy options',
+                      () => ads.refresh(review: !ads.failed));
+                },
+              ),
           ],
         ),
         );

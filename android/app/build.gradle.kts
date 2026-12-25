@@ -20,7 +20,6 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.forge.fitness"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -36,25 +35,36 @@ android {
         signingPropertiesFile.inputStream().use(signingProperties::load)
     }
 
+    val uploadKey = signingProperties.getProperty("storeFile")
+        ?.takeIf { it.isNotBlank() }?.let { file(it) }
     signingConfigs {
-        if (signingPropertiesFile.exists()) {
-            create("release") {
-                keyAlias = signingProperties.getProperty("keyAlias")
-                keyPassword = signingProperties.getProperty("keyPassword")
-                storeFile = file(signingProperties.getProperty("storeFile"))
-                storePassword = signingProperties.getProperty("storePassword")
+        create("release") {
+            keyAlias = signingProperties.getProperty("keyAlias")
+            keyPassword = signingProperties.getProperty("keyPassword")
+            storeFile = uploadKey
+            storePassword = signingProperties.getProperty("storePassword")
+        }
+    }
+
+    val checkUploadKey = tasks.register("checkUploadKey") {
+        val configured = listOf("keyAlias", "storePassword", "keyPassword").all {
+            val value = signingProperties.getProperty(it)
+            !value.isNullOrBlank() && !value.startsWith("REPLACE_WITH_")
+        }
+        val debugKey = signingProperties.getProperty("keyAlias").equals("androiddebugkey", true)
+        doLast {
+            check(configured && !debugKey && uploadKey?.isFile == true) {
+                "Configure a non-debug upload key in android/key.properties. " +
+                    "See android/key.properties.example. Preserve existing upload keys."
             }
         }
+    }
+    tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+        dependsOn(checkUploadKey)
     }
 
     buildTypes {
         release {
-            if (!signingPropertiesFile.exists()) {
-                throw GradleException(
-                    "Missing android/key.properties. Copy android/key.properties.example, " +
-                        "create a production upload keystore, and configure its credentials."
-                )
-            }
             signingConfig = signingConfigs.getByName("release")
         }
     }

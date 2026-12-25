@@ -46,6 +46,17 @@ app.*.map.json
 /android/key.properties
 /android/app/upload-keystore.jks
 /android/app/upload-keystore.p12
+*.p12
+*.p8
+*.mobileprovision
+*.provisionprofile
+*.jks
+*.keystore
+*.pfx
+*service-account*.json
+*firebase-adminsdk*.json
+play-credentials.json
+/ios/Flutter/Signing.xcconfig
 
 # Local temp files
 tmp/

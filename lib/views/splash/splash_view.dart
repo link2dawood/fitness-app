@@ -3,6 +3,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/design/design_config.dart';
+import '../../core/ads/ad_consent.dart';
+import '../../core/ads/ad_helper.dart';
+import '../settings/privacy_choices.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import '../../core/design/design_runtime.dart';
 import '../../generated/design/design_tokens.dart';
 import '../../viewmodels/splash_viewmodel.dart';
@@ -57,6 +61,20 @@ class _SplashViewState extends State<SplashView>
     setState(() => _navigationError = null);
     try {
       final route = await context.read<SplashViewModel>().resolveNextRoute();
+      if (!mounted) return;
+      final consent = context.read<AdConsent?>();
+      if (consent != null && (AdHelper.isSupportedPlatform || kIsWeb)) {
+        try {
+          await chooseAnalytics(context, firstRun: true);
+        } catch (_) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Could not apply analytics preferences. Retry in General Settings.')),
+            );
+          }
+        }
+        if (mounted) consent.refresh();
+      }
       if (mounted) Navigator.of(context).pushReplacementNamed(route);
     } catch (_) {
       if (mounted) {
